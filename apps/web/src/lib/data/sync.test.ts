@@ -152,9 +152,9 @@ describe('SyncClient', () => {
 
   it('rejects unknown catalogue paths locally', async () => {
     const a = await newClient(undefined, false);
-    await expect(
-      a.actions.createItem({ title: 'X', path: ['nope', 'nope'] }),
-    ).rejects.toThrow(/Unknown catalogue path/);
+    await expect(a.actions.createItem({ title: 'X', path: ['nope', 'nope'] })).rejects.toThrow(
+      /Unknown catalogue path/,
+    );
     await expect(a.actions.updateItem('bakery.pastry.danish', { title: '' })).rejects.toThrow();
     expect(await a.db.events.count()).toBe(0);
   });

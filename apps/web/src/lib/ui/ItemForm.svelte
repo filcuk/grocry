@@ -1,0 +1,125 @@
+<script lang="ts">
+  import { categories } from '@grocry/shared';
+
+  export interface ItemFormValue {
+    title: string;
+    hint: string;
+    path: [string, string];
+  }
+
+  let {
+    initial,
+    submitLabel,
+    onsubmit,
+  }: {
+    initial: ItemFormValue;
+    submitLabel: string;
+    onsubmit: (value: ItemFormValue) => Promise<void>;
+  } = $props();
+
+  // Form fields start from `initial` and are edited locally.
+  // svelte-ignore state_referenced_locally
+  let title = $state(initial.title);
+  // svelte-ignore state_referenced_locally
+  let hint = $state(initial.hint);
+  // svelte-ignore state_referenced_locally
+  let categoryId = $state(initial.path[0]);
+  // svelte-ignore state_referenced_locally
+  let subcategoryId = $state(initial.path[1]);
+  let error = $state<string | null>(null);
+  let busy = $state(false);
+
+  const subcategories = $derived(categories.find((c) => c.id === categoryId)?.subcategories ?? []);
+
+  function onCategoryChange() {
+    if (!subcategories.some((s) => s.id === subcategoryId)) {
+      subcategoryId = subcategories[0]?.id ?? '';
+    }
+  }
+
+  async function submit(event: SubmitEvent) {
+    event.preventDefault();
+    error = null;
+    if (!title.trim()) {
+      error = 'Give the item a name.';
+      return;
+    }
+    busy = true;
+    try {
+      await onsubmit({ title: title.trim(), hint: hint.trim(), path: [categoryId, subcategoryId] });
+    } catch (err) {
+      error = err instanceof Error ? err.message : String(err);
+    } finally {
+      busy = false;
+    }
+  }
+</script>
+
+<form onsubmit={submit}>
+  <label>
+    <span>Name</span>
+    <input bind:value={title} required maxlength="100" autocomplete="off" />
+  </label>
+  <label>
+    <span>Hint <small>(optional)</small></span>
+    <input
+      bind:value={hint}
+      maxlength="200"
+      autocomplete="off"
+      placeholder="e.g. Canned in tomato sauce"
+    />
+  </label>
+  <label>
+    <span>Category</span>
+    <select bind:value={categoryId} onchange={onCategoryChange}>
+      {#each categories as c (c.id)}
+        <option value={c.id}>{c.title}</option>
+      {/each}
+    </select>
+  </label>
+  <label>
+    <span>Subcategory</span>
+    <select bind:value={subcategoryId}>
+      {#each subcategories as s (s.id)}
+        <option value={s.id}>{s.title}</option>
+      {/each}
+    </select>
+  </label>
+  {#if error}
+    <p class="error" role="alert">{error}</p>
+  {/if}
+  <button class="btn primary" type="submit" disabled={busy}>{submitLabel}</button>
+</form>
+
+<style>
+  form {
+    display: grid;
+    gap: 16px;
+  }
+
+  label {
+    display: grid;
+    gap: 6px;
+    font-weight: 600;
+  }
+
+  small {
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  input,
+  select {
+    min-height: 52px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    font-weight: 400;
+  }
+
+  .error {
+    margin: 0;
+    color: var(--danger);
+  }
+</style>

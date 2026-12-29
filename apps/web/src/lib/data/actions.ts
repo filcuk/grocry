@@ -1,9 +1,4 @@
-import {
-  isValidPath,
-  type EventOf,
-  type GrocryEvent,
-  type GrocryEventType,
-} from '@grocry/shared';
+import { isValidPath, type EventOf, type GrocryEvent, type GrocryEventType } from '@grocry/shared';
 import type { SyncClient } from './sync.js';
 
 type ItemCreatedPayload = EventOf<'item.created'>['payload'];
