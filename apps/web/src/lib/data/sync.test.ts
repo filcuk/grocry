@@ -296,6 +296,38 @@ describe('connection loss', () => {
   });
 });
 
+describe('coming back online during a connection attempt', () => {
+  it('replaces an attempt that hangs since the network was down', async () => {
+    const fakeWindow = new EventTarget();
+    vi.stubGlobal('window', fakeWindow);
+    vi.stubGlobal('document', new EventTarget());
+    // The first attempt never completes, as when the network drops its packets.
+    let attempts = 0;
+    const HangsOnce = new Proxy(WebSocket, {
+      construct: (Target, [url]: [string]) =>
+        ++attempts === 1
+          ? ({ readyState: 0, CONNECTING: 0, OPEN: 1, close: () => {} } as WebSocket)
+          : new Target(url),
+    });
+    try {
+      const a = await newClient(undefined, true, {
+        WebSocket: HangsOnce,
+        initialBackoffMs: 60_000,
+        maxBackoffMs: 60_000,
+        connectTimeoutMs: 60_000,
+      });
+      expect(a.sync.status).toBe('connecting');
+
+      fakeWindow.dispatchEvent(new Event('online'));
+      await until(() => a.sync.status === 'online');
+      expect(attempts).toBe(2);
+      a.sync.stop();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+});
+
 describe('stores', () => {
   it('derive list state from the local log', async () => {
     const a = await newClient(undefined, false);

@@ -82,7 +82,7 @@ export class SyncClient {
     this.WS = options.WebSocket ?? globalThis.WebSocket;
     this.fetchFn = options.fetch ?? globalThis.fetch.bind(globalThis);
     this.initialBackoffMs = options.initialBackoffMs ?? 1000;
-    this.maxBackoffMs = options.maxBackoffMs ?? 30_000;
+    this.maxBackoffMs = options.maxBackoffMs ?? 10_000;
     this.heartbeatMs = options.heartbeatMs ?? 15_000;
     this.heartbeatTimeoutMs = options.heartbeatTimeoutMs ?? 5000;
     this.connectTimeoutMs = options.connectTimeoutMs ?? 10_000;
@@ -160,14 +160,16 @@ export class SyncClient {
 
   /**
    * Skip the backoff wait, e.g. when the browser comes back online. If there
-   * is a connection already, check that it still works.
+   * is a connection already, check that it still works. An unfinished attempt is
+   * replaced: started without a network, it may hang until it times out.
    */
   reconnectNow(): void {
     if (this.stopped) return;
-    if (this.socket) {
+    if (this.socket && this.socket.readyState !== this.socket.CONNECTING) {
       this.checkConnection();
       return;
     }
+    this.dropConnection();
     clearTimeout(this.reconnectTimer);
     this.attempt = 0;
     this.connect();
