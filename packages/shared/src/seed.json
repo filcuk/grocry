@@ -1,0 +1,1715 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "fruit-veg",
+      "title": "Fruit & Veg",
+      "subcategories": [
+        {
+          "id": "fruit",
+          "title": "Fruit",
+          "items": [
+            {
+              "id": "fruit-veg.fruit.apples",
+              "title": "Apples"
+            },
+            {
+              "id": "fruit-veg.fruit.bananas",
+              "title": "Bananas"
+            },
+            {
+              "id": "fruit-veg.fruit.oranges",
+              "title": "Oranges"
+            },
+            {
+              "id": "fruit-veg.fruit.easy-peelers",
+              "title": "Easy peelers",
+              "hint": "Satsumas, clementines"
+            },
+            {
+              "id": "fruit-veg.fruit.grapes",
+              "title": "Grapes"
+            },
+            {
+              "id": "fruit-veg.fruit.strawberries",
+              "title": "Strawberries"
+            },
+            {
+              "id": "fruit-veg.fruit.blueberries",
+              "title": "Blueberries"
+            },
+            {
+              "id": "fruit-veg.fruit.lemons",
+              "title": "Lemons"
+            },
+            {
+              "id": "fruit-veg.fruit.limes",
+              "title": "Limes"
+            },
+            {
+              "id": "fruit-veg.fruit.pears",
+              "title": "Pears"
+            },
+            {
+              "id": "fruit-veg.fruit.avocados",
+              "title": "Avocados"
+            }
+          ]
+        },
+        {
+          "id": "vegetables",
+          "title": "Vegetables",
+          "items": [
+            {
+              "id": "fruit-veg.vegetables.potatoes",
+              "title": "Potatoes"
+            },
+            {
+              "id": "fruit-veg.vegetables.sweet-potatoes",
+              "title": "Sweet potatoes"
+            },
+            {
+              "id": "fruit-veg.vegetables.onions",
+              "title": "Onions"
+            },
+            {
+              "id": "fruit-veg.vegetables.red-onions",
+              "title": "Red onions"
+            },
+            {
+              "id": "fruit-veg.vegetables.garlic",
+              "title": "Garlic"
+            },
+            {
+              "id": "fruit-veg.vegetables.carrots",
+              "title": "Carrots"
+            },
+            {
+              "id": "fruit-veg.vegetables.broccoli",
+              "title": "Broccoli"
+            },
+            {
+              "id": "fruit-veg.vegetables.cauliflower",
+              "title": "Cauliflower"
+            },
+            {
+              "id": "fruit-veg.vegetables.courgettes",
+              "title": "Courgettes"
+            },
+            {
+              "id": "fruit-veg.vegetables.aubergine",
+              "title": "Aubergine"
+            },
+            {
+              "id": "fruit-veg.vegetables.peppers",
+              "title": "Peppers"
+            },
+            {
+              "id": "fruit-veg.vegetables.mushrooms",
+              "title": "Mushrooms"
+            },
+            {
+              "id": "fruit-veg.vegetables.leeks",
+              "title": "Leeks"
+            },
+            {
+              "id": "fruit-veg.vegetables.parsnips",
+              "title": "Parsnips"
+            },
+            {
+              "id": "fruit-veg.vegetables.swede",
+              "title": "Swede"
+            },
+            {
+              "id": "fruit-veg.vegetables.green-beans",
+              "title": "Green beans"
+            }
+          ]
+        },
+        {
+          "id": "salad",
+          "title": "Salad",
+          "items": [
+            {
+              "id": "fruit-veg.salad.lettuce",
+              "title": "Lettuce"
+            },
+            {
+              "id": "fruit-veg.salad.salad-bag",
+              "title": "Bagged salad",
+              "hint": "Mixed leaves"
+            },
+            {
+              "id": "fruit-veg.salad.tomatoes",
+              "title": "Tomatoes"
+            },
+            {
+              "id": "fruit-veg.salad.cherry-tomatoes",
+              "title": "Cherry tomatoes"
+            },
+            {
+              "id": "fruit-veg.salad.cucumber",
+              "title": "Cucumber"
+            },
+            {
+              "id": "fruit-veg.salad.spring-onions",
+              "title": "Spring onions"
+            },
+            {
+              "id": "fruit-veg.salad.celery",
+              "title": "Celery"
+            },
+            {
+              "id": "fruit-veg.salad.rocket",
+              "title": "Rocket"
+            },
+            {
+              "id": "fruit-veg.salad.spinach",
+              "title": "Spinach"
+            }
+          ]
+        },
+        {
+          "id": "herbs",
+          "title": "Fresh herbs",
+          "items": [
+            {
+              "id": "fruit-veg.herbs.coriander",
+              "title": "Coriander"
+            },
+            {
+              "id": "fruit-veg.herbs.parsley",
+              "title": "Parsley"
+            },
+            {
+              "id": "fruit-veg.herbs.basil",
+              "title": "Basil"
+            },
+            {
+              "id": "fruit-veg.herbs.mint",
+              "title": "Mint"
+            },
+            {
+              "id": "fruit-veg.herbs.ginger",
+              "title": "Ginger",
+              "hint": "Root"
+            },
+            {
+              "id": "fruit-veg.herbs.chillies",
+              "title": "Chillies"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bakery",
+      "title": "Bakery",
+      "subcategories": [
+        {
+          "id": "bread",
+          "title": "Bread",
+          "items": [
+            {
+              "id": "bakery.bread.white-loaf",
+              "title": "White loaf",
+              "hint": "Sliced"
+            },
+            {
+              "id": "bakery.bread.brown-loaf",
+              "title": "Brown loaf",
+              "hint": "Sliced"
+            },
+            {
+              "id": "bakery.bread.seeded-loaf",
+              "title": "Seeded loaf"
+            },
+            {
+              "id": "bakery.bread.sourdough",
+              "title": "Sourdough"
+            },
+            {
+              "id": "bakery.bread.baguette",
+              "title": "Baguette"
+            }
+          ]
+        },
+        {
+          "id": "rolls-wraps",
+          "title": "Rolls & wraps",
+          "items": [
+            {
+              "id": "bakery.rolls-wraps.bread-rolls",
+              "title": "Bread rolls"
+            },
+            {
+              "id": "bakery.rolls-wraps.burger-buns",
+              "title": "Burger buns"
+            },
+            {
+              "id": "bakery.rolls-wraps.pitta",
+              "title": "Pitta bread"
+            },
+            {
+              "id": "bakery.rolls-wraps.wraps",
+              "title": "Tortilla wraps"
+            },
+            {
+              "id": "bakery.rolls-wraps.naan",
+              "title": "Naan bread"
+            },
+            {
+              "id": "bakery.rolls-wraps.bagels",
+              "title": "Bagels"
+            }
+          ]
+        },
+        {
+          "id": "breakfast",
+          "title": "Breakfast bakery",
+          "items": [
+            {
+              "id": "bakery.breakfast.crumpets",
+              "title": "Crumpets"
+            },
+            {
+              "id": "bakery.breakfast.english-muffins",
+              "title": "English muffins"
+            },
+            {
+              "id": "bakery.breakfast.teacakes",
+              "title": "Teacakes"
+            },
+            {
+              "id": "bakery.breakfast.croissants",
+              "title": "Croissants"
+            },
+            {
+              "id": "bakery.breakfast.pain-au-chocolat",
+              "title": "Pain au chocolat"
+            }
+          ]
+        },
+        {
+          "id": "pastry",
+          "title": "Pastry & cakes",
+          "items": [
+            {
+              "id": "bakery.pastry.danish",
+              "title": "Danish pastries"
+            },
+            {
+              "id": "bakery.pastry.doughnuts",
+              "title": "Doughnuts"
+            },
+            {
+              "id": "bakery.pastry.cookies",
+              "title": "Cookies"
+            },
+            {
+              "id": "bakery.pastry.muffins",
+              "title": "Muffins"
+            },
+            {
+              "id": "bakery.pastry.scones",
+              "title": "Scones"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "meat-fish",
+      "title": "Meat & Fish",
+      "subcategories": [
+        {
+          "id": "chicken",
+          "title": "Chicken",
+          "items": [
+            {
+              "id": "meat-fish.chicken.chicken-breasts",
+              "title": "Chicken breasts"
+            },
+            {
+              "id": "meat-fish.chicken.chicken-thighs",
+              "title": "Chicken thighs"
+            },
+            {
+              "id": "meat-fish.chicken.whole-chicken",
+              "title": "Whole chicken"
+            },
+            {
+              "id": "meat-fish.chicken.chicken-mince",
+              "title": "Chicken mince"
+            }
+          ]
+        },
+        {
+          "id": "beef-lamb",
+          "title": "Beef & lamb",
+          "items": [
+            {
+              "id": "meat-fish.beef-lamb.beef-mince",
+              "title": "Beef mince"
+            },
+            {
+              "id": "meat-fish.beef-lamb.steak",
+              "title": "Steak"
+            },
+            {
+              "id": "meat-fish.beef-lamb.stewing-beef",
+              "title": "Diced beef",
+              "hint": "For stewing"
+            },
+            {
+              "id": "meat-fish.beef-lamb.lamb-mince",
+              "title": "Lamb mince"
+            },
+            {
+              "id": "meat-fish.beef-lamb.lamb-chops",
+              "title": "Lamb chops"
+            }
+          ]
+        },
+        {
+          "id": "pork",
+          "title": "Pork",
+          "items": [
+            {
+              "id": "meat-fish.pork.bacon",
+              "title": "Bacon",
+              "hint": "Back rashers"
+            },
+            {
+              "id": "meat-fish.pork.sausages",
+              "title": "Sausages"
+            },
+            {
+              "id": "meat-fish.pork.pork-chops",
+              "title": "Pork chops"
+            },
+            {
+              "id": "meat-fish.pork.gammon",
+              "title": "Gammon"
+            },
+            {
+              "id": "meat-fish.pork.pork-mince",
+              "title": "Pork mince"
+            }
+          ]
+        },
+        {
+          "id": "fish",
+          "title": "Fish & seafood",
+          "items": [
+            {
+              "id": "meat-fish.fish.salmon",
+              "title": "Salmon fillets"
+            },
+            {
+              "id": "meat-fish.fish.cod",
+              "title": "Cod fillets"
+            },
+            {
+              "id": "meat-fish.fish.haddock",
+              "title": "Smoked haddock"
+            },
+            {
+              "id": "meat-fish.fish.prawns",
+              "title": "Prawns"
+            },
+            {
+              "id": "meat-fish.fish.mackerel",
+              "title": "Smoked mackerel"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dairy-eggs",
+      "title": "Dairy & Eggs",
+      "subcategories": [
+        {
+          "id": "milk",
+          "title": "Milk",
+          "items": [
+            {
+              "id": "dairy-eggs.milk.semi-skimmed",
+              "title": "Semi-skimmed milk"
+            },
+            {
+              "id": "dairy-eggs.milk.whole-milk",
+              "title": "Whole milk"
+            },
+            {
+              "id": "dairy-eggs.milk.skimmed",
+              "title": "Skimmed milk"
+            },
+            {
+              "id": "dairy-eggs.milk.oat-drink",
+              "title": "Oat drink",
+              "hint": "Plant-based"
+            }
+          ]
+        },
+        {
+          "id": "cheese",
+          "title": "Cheese",
+          "items": [
+            {
+              "id": "dairy-eggs.cheese.cheddar",
+              "title": "Cheddar"
+            },
+            {
+              "id": "dairy-eggs.cheese.mozzarella",
+              "title": "Mozzarella"
+            },
+            {
+              "id": "dairy-eggs.cheese.parmesan",
+              "title": "Parmesan"
+            },
+            {
+              "id": "dairy-eggs.cheese.feta",
+              "title": "Feta"
+            },
+            {
+              "id": "dairy-eggs.cheese.halloumi",
+              "title": "Halloumi"
+            },
+            {
+              "id": "dairy-eggs.cheese.soft-cheese",
+              "title": "Soft cheese",
+              "hint": "Cream cheese"
+            },
+            {
+              "id": "dairy-eggs.cheese.grated-cheese",
+              "title": "Grated cheese"
+            }
+          ]
+        },
+        {
+          "id": "yoghurt-cream",
+          "title": "Yoghurt & cream",
+          "items": [
+            {
+              "id": "dairy-eggs.yoghurt-cream.natural-yoghurt",
+              "title": "Natural yoghurt"
+            },
+            {
+              "id": "dairy-eggs.yoghurt-cream.greek-yoghurt",
+              "title": "Greek-style yoghurt"
+            },
+            {
+              "id": "dairy-eggs.yoghurt-cream.fruit-yoghurt",
+              "title": "Fruit yoghurts"
+            },
+            {
+              "id": "dairy-eggs.yoghurt-cream.single-cream",
+              "title": "Single cream"
+            },
+            {
+              "id": "dairy-eggs.yoghurt-cream.double-cream",
+              "title": "Double cream"
+            },
+            {
+              "id": "dairy-eggs.yoghurt-cream.creme-fraiche",
+              "title": "Crème fraîche"
+            },
+            {
+              "id": "dairy-eggs.yoghurt-cream.sour-cream",
+              "title": "Soured cream"
+            }
+          ]
+        },
+        {
+          "id": "butter-eggs",
+          "title": "Butter & eggs",
+          "items": [
+            {
+              "id": "dairy-eggs.butter-eggs.butter",
+              "title": "Butter"
+            },
+            {
+              "id": "dairy-eggs.butter-eggs.spread",
+              "title": "Spread",
+              "hint": "Spreadable butter or margarine"
+            },
+            {
+              "id": "dairy-eggs.butter-eggs.eggs",
+              "title": "Eggs",
+              "hint": "Free range"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chilled",
+      "title": "Chilled",
+      "subcategories": [
+        {
+          "id": "cooked-meats",
+          "title": "Cooked meats & deli",
+          "items": [
+            {
+              "id": "chilled.cooked-meats.ham",
+              "title": "Sliced ham"
+            },
+            {
+              "id": "chilled.cooked-meats.chicken-slices",
+              "title": "Sliced chicken"
+            },
+            {
+              "id": "chilled.cooked-meats.chorizo",
+              "title": "Chorizo"
+            },
+            {
+              "id": "chilled.cooked-meats.salami",
+              "title": "Salami"
+            },
+            {
+              "id": "chilled.cooked-meats.pate",
+              "title": "Pâté"
+            }
+          ]
+        },
+        {
+          "id": "ready-meals",
+          "title": "Ready meals & pizza",
+          "items": [
+            {
+              "id": "chilled.ready-meals.ready-meal",
+              "title": "Ready meal"
+            },
+            {
+              "id": "chilled.ready-meals.fresh-pizza",
+              "title": "Fresh pizza"
+            },
+            {
+              "id": "chilled.ready-meals.fresh-soup",
+              "title": "Fresh soup"
+            },
+            {
+              "id": "chilled.ready-meals.sandwiches",
+              "title": "Sandwiches"
+            }
+          ]
+        },
+        {
+          "id": "dips-sides",
+          "title": "Dips & sides",
+          "items": [
+            {
+              "id": "chilled.dips-sides.hummus",
+              "title": "Houmous"
+            },
+            {
+              "id": "chilled.dips-sides.coleslaw",
+              "title": "Coleslaw"
+            },
+            {
+              "id": "chilled.dips-sides.guacamole",
+              "title": "Guacamole"
+            },
+            {
+              "id": "chilled.dips-sides.olives",
+              "title": "Olives"
+            }
+          ]
+        },
+        {
+          "id": "fresh-pasta",
+          "title": "Fresh pasta & pastry",
+          "items": [
+            {
+              "id": "chilled.fresh-pasta.fresh-pasta",
+              "title": "Fresh pasta"
+            },
+            {
+              "id": "chilled.fresh-pasta.gnocchi",
+              "title": "Gnocchi"
+            },
+            {
+              "id": "chilled.fresh-pasta.puff-pastry",
+              "title": "Puff pastry",
+              "hint": "Ready-rolled"
+            },
+            {
+              "id": "chilled.fresh-pasta.shortcrust-pastry",
+              "title": "Shortcrust pastry",
+              "hint": "Ready-rolled"
+            }
+          ]
+        },
+        {
+          "id": "meat-free",
+          "title": "Meat-free",
+          "items": [
+            {
+              "id": "chilled.meat-free.tofu",
+              "title": "Tofu"
+            },
+            {
+              "id": "chilled.meat-free.veggie-sausages",
+              "title": "Veggie sausages"
+            },
+            {
+              "id": "chilled.meat-free.veggie-mince",
+              "title": "Meat-free mince"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frozen",
+      "title": "Frozen",
+      "subcategories": [
+        {
+          "id": "frozen-veg",
+          "title": "Vegetables & chips",
+          "items": [
+            {
+              "id": "frozen.frozen-veg.peas",
+              "title": "Peas"
+            },
+            {
+              "id": "frozen.frozen-veg.sweetcorn",
+              "title": "Sweetcorn"
+            },
+            {
+              "id": "frozen.frozen-veg.mixed-veg",
+              "title": "Mixed vegetables"
+            },
+            {
+              "id": "frozen.frozen-veg.chips",
+              "title": "Oven chips"
+            },
+            {
+              "id": "frozen.frozen-veg.roast-potatoes",
+              "title": "Roast potatoes"
+            },
+            {
+              "id": "frozen.frozen-veg.hash-browns",
+              "title": "Hash browns"
+            }
+          ]
+        },
+        {
+          "id": "frozen-meat-fish",
+          "title": "Meat & fish",
+          "items": [
+            {
+              "id": "frozen.frozen-meat-fish.fish-fingers",
+              "title": "Fish fingers"
+            },
+            {
+              "id": "frozen.frozen-meat-fish.breaded-fish",
+              "title": "Breaded fish fillets"
+            },
+            {
+              "id": "frozen.frozen-meat-fish.chicken-nuggets",
+              "title": "Chicken nuggets"
+            },
+            {
+              "id": "frozen.frozen-meat-fish.burgers",
+              "title": "Burgers"
+            },
+            {
+              "id": "frozen.frozen-meat-fish.frozen-prawns",
+              "title": "Frozen prawns"
+            }
+          ]
+        },
+        {
+          "id": "frozen-meals",
+          "title": "Pizza & meals",
+          "items": [
+            {
+              "id": "frozen.frozen-meals.frozen-pizza",
+              "title": "Frozen pizza"
+            },
+            {
+              "id": "frozen.frozen-meals.frozen-ready-meal",
+              "title": "Frozen ready meal"
+            },
+            {
+              "id": "frozen.frozen-meals.yorkshire-puddings",
+              "title": "Yorkshire puddings"
+            }
+          ]
+        },
+        {
+          "id": "ice-desserts",
+          "title": "Ice cream & desserts",
+          "items": [
+            {
+              "id": "frozen.ice-desserts.ice-cream",
+              "title": "Ice cream"
+            },
+            {
+              "id": "frozen.ice-desserts.ice-lollies",
+              "title": "Ice lollies"
+            },
+            {
+              "id": "frozen.ice-desserts.frozen-berries",
+              "title": "Frozen berries"
+            },
+            {
+              "id": "frozen.ice-desserts.ice",
+              "title": "Ice cubes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tins-jars",
+      "title": "Tins & Jars",
+      "subcategories": [
+        {
+          "id": "tinned-veg",
+          "title": "Tinned veg & beans",
+          "items": [
+            {
+              "id": "tins-jars.tinned-veg.baked-beans",
+              "title": "Baked beans",
+              "hint": "In tomato sauce"
+            },
+            {
+              "id": "tins-jars.tinned-veg.chopped-tomatoes",
+              "title": "Chopped tomatoes"
+            },
+            {
+              "id": "tins-jars.tinned-veg.chickpeas",
+              "title": "Chickpeas"
+            },
+            {
+              "id": "tins-jars.tinned-veg.kidney-beans",
+              "title": "Kidney beans"
+            },
+            {
+              "id": "tins-jars.tinned-veg.butter-beans",
+              "title": "Butter beans"
+            },
+            {
+              "id": "tins-jars.tinned-veg.lentils",
+              "title": "Lentils"
+            },
+            {
+              "id": "tins-jars.tinned-veg.tinned-sweetcorn",
+              "title": "Sweetcorn"
+            }
+          ]
+        },
+        {
+          "id": "tinned-fish-meat",
+          "title": "Tinned fish & meat",
+          "items": [
+            {
+              "id": "tins-jars.tinned-fish-meat.tuna",
+              "title": "Tuna",
+              "hint": "In spring water"
+            },
+            {
+              "id": "tins-jars.tinned-fish-meat.sardines",
+              "title": "Sardines",
+              "hint": "In tomato sauce"
+            },
+            {
+              "id": "tins-jars.tinned-fish-meat.mackerel-tin",
+              "title": "Mackerel fillets"
+            },
+            {
+              "id": "tins-jars.tinned-fish-meat.corned-beef",
+              "title": "Corned beef"
+            }
+          ]
+        },
+        {
+          "id": "soups",
+          "title": "Soups",
+          "items": [
+            {
+              "id": "tins-jars.soups.tomato-soup",
+              "title": "Tomato soup"
+            },
+            {
+              "id": "tins-jars.soups.chicken-soup",
+              "title": "Chicken soup"
+            },
+            {
+              "id": "tins-jars.soups.vegetable-soup",
+              "title": "Vegetable soup"
+            }
+          ]
+        },
+        {
+          "id": "cooking-sauces",
+          "title": "Cooking sauces",
+          "items": [
+            {
+              "id": "tins-jars.cooking-sauces.pasta-sauce",
+              "title": "Pasta sauce"
+            },
+            {
+              "id": "tins-jars.cooking-sauces.curry-sauce",
+              "title": "Curry sauce"
+            },
+            {
+              "id": "tins-jars.cooking-sauces.pesto",
+              "title": "Pesto"
+            },
+            {
+              "id": "tins-jars.cooking-sauces.passata",
+              "title": "Passata"
+            },
+            {
+              "id": "tins-jars.cooking-sauces.tomato-puree",
+              "title": "Tomato purée"
+            },
+            {
+              "id": "tins-jars.cooking-sauces.coconut-milk",
+              "title": "Coconut milk"
+            }
+          ]
+        },
+        {
+          "id": "tinned-fruit",
+          "title": "Tinned fruit & puddings",
+          "items": [
+            {
+              "id": "tins-jars.tinned-fruit.tinned-peaches",
+              "title": "Peaches"
+            },
+            {
+              "id": "tins-jars.tinned-fruit.pineapple",
+              "title": "Pineapple chunks"
+            },
+            {
+              "id": "tins-jars.tinned-fruit.custard",
+              "title": "Custard"
+            },
+            {
+              "id": "tins-jars.tinned-fruit.rice-pudding",
+              "title": "Rice pudding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cupboard",
+      "title": "Food Cupboard",
+      "subcategories": [
+        {
+          "id": "pasta-rice",
+          "title": "Pasta, rice & noodles",
+          "items": [
+            {
+              "id": "cupboard.pasta-rice.spaghetti",
+              "title": "Spaghetti"
+            },
+            {
+              "id": "cupboard.pasta-rice.pasta",
+              "title": "Pasta",
+              "hint": "Penne or fusilli"
+            },
+            {
+              "id": "cupboard.pasta-rice.lasagne-sheets",
+              "title": "Lasagne sheets"
+            },
+            {
+              "id": "cupboard.pasta-rice.rice",
+              "title": "Rice",
+              "hint": "Basmati"
+            },
+            {
+              "id": "cupboard.pasta-rice.risotto-rice",
+              "title": "Risotto rice"
+            },
+            {
+              "id": "cupboard.pasta-rice.noodles",
+              "title": "Noodles"
+            },
+            {
+              "id": "cupboard.pasta-rice.couscous",
+              "title": "Couscous"
+            }
+          ]
+        },
+        {
+          "id": "cereals",
+          "title": "Cereals & breakfast",
+          "items": [
+            {
+              "id": "cupboard.cereals.cereal",
+              "title": "Cereal"
+            },
+            {
+              "id": "cupboard.cereals.porridge-oats",
+              "title": "Porridge oats"
+            },
+            {
+              "id": "cupboard.cereals.muesli",
+              "title": "Muesli"
+            },
+            {
+              "id": "cupboard.cereals.granola",
+              "title": "Granola"
+            }
+          ]
+        },
+        {
+          "id": "spreads",
+          "title": "Spreads",
+          "items": [
+            {
+              "id": "cupboard.spreads.jam",
+              "title": "Jam"
+            },
+            {
+              "id": "cupboard.spreads.marmalade",
+              "title": "Marmalade"
+            },
+            {
+              "id": "cupboard.spreads.peanut-butter",
+              "title": "Peanut butter"
+            },
+            {
+              "id": "cupboard.spreads.honey",
+              "title": "Honey"
+            },
+            {
+              "id": "cupboard.spreads.chocolate-spread",
+              "title": "Chocolate spread"
+            },
+            {
+              "id": "cupboard.spreads.yeast-extract",
+              "title": "Yeast extract"
+            }
+          ]
+        },
+        {
+          "id": "condiments",
+          "title": "Condiments",
+          "items": [
+            {
+              "id": "cupboard.condiments.ketchup",
+              "title": "Tomato ketchup"
+            },
+            {
+              "id": "cupboard.condiments.mayonnaise",
+              "title": "Mayonnaise"
+            },
+            {
+              "id": "cupboard.condiments.brown-sauce",
+              "title": "Brown sauce"
+            },
+            {
+              "id": "cupboard.condiments.mustard",
+              "title": "Mustard"
+            },
+            {
+              "id": "cupboard.condiments.soy-sauce",
+              "title": "Soy sauce"
+            },
+            {
+              "id": "cupboard.condiments.worcestershire",
+              "title": "Worcestershire sauce"
+            },
+            {
+              "id": "cupboard.condiments.gravy",
+              "title": "Gravy granules"
+            },
+            {
+              "id": "cupboard.condiments.stock-cubes",
+              "title": "Stock cubes"
+            }
+          ]
+        },
+        {
+          "id": "oils-spices",
+          "title": "Oils, vinegar & spices",
+          "items": [
+            {
+              "id": "cupboard.oils-spices.olive-oil",
+              "title": "Olive oil"
+            },
+            {
+              "id": "cupboard.oils-spices.vegetable-oil",
+              "title": "Vegetable oil"
+            },
+            {
+              "id": "cupboard.oils-spices.vinegar",
+              "title": "Vinegar"
+            },
+            {
+              "id": "cupboard.oils-spices.salt",
+              "title": "Salt"
+            },
+            {
+              "id": "cupboard.oils-spices.black-pepper",
+              "title": "Black pepper"
+            },
+            {
+              "id": "cupboard.oils-spices.mixed-herbs",
+              "title": "Dried mixed herbs"
+            },
+            {
+              "id": "cupboard.oils-spices.paprika",
+              "title": "Paprika"
+            },
+            {
+              "id": "cupboard.oils-spices.cumin",
+              "title": "Cumin"
+            },
+            {
+              "id": "cupboard.oils-spices.curry-powder",
+              "title": "Curry powder"
+            }
+          ]
+        },
+        {
+          "id": "baking",
+          "title": "Home baking",
+          "items": [
+            {
+              "id": "cupboard.baking.plain-flour",
+              "title": "Plain flour"
+            },
+            {
+              "id": "cupboard.baking.self-raising-flour",
+              "title": "Self-raising flour"
+            },
+            {
+              "id": "cupboard.baking.caster-sugar",
+              "title": "Caster sugar"
+            },
+            {
+              "id": "cupboard.baking.granulated-sugar",
+              "title": "Granulated sugar"
+            },
+            {
+              "id": "cupboard.baking.icing-sugar",
+              "title": "Icing sugar"
+            },
+            {
+              "id": "cupboard.baking.baking-powder",
+              "title": "Baking powder"
+            },
+            {
+              "id": "cupboard.baking.vanilla",
+              "title": "Vanilla extract"
+            }
+          ]
+        },
+        {
+          "id": "world",
+          "title": "World foods",
+          "items": [
+            {
+              "id": "cupboard.world.tortillas-kit",
+              "title": "Fajita kit"
+            },
+            {
+              "id": "cupboard.world.curry-paste",
+              "title": "Curry paste"
+            },
+            {
+              "id": "cupboard.world.poppadoms",
+              "title": "Poppadoms"
+            },
+            {
+              "id": "cupboard.world.salsa",
+              "title": "Salsa"
+            },
+            {
+              "id": "cupboard.world.sweet-chilli",
+              "title": "Sweet chilli sauce"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "snacks",
+      "title": "Snacks & Sweets",
+      "subcategories": [
+        {
+          "id": "crisps",
+          "title": "Crisps & nuts",
+          "items": [
+            {
+              "id": "snacks.crisps.crisps",
+              "title": "Crisps",
+              "hint": "Multipack"
+            },
+            {
+              "id": "snacks.crisps.tortilla-chips",
+              "title": "Tortilla chips"
+            },
+            {
+              "id": "snacks.crisps.popcorn",
+              "title": "Popcorn"
+            },
+            {
+              "id": "snacks.crisps.nuts",
+              "title": "Nuts"
+            }
+          ]
+        },
+        {
+          "id": "biscuits",
+          "title": "Biscuits",
+          "items": [
+            {
+              "id": "snacks.biscuits.digestives",
+              "title": "Digestives"
+            },
+            {
+              "id": "snacks.biscuits.chocolate-biscuits",
+              "title": "Chocolate biscuits"
+            },
+            {
+              "id": "snacks.biscuits.rich-tea",
+              "title": "Rich tea"
+            },
+            {
+              "id": "snacks.biscuits.crackers",
+              "title": "Crackers"
+            }
+          ]
+        },
+        {
+          "id": "chocolate-sweets",
+          "title": "Chocolate & sweets",
+          "items": [
+            {
+              "id": "snacks.chocolate-sweets.chocolate-bar",
+              "title": "Chocolate bar"
+            },
+            {
+              "id": "snacks.chocolate-sweets.sharing-bag",
+              "title": "Sweets",
+              "hint": "Sharing bag"
+            },
+            {
+              "id": "snacks.chocolate-sweets.chewing-gum",
+              "title": "Chewing gum"
+            }
+          ]
+        },
+        {
+          "id": "cereal-bars",
+          "title": "Cereal bars & dried fruit",
+          "items": [
+            {
+              "id": "snacks.cereal-bars.cereal-bars",
+              "title": "Cereal bars"
+            },
+            {
+              "id": "snacks.cereal-bars.raisins",
+              "title": "Raisins"
+            },
+            {
+              "id": "snacks.cereal-bars.dried-fruit",
+              "title": "Dried fruit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drinks",
+      "title": "Drinks",
+      "subcategories": [
+        {
+          "id": "tea-coffee",
+          "title": "Tea & coffee",
+          "items": [
+            {
+              "id": "drinks.tea-coffee.tea-bags",
+              "title": "Tea bags"
+            },
+            {
+              "id": "drinks.tea-coffee.herbal-tea",
+              "title": "Herbal tea"
+            },
+            {
+              "id": "drinks.tea-coffee.instant-coffee",
+              "title": "Instant coffee"
+            },
+            {
+              "id": "drinks.tea-coffee.ground-coffee",
+              "title": "Ground coffee"
+            },
+            {
+              "id": "drinks.tea-coffee.coffee-beans",
+              "title": "Coffee beans"
+            },
+            {
+              "id": "drinks.tea-coffee.hot-chocolate",
+              "title": "Hot chocolate"
+            }
+          ]
+        },
+        {
+          "id": "juice",
+          "title": "Juice & smoothies",
+          "items": [
+            {
+              "id": "drinks.juice.orange-juice",
+              "title": "Orange juice"
+            },
+            {
+              "id": "drinks.juice.apple-juice",
+              "title": "Apple juice"
+            },
+            {
+              "id": "drinks.juice.smoothie",
+              "title": "Smoothie"
+            }
+          ]
+        },
+        {
+          "id": "soft-drinks",
+          "title": "Soft drinks & squash",
+          "items": [
+            {
+              "id": "drinks.soft-drinks.cola",
+              "title": "Cola"
+            },
+            {
+              "id": "drinks.soft-drinks.lemonade",
+              "title": "Lemonade"
+            },
+            {
+              "id": "drinks.soft-drinks.squash",
+              "title": "Squash",
+              "hint": "Diluting"
+            },
+            {
+              "id": "drinks.soft-drinks.tonic",
+              "title": "Tonic water"
+            },
+            {
+              "id": "drinks.soft-drinks.sparkling-water",
+              "title": "Sparkling water"
+            },
+            {
+              "id": "drinks.soft-drinks.still-water",
+              "title": "Still water"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alcohol",
+      "title": "Beer, Wine & Spirits",
+      "subcategories": [
+        {
+          "id": "beer-cider",
+          "title": "Beer & cider",
+          "items": [
+            {
+              "id": "alcohol.beer-cider.lager",
+              "title": "Lager"
+            },
+            {
+              "id": "alcohol.beer-cider.ale",
+              "title": "Ale"
+            },
+            {
+              "id": "alcohol.beer-cider.cider",
+              "title": "Cider"
+            },
+            {
+              "id": "alcohol.beer-cider.alcohol-free-beer",
+              "title": "Alcohol-free beer"
+            }
+          ]
+        },
+        {
+          "id": "wine",
+          "title": "Wine",
+          "items": [
+            {
+              "id": "alcohol.wine.red-wine",
+              "title": "Red wine"
+            },
+            {
+              "id": "alcohol.wine.white-wine",
+              "title": "White wine"
+            },
+            {
+              "id": "alcohol.wine.rose-wine",
+              "title": "Rosé wine"
+            },
+            {
+              "id": "alcohol.wine.sparkling-wine",
+              "title": "Sparkling wine",
+              "hint": "Prosecco"
+            }
+          ]
+        },
+        {
+          "id": "spirits",
+          "title": "Spirits",
+          "items": [
+            {
+              "id": "alcohol.spirits.gin",
+              "title": "Gin"
+            },
+            {
+              "id": "alcohol.spirits.vodka",
+              "title": "Vodka"
+            },
+            {
+              "id": "alcohol.spirits.whisky",
+              "title": "Whisky"
+            },
+            {
+              "id": "alcohol.spirits.rum",
+              "title": "Rum"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "household",
+      "title": "Household",
+      "subcategories": [
+        {
+          "id": "cleaning",
+          "title": "Cleaning",
+          "items": [
+            {
+              "id": "household.cleaning.washing-up-liquid",
+              "title": "Washing-up liquid"
+            },
+            {
+              "id": "household.cleaning.dishwasher-tablets",
+              "title": "Dishwasher tablets"
+            },
+            {
+              "id": "household.cleaning.surface-spray",
+              "title": "Surface spray"
+            },
+            {
+              "id": "household.cleaning.bleach",
+              "title": "Bleach"
+            },
+            {
+              "id": "household.cleaning.sponges",
+              "title": "Sponges"
+            },
+            {
+              "id": "household.cleaning.bin-bags",
+              "title": "Bin bags"
+            }
+          ]
+        },
+        {
+          "id": "laundry",
+          "title": "Laundry",
+          "items": [
+            {
+              "id": "household.laundry.washing-liquid",
+              "title": "Washing liquid"
+            },
+            {
+              "id": "household.laundry.washing-capsules",
+              "title": "Washing capsules"
+            },
+            {
+              "id": "household.laundry.fabric-conditioner",
+              "title": "Fabric conditioner"
+            }
+          ]
+        },
+        {
+          "id": "paper",
+          "title": "Paper & foil",
+          "items": [
+            {
+              "id": "household.paper.toilet-roll",
+              "title": "Toilet roll"
+            },
+            {
+              "id": "household.paper.kitchen-roll",
+              "title": "Kitchen roll"
+            },
+            {
+              "id": "household.paper.tissues",
+              "title": "Tissues"
+            },
+            {
+              "id": "household.paper.foil",
+              "title": "Kitchen foil"
+            },
+            {
+              "id": "household.paper.cling-film",
+              "title": "Cling film"
+            },
+            {
+              "id": "household.paper.baking-paper",
+              "title": "Baking paper"
+            },
+            {
+              "id": "household.paper.freezer-bags",
+              "title": "Freezer bags"
+            }
+          ]
+        },
+        {
+          "id": "home-misc",
+          "title": "Home essentials",
+          "items": [
+            {
+              "id": "household.home-misc.batteries",
+              "title": "Batteries"
+            },
+            {
+              "id": "household.home-misc.light-bulbs",
+              "title": "Light bulbs"
+            },
+            {
+              "id": "household.home-misc.matches",
+              "title": "Matches"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "health-beauty",
+      "title": "Health & Beauty",
+      "subcategories": [
+        {
+          "id": "bath-shower",
+          "title": "Bath & shower",
+          "items": [
+            {
+              "id": "health-beauty.bath-shower.shower-gel",
+              "title": "Shower gel"
+            },
+            {
+              "id": "health-beauty.bath-shower.soap",
+              "title": "Hand soap"
+            },
+            {
+              "id": "health-beauty.bath-shower.bubble-bath",
+              "title": "Bubble bath"
+            }
+          ]
+        },
+        {
+          "id": "hair",
+          "title": "Hair care",
+          "items": [
+            {
+              "id": "health-beauty.hair.shampoo",
+              "title": "Shampoo"
+            },
+            {
+              "id": "health-beauty.hair.conditioner",
+              "title": "Conditioner"
+            }
+          ]
+        },
+        {
+          "id": "dental",
+          "title": "Dental",
+          "items": [
+            {
+              "id": "health-beauty.dental.toothpaste",
+              "title": "Toothpaste"
+            },
+            {
+              "id": "health-beauty.dental.toothbrushes",
+              "title": "Toothbrushes"
+            },
+            {
+              "id": "health-beauty.dental.mouthwash",
+              "title": "Mouthwash"
+            },
+            {
+              "id": "health-beauty.dental.floss",
+              "title": "Dental floss"
+            }
+          ]
+        },
+        {
+          "id": "personal-care",
+          "title": "Personal care",
+          "items": [
+            {
+              "id": "health-beauty.personal-care.deodorant",
+              "title": "Deodorant"
+            },
+            {
+              "id": "health-beauty.personal-care.razors",
+              "title": "Razors"
+            },
+            {
+              "id": "health-beauty.personal-care.shaving-foam",
+              "title": "Shaving foam"
+            },
+            {
+              "id": "health-beauty.personal-care.sanitary",
+              "title": "Sanitary products"
+            },
+            {
+              "id": "health-beauty.personal-care.cotton-pads",
+              "title": "Cotton pads"
+            },
+            {
+              "id": "health-beauty.personal-care.sun-cream",
+              "title": "Sun cream"
+            }
+          ]
+        },
+        {
+          "id": "medicine",
+          "title": "Medicine & first aid",
+          "items": [
+            {
+              "id": "health-beauty.medicine.paracetamol",
+              "title": "Paracetamol"
+            },
+            {
+              "id": "health-beauty.medicine.ibuprofen",
+              "title": "Ibuprofen"
+            },
+            {
+              "id": "health-beauty.medicine.plasters",
+              "title": "Plasters"
+            },
+            {
+              "id": "health-beauty.medicine.vitamins",
+              "title": "Vitamins"
+            },
+            {
+              "id": "health-beauty.medicine.cold-remedy",
+              "title": "Cold & flu remedy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "baby",
+      "title": "Baby & Toddler",
+      "subcategories": [
+        {
+          "id": "nappies-wipes",
+          "title": "Nappies & wipes",
+          "items": [
+            {
+              "id": "baby.nappies-wipes.nappies",
+              "title": "Nappies"
+            },
+            {
+              "id": "baby.nappies-wipes.baby-wipes",
+              "title": "Baby wipes"
+            },
+            {
+              "id": "baby.nappies-wipes.nappy-bags",
+              "title": "Nappy bags"
+            }
+          ]
+        },
+        {
+          "id": "baby-food",
+          "title": "Baby food & milk",
+          "items": [
+            {
+              "id": "baby.baby-food.baby-milk",
+              "title": "Baby milk",
+              "hint": "Formula"
+            },
+            {
+              "id": "baby.baby-food.baby-food",
+              "title": "Baby food",
+              "hint": "Pouches or jars"
+            },
+            {
+              "id": "baby.baby-food.baby-snacks",
+              "title": "Baby snacks"
+            }
+          ]
+        },
+        {
+          "id": "baby-toiletries",
+          "title": "Baby toiletries",
+          "items": [
+            {
+              "id": "baby.baby-toiletries.baby-bath",
+              "title": "Baby bath"
+            },
+            {
+              "id": "baby.baby-toiletries.baby-lotion",
+              "title": "Baby lotion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pets",
+      "title": "Pets",
+      "subcategories": [
+        {
+          "id": "cat",
+          "title": "Cat",
+          "items": [
+            {
+              "id": "pets.cat.cat-food-wet",
+              "title": "Cat food",
+              "hint": "Pouches"
+            },
+            {
+              "id": "pets.cat.cat-food-dry",
+              "title": "Dry cat food"
+            },
+            {
+              "id": "pets.cat.cat-litter",
+              "title": "Cat litter"
+            },
+            {
+              "id": "pets.cat.cat-treats",
+              "title": "Cat treats"
+            }
+          ]
+        },
+        {
+          "id": "dog",
+          "title": "Dog",
+          "items": [
+            {
+              "id": "pets.dog.dog-food-wet",
+              "title": "Dog food",
+              "hint": "Tins or pouches"
+            },
+            {
+              "id": "pets.dog.dog-food-dry",
+              "title": "Dry dog food"
+            },
+            {
+              "id": "pets.dog.dog-treats",
+              "title": "Dog treats"
+            },
+            {
+              "id": "pets.dog.poo-bags",
+              "title": "Poo bags"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
