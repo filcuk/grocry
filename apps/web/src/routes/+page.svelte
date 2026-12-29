@@ -51,12 +51,12 @@
                 : `Check off ${row.item.title}`}
               onclick={() => (row.checked ? recent.undo(row.itemId) : recent.check(row))}
             >
-              <span class="tick" aria-hidden="true">{row.checked ? '✓' : ''}</span>
+              <span class="tick" aria-hidden="true"><span class="mark">✓</span></span>
               <span class="text">
-                <span class="title">{row.item.title}</span>
+                <span class="title"><span class="strike">{row.item.title}</span></span>
                 {#if row.item.hint}<span class="hint">{row.item.hint}</span>{/if}
               </span>
-              {#if row.checked}<span class="undo" aria-hidden="true">Undo</span>{/if}
+              <span class="undo" aria-hidden="true">Undo</span>
               <ItemIcon icon={itemIcon(row.item)} />
             </button>
           </li>
@@ -115,26 +115,24 @@
     text-align: left;
   }
 
-  .row:active {
-    background: var(--border);
-  }
-
-  /* Time left to undo: fills to the right, then the row leaves that way. Behind the row's content. */
-  .checked::before {
+  /* Time left to undo: fills to the right, then the row leaves that way. Behind the
+     row's content. This and the tick and strike below are transitions, so an undo
+     runs them backwards from wherever they are. */
+  .row::before {
     content: '';
     position: absolute;
     z-index: -1;
     inset: 0;
     background: var(--accent);
     opacity: 0.15;
+    transform: scaleX(0);
     transform-origin: left;
-    animation: fill var(--undo-time) linear forwards;
+    transition: transform 300ms ease-out;
   }
 
-  @keyframes fill {
-    from {
-      transform: scaleX(0);
-    }
+  .checked::before {
+    transform: scaleX(1);
+    transition: transform var(--undo-time) linear;
   }
 
   .tick {
@@ -147,12 +145,24 @@
     border-radius: 50%;
     color: var(--accent-text);
     font-size: 0.9rem;
+    transition:
+      background-color 200ms,
+      border-color 200ms;
   }
 
-  .row:active .tick,
   .checked .tick {
-    background: var(--accent);
+    background-color: var(--accent);
     border-color: var(--accent);
+  }
+
+  /* Drawn from left to right. */
+  .mark {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 250ms ease-out;
+  }
+
+  .checked .mark {
+    clip-path: inset(0);
   }
 
   .text {
@@ -167,14 +177,37 @@
     overflow-wrap: anywhere;
   }
 
-  .checked .title {
-    text-decoration: line-through;
-    text-decoration-thickness: 2px;
+  /* A background rather than `line-through`, which can't be drawn gradually. On an
+     inline element it runs on from one line of a long title to the next. */
+  .strike {
+    background: linear-gradient(currentColor, currentColor) 0 58% / 0 2px no-repeat;
+    transition: background-size 300ms ease-out;
   }
 
+  .checked .strike {
+    background-size: 100% 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .row:not(.checked)::before,
+    .tick,
+    .mark,
+    .strike,
+    .undo {
+      transition: none;
+    }
+  }
+
+  /* Always takes up its space, so long titles don't wrap differently once checked. */
   .undo {
     font-weight: 600;
     color: var(--accent);
+    opacity: 0;
+    transition: opacity 200ms;
+  }
+
+  .checked .undo {
+    opacity: 1;
   }
 
   .hint {

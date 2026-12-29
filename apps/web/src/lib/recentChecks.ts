@@ -3,7 +3,7 @@ import type { Actions } from './data/actions.js';
 import type { ListRow } from './view.js';
 
 /** How long a checked-off row stays on screen so it can be undone. */
-export const UNDO_MS = 5000;
+export const UNDO_MS = 3000;
 
 export interface HeldRow {
   /** The row as it was when checked off; its `addedAt` keeps the position. */
