@@ -4,7 +4,7 @@ import { defineConfig } from 'vitest/config';
 
 const server = process.env.GROCRY_SERVER ?? 'http://localhost:3000';
 
-// Icons are supplied by the owner (GRCY-18) and live in `static/icons/`.
+// Icons are exported from `design/icon-concepts.html` (GRCY-18) and live in `static/icons/`.
 // Nothing here generates artwork; missing files are simply not precached.
 const icons = [
   { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },

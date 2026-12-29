@@ -24,7 +24,10 @@
 </script>
 
 <header>
-  <a class="brand" href={resolve('/')}>Grocry</a>
+  <a class="brand" href={resolve('/')}>
+    <img src="/icons/logo.svg" alt="" width="32" height="32" />
+    <span class="name">Grocry</span>
+  </a>
   <span class={['status', { online: $status === 'online' }]} role="status">{statusLabel}</span>
   {#if keepScreenOn.supported}
     <button
@@ -56,15 +59,29 @@
     border-bottom: 1px solid var(--border);
   }
 
+  /* The name shows only if it fits. The brand gives up its space first; the name then
+     wraps to a second line, which is cut off but still there for screen readers. */
   .brand {
+    display: flex;
+    flex-wrap: wrap;
+    flex: 0 100000 auto;
+    column-gap: 6px;
+    min-width: 44px;
+    height: 44px;
+    overflow: hidden;
+    padding: 0 4px;
     font-size: 1.3rem;
     font-weight: 800;
+    line-height: 44px;
     text-decoration: none;
-    padding: 8px 4px;
+  }
+
+  .brand img {
+    margin: 6px 0;
   }
 
   .status {
-    flex: 1;
+    flex: 1 1 auto;
     font-size: 0.85rem;
     color: var(--muted);
   }
@@ -74,6 +91,7 @@
   }
 
   .wake {
+    flex: none;
     min-height: 44px;
     padding: 0 14px;
     border: 1px solid var(--border);

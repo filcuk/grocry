@@ -23,7 +23,7 @@ grocry/
 │   │   └── test/               # Integration tests
 │   └── web/                    # SvelteKit PWA
 │       ├── vite.config.ts      # SvelteKit, PWA and dev proxy config
-│       ├── static/             # Copied as-is (owner-supplied app icons in icons/, OpenMoji icons in item-icons/ and ui-icons/)
+│       ├── static/             # Copied as-is (app icons in icons/, OpenMoji icons in item-icons/ and ui-icons/)
 │       └── src/
 │           ├── app.html, app.css, app.d.ts
 │           ├── lib/
@@ -40,6 +40,7 @@ grocry/
 │               ├── +page.svelte                 # Shopping list
 │               ├── add/…/[category]/[sub]/      # Drill-down add screens
 │               └── items/new, items/[id]/       # Create and edit items
+├── design/icon-concepts.html    # App icon concepts and the source of the exported icons
 ├── scripts/export-image.mjs    # `pnpm export`: release image → deployments/ (git-ignored)
 ├── Dockerfile, docker-compose.yml, .dockerignore
 ├── eslint.config.js, .prettierrc.json, tsconfig.base.json, vitest.config.ts

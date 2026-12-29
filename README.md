@@ -46,7 +46,7 @@ Configuration (environment variables):
 
 ### App icons
 
-The app's own icons are not included. Add these to `apps/web/static/` before building:
+The app icons are included in `apps/web/static/`. To use your own, replace these files before building:
 
 | File                          | Size                                              |
 | ----------------------------- | ------------------------------------------------- |
@@ -54,6 +54,7 @@ The app's own icons are not included. Add these to `apps/web/static/` before bui
 | `icons/icon-512.png`          | 512×512                                           |
 | `icons/icon-512-maskable.png` | 512×512 (maskable, keep content in the safe zone) |
 | `icons/apple-touch-icon.png`  | 180×180                                           |
+| `icons/logo.svg`              | Square, transparent (app header)                  |
 | `favicon.png`                 | 48×48                                             |
 
 ### Installing on your phone
@@ -63,7 +64,7 @@ Open the site in your browser and choose **Add to home screen** (Firefox Android
 ## Troubleshooting
 
 - **Stuck on "Connecting…"**: the reverse proxy is probably not forwarding WebSockets on `/ws`. Check `https://<your-host>/healthz` returns `{"ok":true,…}`.
-- **No "Add to home screen" option**: the app icons are missing, or the site is not served over HTTPS.
+- **No "Add to home screen" option**: the site is not served over HTTPS, or the app icons are missing.
 - **No "Keep screen on" button**: your browser doesn't support the Screen Wake Lock API (Firefox needs version 126+).
 - **"A new version is available"**: tap **Reload** to update. Nothing is lost; unsent changes stay on the device.
 - **Start a device from scratch**: clear the site's data in the browser. Anything not yet synced on that device is lost.
