@@ -4,7 +4,7 @@
 services:
   grocry:
     build: .
-    image: grocry:latest
+    image: ghcr.io/filcuk/grocry:latest
     restart: unless-stopped
     ports:
       # Bind to localhost so only the reverse proxy can reach it.

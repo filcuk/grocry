@@ -88,8 +88,8 @@ This builds the app and plays a fixed storyboard on two phones that sync through
 ## Docker
 
 ```sh
-docker build -t grocry .
-docker run --rm -p 3000:3000 -v grocry-data:/data grocry
+docker build -t ghcr.io/filcuk/grocry .
+docker run --rm -p 3000:3000 -v grocry-data:/data ghcr.io/filcuk/grocry
 ```
 
 Or use `docker compose up -d --build` with the example `docker-compose.yml`.
@@ -104,7 +104,7 @@ git tag v0.1.0   # once per release
 pnpm export      # → deployments/grocry-v0.1.0.tar.gz
 ```
 
-`pnpm export` finds the highest `vX.Y.Z` git tag, builds the image from that tag's source (uncommitted and newer changes are left out) and saves it tagged as both `grocry:vX.Y.Z` and `grocry:latest`. Docker must be running. For a server with another architecture, set `DOCKER_DEFAULT_PLATFORM`, e.g. `linux/arm64`.
+`pnpm export` finds the highest `vX.Y.Z` git tag, builds the image from that tag's source (uncommitted and newer changes are left out) and saves it tagged as both `ghcr.io/filcuk/grocry:vX.Y.Z` and `ghcr.io/filcuk/grocry:latest`. Docker must be running. For a server with another architecture, set `DOCKER_DEFAULT_PLATFORM`, e.g. `linux/arm64`.
 
 On the server, next to `docker-compose.yml`:
 

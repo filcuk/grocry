@@ -9,7 +9,9 @@ import { join, relative } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { createGzip } from 'node:zlib';
 
-const IMAGE = 'grocry';
+const NAME = 'grocry';
+/** Same name as on GitHub's container registry, so a published image can replace an export. */
+const IMAGE = `ghcr.io/filcuk/${NAME}`;
 const root = join(import.meta.dirname, '..');
 const outDir = join(root, 'deployments');
 
@@ -60,7 +62,7 @@ async function main() {
   await Promise.all([pipeline(source.child.stdout, build.child.stdin), source.done, build.done]);
 
   mkdirSync(outDir, { recursive: true });
-  const file = join(outDir, `${IMAGE}-${version}.tar.gz`);
+  const file = join(outDir, `${NAME}-${version}.tar.gz`);
   const partial = `${file}.partial`;
   try {
     const save = run(
@@ -79,7 +81,7 @@ async function main() {
 
   const size = (statSync(file).size / 1024 / 1024).toFixed(0);
   console.log(`\nSaved ${relative(root, file)} (${size} MB)`);
-  console.log(`Load it on the server with: docker load -i ${IMAGE}-${version}.tar.gz`);
+  console.log(`Load it on the server with: docker load -i ${NAME}-${version}.tar.gz`);
 }
 
 main().catch((err) => {
