@@ -1,1 +1,66 @@
-# grocry
+# Grocry
+
+Finally, a shopping list that doesn't suck.
+
+- **Offline first**: works with no signal; changes sync when you're back online.
+- **Live editing**: everyone sharing the list sees changes within about a second.
+- **Keyboardless**: add items by tapping through categories, no typing needed.
+
+Grocry is a self-hosted web app (PWA) you install to your phone's home screen. It ships as a single Docker container.
+
+## Using it
+
+- **List**: tap an item to check it off. It leaves the list but stays in the catalogue for next time.
+- **Add**: tap **Add**, then a category, a subcategory and the items you want. Tap an item again to take it back off. **Done** returns to the list.
+- **Your own items**: use **New item…** at the end of any subcategory, or **Edit** on an item to rename, move or delete it. Built-in items can be edited too.
+- **Screen on**: the header toggle keeps the screen awake while you shop.
+- **Status**: the header shows _Synced_, _Connecting…_ or _Offline · N unsent_.
+
+## Running it
+
+```sh
+docker compose up -d --build
+```
+
+This serves the app on `127.0.0.1:3000` and stores data in the `grocry-data` volume (SQLite at `/data/grocry.sqlite`). See [`docker-compose.yml`](docker-compose.yml).
+
+**Grocry has no login.** Anyone who can reach it can edit the list. Put it behind a reverse proxy that handles authentication (for example Authelia, Authentik or HTTP basic auth). The proxy must:
+
+- serve it over HTTPS (needed for installing the app and for the service worker), and
+- forward WebSocket upgrades on `/ws`.
+
+Configuration (environment variables):
+
+| Variable    | Default   | Purpose                                     |
+| ----------- | --------- | ------------------------------------------- |
+| `PORT`      | `3000`    | HTTP port                                   |
+| `HOST`      | `0.0.0.0` | Bind address                                |
+| `DATA_DIR`  | `/data`   | SQLite location                             |
+| `LOG_LEVEL` | `info`    | `fatal`, `error`, `warn`, `info` or `debug` |
+
+### App icons
+
+Icons are not included. Add these to `apps/web/static/` before building:
+
+| File                          | Size                                              |
+| ----------------------------- | ------------------------------------------------- |
+| `icons/icon-192.png`          | 192×192                                           |
+| `icons/icon-512.png`          | 512×512                                           |
+| `icons/icon-512-maskable.png` | 512×512 (maskable, keep content in the safe zone) |
+| `icons/apple-touch-icon.png`  | 180×180                                           |
+| `favicon.png`                 | 48×48                                             |
+
+### Installing on your phone
+
+Open the site in your browser and choose **Add to home screen** (Firefox Android 126+ and Chrome are supported). It then launches full screen and works offline.
+
+## Troubleshooting
+
+- **Stuck on "Connecting…"**: the reverse proxy is probably not forwarding WebSockets on `/ws`. Check `https://<your-host>/healthz` returns `{"ok":true,…}`.
+- **No "Add to home screen" option**: the app icons are missing, or the site is not served over HTTPS.
+- **No "Screen on" toggle**: your browser doesn't support the Screen Wake Lock API (Firefox needs version 126+).
+- **"A new version is available"**: tap **Reload** to update. Nothing is lost; unsent changes stay on the device.
+- **Start a device from scratch**: clear the site's data in the browser. Anything not yet synced on that device is lost.
+- **Back up**: copy `grocry.sqlite` from the data volume while the container is stopped.
+
+Developers: see [DEVELOPMENT.md](DEVELOPMENT.md).

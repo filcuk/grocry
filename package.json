@@ -7,6 +7,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "dev": "pnpm --parallel --filter @grocry/server --filter @grocry/web dev",
     "build": "pnpm -r build",
     "test": "vitest run",
     "test:watch": "vitest",

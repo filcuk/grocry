@@ -1,0 +1,86 @@
+# Development
+
+## Prerequisites
+
+- Node.js 22 or later (developed on 26)
+- pnpm 11 (`npm install -g pnpm@11`)
+- Docker (optional, for the container image)
+
+## Setup
+
+```sh
+pnpm install
+```
+
+pnpm only runs install scripts for packages listed under `allowBuilds` in `pnpm-workspace.yaml` (`better-sqlite3`, `esbuild`).
+
+## Running locally
+
+```sh
+pnpm dev
+```
+
+This starts:
+
+- **server** on http://localhost:3000 (`tsx watch`, SQLite in `apps/server/data/`), and
+- **web** on Vite's dev server (usually http://localhost:5173; it prints the URL), which proxies `/api`, `/ws` and `/healthz` to the server.
+
+Use the Vite URL during development. Set `GROCRY_SERVER` to point the proxy elsewhere. The service worker is disabled in dev, so test offline behaviour with a production build:
+
+```sh
+pnpm build
+cd apps/server && pnpm start   # serves ../web/build on :3000
+```
+
+## Scripts (root)
+
+| Command             | What it does                                                             |
+| ------------------- | ------------------------------------------------------------------------ |
+| `pnpm dev`          | Server and web dev servers in parallel                                   |
+| `pnpm build`        | Build all packages (web → `apps/web/build`, server → `apps/server/dist`) |
+| `pnpm test`         | All Vitest projects once                                                 |
+| `pnpm test:watch`   | Vitest in watch mode                                                     |
+| `pnpm lint`         | ESLint                                                                   |
+| `pnpm typecheck`    | `tsc` (shared, server) and `svelte-check` (web)                          |
+| `pnpm format`       | Prettier write                                                           |
+| `pnpm format:check` | Prettier check                                                           |
+
+Run one package's tests with `pnpm exec vitest run --project @grocry/web` (or `@grocry/server`, `@grocry/shared`).
+
+## Tests
+
+- **`packages/shared`:** HLC, event schema, reducer (order independence, idempotency, last writer wins) and seed catalogue validity.
+- **`apps/server/test`:** WebSocket and HTTP integration tests against an in-memory SQLite database, including two clients converging.
+- **`apps/web/src/lib`:** sync client and stores tested against the real server (imported from `@grocry/server`), using `fake-indexeddb`.
+
+### Manual checks before a release
+
+1. **Live sync (GRCY-22):** `docker compose up --build`, open two browsers, and check a change in one appears in the other within about 1 s.
+2. **Offline (GRCY-23):** in DevTools go offline, make changes and reload; the app must still start. Go back online and confirm the changes sync.
+3. **Android (GRCY-24):** in Firefox Android, choose "Add to home screen", launch it offline, and check the Screen on toggle keeps the screen awake.
+
+## Server configuration
+
+| Variable     | Default (dev)  | Purpose                         |
+| ------------ | -------------- | ------------------------------- |
+| `PORT`       | `3000`         | HTTP port                       |
+| `HOST`       | `0.0.0.0`      | Bind address                    |
+| `DATA_DIR`   | `./data`       | Directory for `grocry.sqlite`   |
+| `STATIC_DIR` | `../web/build` | Web build to serve (if present) |
+| `LOG_LEVEL`  | `info`         | Pino log level                  |
+
+## Docker
+
+```sh
+docker build -t grocry .
+docker run --rm -p 3000:3000 -v grocry-data:/data grocry
+```
+
+Or use `docker compose up -d --build` with the example `docker-compose.yml`.
+
+- **Image:** multi-stage, based on `node:26-slim`. It runs as `node`, keeps its data in the `/data` volume and has a healthcheck on `/healthz`.
+- **Packaging:** the server is copied out with production dependencies only, using `pnpm deploy --prod --legacy`.
+
+## CI/CD
+
+None yet (see [TODO.md](TODO.md)). Until then, run `pnpm lint && pnpm typecheck && pnpm test && pnpm format:check && pnpm build` before merging.

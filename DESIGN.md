@@ -1,0 +1,62 @@
+# Design
+
+Decisions that shape Grocry and should be respected when contributing. Spec keys (`GRCY-xx`) refer to Orbit project FP2612.01.
+
+## Data model: an event log (GRCY-03, 04, 11)
+
+All state changes are immutable events. They are validated by zod schemas in `packages/shared/src/events.ts`:
+
+```ts
+{ id: uuid, type, listId, itemId, payload, ts: HLC, clientId }
+```
+
+Phase-1 event types are `item.created`, `item.updated`, `item.deleted`, `list.item_added`, `list.item_checked` and `list.item_removed`.
+
+**Why a custom log rather than a CRDT library:** the domain is small, and the log doubles as usage history for future suggestions. It also keeps the server a dumb, append-only relay. Merging is a set union of events.
+
+**The reducer** (`packages/shared/src/reducer.ts`) folds events sorted by `(ts, id)` over the seed catalogue. Because order is total and deterministic, every device that has the same set of events computes identical state.
+
+- **Item fields:** last writer wins, field by field. Concurrent edits to different fields of the same item both survive.
+- **List membership:** last writer wins between add and check/remove. A check takes the item off the list but leaves it in the catalogue (GRCY-10).
+- **Re-adding:** adding an item that is already on the list keeps its original `addedAt`.
+- **Unknown items:** updates to unknown items are ignored, and deleted items are hidden from the list.
+
+Every event carries `listId` (only `"default"` for now) so multiple lists (GRCY-25) need no migration (GRCY-06).
+
+## Clock: hybrid logical clock
+
+Timestamps are HLC strings, `<wall ms, 15 digits>:<counter, 4 hex>:<clientId>`. Their fixed width makes string comparison equal causal order. A client observes every remote timestamp it receives, so its later edits always sort after what it has seen, even when device clocks are skewed. The clock is persisted, so it never goes backwards across reloads.
+
+## Catalogue (GRCY-07, 08)
+
+The catalogue has three fixed levels: Category > Subcategory > Item. The UK seed (`seed.json`) is static and versioned. Its IDs are slugs such as `bakery.pastry.danish` and **never change**. A seed item's `path` comes from where it sits in the tree.
+
+Seed items are not events, which keeps the log small. Edits and deletions are ordinary events that override them. Custom items get `custom.<uuid>` IDs.
+
+## Sync (GRCY-02, 05)
+
+- **Client writes:** every local change is written to `events` and `outbox` in one IndexedDB transaction, then pushed over `/ws`. It stays in the outbox until the server acks it, so offline changes survive reloads (GRCY-01).
+- **Server:** stores events with `INSERT OR IGNORE`, assigns a monotonic `seq` and broadcasts newly stored events to every client, the sender included. It never interprets events beyond validating them.
+- **Connecting:** a client opens the socket first, then catches up with `GET /api/events?since=<lastSeq>`. Doing it in that order means nothing is missed, and any overlap is harmless because merging is idempotent.
+- **`lastSeq`:** only advances over contiguous seqs. A gap in broadcasts triggers a catch-up, so a dropped connection can never skip events.
+- **Rejected events:** dropped locally as well, so devices don't diverge.
+- **Reconnects:** jittered exponential backoff (1 s up to 30 s), plus an immediate retry when the browser comes back online or the tab becomes visible.
+
+Phase 1 trades efficiency for simplicity. The client re-reduces the whole log on every change, and the server keeps every event forever. Snapshots and compaction are deferred to GRCY-29.
+
+## Security (GRCY-15)
+
+There is no authentication or user model. Grocry trusts whoever can reach it and must sit behind an authenticating reverse proxy. `clientId` identifies a device, not a person. The server validates every event's shape but not intent.
+
+## Frontend (GRCY-12, 13, 14, 18)
+
+- **Rendering:** a client-only SPA (`ssr = false`) that boots entirely from IndexedDB. The service worker precaches the app shell, and every page the browser loads falls back to it, except `/api`, `/ws` and `/healthz`.
+- **Updates:** the service worker uses **prompt** mode. A new version waits for the user to tap Reload, so the app never reloads itself while you are mid-shop.
+- **Touch-first:** large rows and tiles, touch targets of at least 44px, and adding items without typing. Typing is only needed in the item form.
+- **List order:** items are grouped by category in catalogue order, oldest first within each group. Ordering to match a shop's aisles is GRCY-31.
+- **No generated artwork:** labels are text, and icons are supplied by the owner.
+- **Keep screen on:** uses the Screen Wake Lock API, re-acquired on `visibilitychange`. The preference is remembered per device in `localStorage`.
+
+## Deployment (GRCY-16)
+
+Grocry ships as one container. The Node server serves the static web build alongside `/api` and `/ws` on port 3000, and SQLite (WAL mode) lives in the `/data` volume. The server and `@grocry/shared` are bundled into one file, so the runtime image holds only production npm dependencies.

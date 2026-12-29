@@ -1,0 +1,49 @@
+# Structure
+
+```
+grocry/
+├── packages/
+│   └── shared/                 # Code used by both client and server (no I/O)
+│       └── src/
+│           ├── events.ts       # zod event schemas, DEFAULT_LIST_ID
+│           ├── hlc.ts          # Hybrid logical clock
+│           ├── reducer.ts      # Deterministic reducer and selectors
+│           ├── catalogue.ts    # Typed access to the seed catalogue
+│           ├── seed.json       # UK seed catalogue (stable IDs)
+│           ├── protocol.ts     # WebSocket messages and HTTP page types
+│           └── *.test.ts
+├── apps/
+│   ├── server/                 # Node sync server
+│   │   ├── src/
+│   │   │   ├── app.ts          # Fastify app: /healthz, /api/events, /ws, static files
+│   │   │   ├── db.ts           # SQLite event store
+│   │   │   ├── config.ts       # Environment config
+│   │   │   └── main.ts         # Entry point, graceful shutdown
+│   │   ├── scripts/build.mjs   # esbuild bundle → dist/main.js
+│   │   └── test/               # Integration tests
+│   └── web/                    # SvelteKit PWA
+│       ├── vite.config.ts      # SvelteKit, PWA and dev proxy config
+│       ├── static/             # Copied as-is (owner-supplied icons go in icons/)
+│       └── src/
+│           ├── app.html, app.css, app.d.ts
+│           ├── lib/
+│           │   ├── data/       # Dexie DB, sync client, stores, actions, app singleton
+│           │   ├── ui/         # Shared components (Breadcrumb, ItemForm, UpdateBanner)
+│           │   ├── view.ts     # Pure helpers deriving UI data from state
+│           │   └── wakeLock.svelte.ts
+│           └── routes/
+│               ├── +page.svelte                 # Shopping list
+│               ├── add/…/[category]/[sub]/      # Drill-down add screens
+│               └── items/new, items/[id]/       # Create and edit items
+├── Dockerfile, docker-compose.yml, .dockerignore
+├── eslint.config.js, .prettierrc.json, tsconfig.base.json, vitest.config.ts
+└── AGENTS.md, README.md, DESIGN.md, DEVELOPMENT.md, STRUCTURE.md, TODO.md
+```
+
+## Why this layout
+
+- **`packages/shared` holds the contract.** Event schemas, the reducer and protocol types live in one place, so client and server can't drift apart. It is pure TypeScript with no I/O, which makes it easy to test.
+- **`apps/server` is a thin relay.** It validates, stores and broadcasts events but never interprets them. All domain logic lives in `shared`.
+- **`apps/web/src/lib/data` keeps storage and sync separate from the UI.** Components use `getGrocry()` for stores and actions and never touch Dexie or sockets directly.
+- **Routes mirror the add flow:** `/add` → `/add/[category]` → `/add/[category]/[sub]`, so the breadcrumb follows the URL.
+- **Imports:** the web app imports the server only in tests (`@grocry/server/app`, `@grocry/server/db`), so it can test sync against the real server.

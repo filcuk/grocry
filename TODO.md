@@ -1,0 +1,25 @@
+# TODO
+
+## Waiting on the owner
+
+- [ ] Supply app icons and favicon (GRCY-18); see the list in [README.md](README.md#app-icons).
+- [ ] Run the manual checks in [DEVELOPMENT.md](DEVELOPMENT.md#manual-checks-before-a-release): live sync (GRCY-22), offline boot and resync (GRCY-23), Firefox Android install and wake lock (GRCY-24).
+- [ ] Review the seed catalogue (`packages/shared/src/seed.json`) before real use. IDs are frozen once events reference them.
+
+## Phase 2 (deferred in spec)
+
+- [ ] GRCY-25 Multiple lists (`list.created`, `list.renamed`; events already carry `listId`).
+- [ ] GRCY-26 Suggestions based on add and check history in the event log.
+- [ ] GRCY-27 Search and quick add.
+- [ ] GRCY-28 Quantities and notes per list entry. The `list.*` payloads are empty and strict today, so this needs a schema change.
+- [ ] GRCY-29 Snapshots and compaction of the event log. This also fixes the full re-reduce on every change.
+- [ ] GRCY-30 Undo check-off.
+- [ ] GRCY-31 Manual reordering and shop-aisle ordering. Today the list is grouped by category in catalogue order.
+
+## Postponed from phase 1
+
+- [ ] CI pipeline (lint, typecheck, test, format check, build, Docker image).
+- [ ] Svelte component and end-to-end browser tests (e.g. Playwright). Only data and logic layers are tested automatically today.
+- [ ] Long-lived cache headers for `/_app/immutable/*` on the server.
+- [ ] Server limits beyond message size, such as per-connection rate limiting and a total event cap.
+- [ ] Surface sync errors and server rejections in the UI. Today they are logged to the console.
