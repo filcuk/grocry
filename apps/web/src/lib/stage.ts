@@ -90,18 +90,18 @@ function slideSideways(copy: HTMLElement, next: HTMLElement, sign: 1 | -1) {
 /** Moves everything below the breadcrumb, which stays put and just shows the new level. */
 function slideContents(copy: HTMLElement, next: HTMLElement, sign: 1 | -1) {
   const crumbs = next.querySelector(':scope > nav');
-  const edge = crumbs?.getBoundingClientRect().bottom ?? next.getBoundingClientRect().top;
+  const edge = Math.max(0, crumbs?.getBoundingClientRect().bottom ?? 0);
   const distance = sign * window.innerHeight;
 
   const slide = (screen: HTMLElement, from: number, to: number) => {
     for (const el of screen.querySelectorAll(':scope > :not(nav)')) {
-      const { top } = el.getBoundingClientRect();
-      // Hides whatever is above the edge, so nothing passes over the breadcrumb.
-      const frame = (y: number) => ({
-        transform: `translateY(${y}px)`,
-        clipPath: `inset(${edge - top - y}px -12px -12px)`,
-      });
-      el.animate([frame(from), frame(to)], SLIDE);
+      const { top, bottom } = el.getBoundingClientRect();
+      // Shows only what is in the window when at rest, or the rest of a long level would
+      // cover the other one. It must not change on the way: browsers may move the element
+      // and update its clip out of step.
+      const clipPath = `inset(${edge - top}px -12px ${bottom - window.innerHeight}px)`;
+      const transform = [from, to].map((y) => `translateY(${y}px)`);
+      el.animate({ transform, clipPath: [clipPath, clipPath] }, SLIDE);
     }
   };
   // The old breadcrumb keeps its space, but only the new one shows.

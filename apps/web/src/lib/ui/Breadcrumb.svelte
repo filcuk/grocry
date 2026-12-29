@@ -23,11 +23,21 @@
 </nav>
 
 <style>
+  /* Catalogue contents pass behind it (see `stage.ts`); the shadow covers the page padding. */
+  nav {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 6px;
+    padding: 4px 0 8px;
+    background: var(--bg);
+    box-shadow: 0 -12px var(--bg);
+  }
+
   ol {
     display: flex;
     flex-wrap: wrap;
     gap: 4px;
-    margin: 4px 0 14px;
+    margin: 0;
     padding: 0;
     list-style: none;
     font-size: 1.05rem;
