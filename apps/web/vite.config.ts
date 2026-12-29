@@ -22,6 +22,10 @@ export default defineConfig({
           adapter: adapter({ fallback: 'index.html' }),
         },
         {
+          // SvelteKit builds with a relative base; without this, opening a nested page
+          // looks for the service worker next to it (`/items/sw.js`) and fails.
+          base: '/',
+          scope: '/',
           strategies: 'generateSW',
           registerType: 'prompt',
           // Registered from the root layout via `virtual:pwa-register/svelte`.
@@ -45,7 +49,8 @@ export default defineConfig({
             spa: true,
           },
           generateSW: {
-            navigateFallback: '/',
+            // Must match a precached URL (`kit.adapterFallback`), or the worker fails to start.
+            navigateFallback: 'index.html',
             // Never serve the app shell for sync endpoints.
             navigateFallbackDenylist: [/^\/api\//, /^\/ws$/, /^\/healthz$/],
             cleanupOutdatedCaches: true,
