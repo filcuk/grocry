@@ -4,6 +4,7 @@
   import { page } from '$app/state';
   import { getGrocry } from '#lib/data/index.ts';
   import Breadcrumb from '#lib/ui/Breadcrumb.svelte';
+  import { tint } from '#lib/tint.ts';
   import { countOnList } from '#lib/view.ts';
 
   const { state: appState } = getGrocry();
@@ -26,7 +27,8 @@
         {const count = $derived(countOnList($appState, category.id, sub.id))}
         <li>
           <a
-            class="tile"
+            class="tile tinted"
+            style={tint([category.color])}
             href={resolve('/add/[category]/[sub]', { category: category.id, sub: sub.id })}
           >
             <span class="title">{sub.title}</span>

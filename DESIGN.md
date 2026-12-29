@@ -55,6 +55,7 @@ There is no authentication or user model. Grocry trusts whoever can reach it and
 - **Touch-first:** large rows and tiles, touch targets of at least 44px, and adding items without typing. Typing is only needed in the item form.
 - **List order:** items are grouped by category in catalogue order, oldest first within each group. Ordering to match a shop's aisles is GRCY-31.
 - **No generated artwork:** labels are text, and icons are supplied by the owner.
+- **Colour as a memory aid:** every tile is lightly tinted. Seed items carry one or two `colors` (two make a gradient, e.g. eggs are white to yellow), and categories carry a `color` that custom items fall back to. Tiles in a grid are all the same size, so positions can be learned.
 - **Keep screen on:** uses the Screen Wake Lock API, re-acquired on `visibilitychange`. The preference is remembered per device in `localStorage`.
 
 ## Deployment (GRCY-16)

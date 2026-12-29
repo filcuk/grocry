@@ -16,6 +16,8 @@ export interface Subcategory {
 export interface Category {
   id: string;
   title: string;
+  /** Tint for the category tile and fallback for its items (hex). */
+  color: string;
   subcategories: Subcategory[];
 }
 
@@ -24,10 +26,11 @@ interface SeedFile {
   categories: {
     id: string;
     title: string;
+    color: string;
     subcategories: {
       id: string;
       title: string;
-      items: { id: string; title: string; hint?: string }[];
+      items: { id: string; title: string; hint?: string; colors: string[] }[];
     }[];
   }[];
 }
@@ -40,6 +43,7 @@ export const SEED_VERSION = data.version;
 export const categories: readonly Category[] = data.categories.map((c) => ({
   id: c.id,
   title: c.title,
+  color: c.color,
   subcategories: c.subcategories.map((s) => ({ id: s.id, title: s.title })),
 }));
 
@@ -50,6 +54,7 @@ export const seedItems: readonly SeedItem[] = data.categories.flatMap((c) =>
       id: i.id,
       title: i.title,
       ...(i.hint ? { hint: i.hint } : {}),
+      colors: i.colors,
       path: [c.id, s.id] as const,
     })),
   ),
@@ -69,4 +74,17 @@ export function findSubcategory(
 /** Whether a path points to an existing category and subcategory. */
 export function isValidPath(path: readonly [string, string]): boolean {
   return findSubcategory(path[0], path[1]) !== undefined;
+}
+
+/**
+ * Tile colours for an item: its own (one colour or a two-stop gradient),
+ * falling back to its category colour, e.g. for custom items.
+ */
+export function itemColors(item: {
+  colors: readonly string[];
+  path: readonly [string, string];
+}): readonly string[] {
+  if (item.colors.length > 0) return item.colors;
+  const color = findCategory(item.path[0])?.color;
+  return color ? [color] : [];
 }

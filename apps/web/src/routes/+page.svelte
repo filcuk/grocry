@@ -1,6 +1,8 @@
 <script lang="ts">
+  import { itemColors } from '@grocry/shared';
   import { resolve } from '$app/paths';
   import { getGrocry } from '#lib/data/index.ts';
+  import { tint } from '#lib/tint.ts';
   import { groupedList } from '#lib/view.ts';
 
   const { state: appState, actions } = getGrocry();
@@ -25,7 +27,8 @@
             <li>
               <button
                 type="button"
-                class="row"
+                class="row tinted"
+                style={tint(itemColors(row.item))}
                 aria-label="Check off {row.item.title}"
                 onclick={() => actions.checkOff(row.itemId)}
               >

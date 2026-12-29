@@ -5,6 +5,8 @@ export interface SeedItem {
   id: string;
   title: string;
   hint?: string;
+  /** One colour, or two for a gradient (hex). */
+  colors?: readonly string[];
   path: readonly [string, string];
 }
 
@@ -14,6 +16,8 @@ export interface CatalogueItem {
   title: string;
   hint: string;
   path: readonly [string, string];
+  /** Seed colours; empty for custom items (the UI falls back to the category colour). */
+  colors: readonly string[];
   source: 'seed' | 'custom';
   deleted: boolean;
 }
@@ -52,6 +56,7 @@ export function initialState(seed: readonly SeedItem[] = []): State {
       title: s.title,
       hint: s.hint ?? '',
       path: s.path,
+      colors: s.colors ?? [],
       source: 'seed',
       deleted: false,
     });
@@ -79,6 +84,7 @@ function apply(state: State, e: GrocryEvent): void {
         title: e.payload.title,
         hint: e.payload.hint ?? '',
         path: e.payload.path,
+        colors: existing?.colors ?? [],
         source: existing?.source ?? 'custom',
         deleted: false,
       });

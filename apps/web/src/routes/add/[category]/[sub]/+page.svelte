@@ -1,10 +1,11 @@
 <script lang="ts">
-  import { findCategory, findSubcategory } from '@grocry/shared';
+  import { findCategory, findSubcategory, itemColors } from '@grocry/shared';
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
   import { getGrocry } from '#lib/data/index.ts';
   import Breadcrumb from '#lib/ui/Breadcrumb.svelte';
+  import { tint } from '#lib/tint.ts';
   import { itemsAt, onListIds } from '#lib/view.ts';
 
   const { state: appState, actions } = getGrocry();
@@ -54,7 +55,8 @@
         <li>
           <button
             type="button"
-            class={['tile', { added, editing }]}
+            class={['tile', 'tinted', { added, editing }]}
+            style={tint(itemColors(item))}
             aria-pressed={editing ? undefined : added}
             aria-label={editing ? `Edit ${item.title}` : undefined}
             onclick={() => tap(item.id)}

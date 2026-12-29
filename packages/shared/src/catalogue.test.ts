@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { categories, isValidPath, seedItems } from './catalogue.js';
+import { categories, isValidPath, itemColors, seedItems } from './catalogue.js';
 import { DEFAULT_LIST_ID, grocryEvent } from './events.js';
 import { encodeHlc } from './hlc.js';
 
@@ -63,6 +63,26 @@ describe('seed catalogue', () => {
       });
       expect(result.success, i.id).toBe(true);
     }
+  });
+
+  it('gives every category a colour and every item one or two', () => {
+    const HEX = /^#[0-9a-f]{6}$/;
+    for (const c of categories) expect(c.color, c.id).toMatch(HEX);
+    for (const i of seedItems) {
+      expect(i.colors?.length, i.id).toBeGreaterThanOrEqual(1);
+      expect(i.colors?.length, i.id).toBeLessThanOrEqual(2);
+      for (const color of i.colors ?? []) expect(color, i.id).toMatch(HEX);
+    }
+  });
+
+  it('falls back to the category colour for items without their own', () => {
+    const dairy = categories.find((c) => c.id === 'dairy-eggs')!;
+    expect(itemColors({ colors: [], path: ['dairy-eggs', 'milk'] })).toEqual([dairy.color]);
+    expect(itemColors({ colors: ['#ffffff', '#f2c230'], path: ['dairy-eggs', 'milk'] })).toEqual([
+      '#ffffff',
+      '#f2c230',
+    ]);
+    expect(itemColors({ colors: [], path: ['nope', 'nope'] })).toEqual([]);
   });
 
   it('rejects unknown paths', () => {

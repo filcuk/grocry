@@ -4,6 +4,7 @@
     {
       "id": "fruit-veg",
       "title": "Fruit & Veg",
+      "color": "#3f9a3f",
       "subcategories": [
         {
           "id": "fruit",
@@ -11,48 +12,59 @@
           "items": [
             {
               "id": "fruit-veg.fruit.apples",
-              "title": "Apples"
+              "title": "Apples",
+              "colors": ["#d93a2b", "#9ccf5a"]
             },
             {
               "id": "fruit-veg.fruit.bananas",
-              "title": "Bananas"
+              "title": "Bananas",
+              "colors": ["#f2c230"]
             },
             {
               "id": "fruit-veg.fruit.oranges",
-              "title": "Oranges"
+              "title": "Oranges",
+              "colors": ["#f08a24"]
             },
             {
               "id": "fruit-veg.fruit.easy-peelers",
               "title": "Easy peelers",
-              "hint": "Satsumas, clementines"
+              "hint": "Satsumas, clementines",
+              "colors": ["#f08a24"]
             },
             {
               "id": "fruit-veg.fruit.grapes",
-              "title": "Grapes"
+              "title": "Grapes",
+              "colors": ["#9ccf5a", "#6b3fa0"]
             },
             {
               "id": "fruit-veg.fruit.strawberries",
-              "title": "Strawberries"
+              "title": "Strawberries",
+              "colors": ["#d93a2b"]
             },
             {
               "id": "fruit-veg.fruit.blueberries",
-              "title": "Blueberries"
+              "title": "Blueberries",
+              "colors": ["#22406e"]
             },
             {
               "id": "fruit-veg.fruit.lemons",
-              "title": "Lemons"
+              "title": "Lemons",
+              "colors": ["#f5e04a"]
             },
             {
               "id": "fruit-veg.fruit.limes",
-              "title": "Limes"
+              "title": "Limes",
+              "colors": ["#9ccf5a"]
             },
             {
               "id": "fruit-veg.fruit.pears",
-              "title": "Pears"
+              "title": "Pears",
+              "colors": ["#9ccf5a"]
             },
             {
               "id": "fruit-veg.fruit.avocados",
-              "title": "Avocados"
+              "title": "Avocados",
+              "colors": ["#2f5d34", "#9ccf5a"]
             }
           ]
         },
@@ -62,67 +74,83 @@
           "items": [
             {
               "id": "fruit-veg.vegetables.potatoes",
-              "title": "Potatoes"
+              "title": "Potatoes",
+              "colors": ["#d9b98a"]
             },
             {
               "id": "fruit-veg.vegetables.sweet-potatoes",
-              "title": "Sweet potatoes"
+              "title": "Sweet potatoes",
+              "colors": ["#f08a24", "#8a5a33"]
             },
             {
               "id": "fruit-veg.vegetables.onions",
-              "title": "Onions"
+              "title": "Onions",
+              "colors": ["#e6d3b3", "#c79a63"]
             },
             {
               "id": "fruit-veg.vegetables.red-onions",
-              "title": "Red onions"
+              "title": "Red onions",
+              "colors": ["#5a2a5c"]
             },
             {
               "id": "fruit-veg.vegetables.garlic",
-              "title": "Garlic"
+              "title": "Garlic",
+              "colors": ["#f4f1ea"]
             },
             {
               "id": "fruit-veg.vegetables.carrots",
-              "title": "Carrots"
+              "title": "Carrots",
+              "colors": ["#f08a24"]
             },
             {
               "id": "fruit-veg.vegetables.broccoli",
-              "title": "Broccoli"
+              "title": "Broccoli",
+              "colors": ["#2f5d34"]
             },
             {
               "id": "fruit-veg.vegetables.cauliflower",
-              "title": "Cauliflower"
+              "title": "Cauliflower",
+              "colors": ["#f4f1ea", "#3f9a3f"]
             },
             {
               "id": "fruit-veg.vegetables.courgettes",
-              "title": "Courgettes"
+              "title": "Courgettes",
+              "colors": ["#2f5d34"]
             },
             {
               "id": "fruit-veg.vegetables.aubergine",
-              "title": "Aubergine"
+              "title": "Aubergine",
+              "colors": ["#5a2a5c"]
             },
             {
               "id": "fruit-veg.vegetables.peppers",
-              "title": "Peppers"
+              "title": "Peppers",
+              "colors": ["#d93a2b", "#f2c230"]
             },
             {
               "id": "fruit-veg.vegetables.mushrooms",
-              "title": "Mushrooms"
+              "title": "Mushrooms",
+              "colors": ["#e6d3b3", "#8a5a33"]
             },
             {
               "id": "fruit-veg.vegetables.leeks",
-              "title": "Leeks"
+              "title": "Leeks",
+              "colors": ["#f4f1ea", "#3f9a3f"]
             },
             {
               "id": "fruit-veg.vegetables.parsnips",
-              "title": "Parsnips"
+              "title": "Parsnips",
+              "colors": ["#efe3c2"]
             },
             {
               "id": "fruit-veg.vegetables.swede",
-              "title": "Swede"
+              "title": "Swede",
+              "colors": ["#6b3fa0", "#efe3c2"]
             },
             {
               "id": "fruit-veg.vegetables.green-beans",
-              "title": "Green beans"
+              "title": "Green beans",
+              "colors": ["#3f9a3f"]
             }
           ]
         },
@@ -132,40 +160,49 @@
           "items": [
             {
               "id": "fruit-veg.salad.lettuce",
-              "title": "Lettuce"
+              "title": "Lettuce",
+              "colors": ["#9ccf5a"]
             },
             {
               "id": "fruit-veg.salad.salad-bag",
               "title": "Bagged salad",
-              "hint": "Mixed leaves"
+              "hint": "Mixed leaves",
+              "colors": ["#9ccf5a", "#2f5d34"]
             },
             {
               "id": "fruit-veg.salad.tomatoes",
-              "title": "Tomatoes"
+              "title": "Tomatoes",
+              "colors": ["#d93a2b"]
             },
             {
               "id": "fruit-veg.salad.cherry-tomatoes",
-              "title": "Cherry tomatoes"
+              "title": "Cherry tomatoes",
+              "colors": ["#d93a2b"]
             },
             {
               "id": "fruit-veg.salad.cucumber",
-              "title": "Cucumber"
+              "title": "Cucumber",
+              "colors": ["#2f5d34"]
             },
             {
               "id": "fruit-veg.salad.spring-onions",
-              "title": "Spring onions"
+              "title": "Spring onions",
+              "colors": ["#f4f1ea", "#3f9a3f"]
             },
             {
               "id": "fruit-veg.salad.celery",
-              "title": "Celery"
+              "title": "Celery",
+              "colors": ["#9ccf5a"]
             },
             {
               "id": "fruit-veg.salad.rocket",
-              "title": "Rocket"
+              "title": "Rocket",
+              "colors": ["#2f5d34"]
             },
             {
               "id": "fruit-veg.salad.spinach",
-              "title": "Spinach"
+              "title": "Spinach",
+              "colors": ["#2f5d34"]
             }
           ]
         },
@@ -175,28 +212,34 @@
           "items": [
             {
               "id": "fruit-veg.herbs.coriander",
-              "title": "Coriander"
+              "title": "Coriander",
+              "colors": ["#3f9a3f"]
             },
             {
               "id": "fruit-veg.herbs.parsley",
-              "title": "Parsley"
+              "title": "Parsley",
+              "colors": ["#3f9a3f"]
             },
             {
               "id": "fruit-veg.herbs.basil",
-              "title": "Basil"
+              "title": "Basil",
+              "colors": ["#3f9a3f"]
             },
             {
               "id": "fruit-veg.herbs.mint",
-              "title": "Mint"
+              "title": "Mint",
+              "colors": ["#8fd9b6"]
             },
             {
               "id": "fruit-veg.herbs.ginger",
               "title": "Ginger",
-              "hint": "Root"
+              "hint": "Root",
+              "colors": ["#d9b98a"]
             },
             {
               "id": "fruit-veg.herbs.chillies",
-              "title": "Chillies"
+              "title": "Chillies",
+              "colors": ["#d93a2b"]
             }
           ]
         }
@@ -205,6 +248,7 @@
     {
       "id": "bakery",
       "title": "Bakery",
+      "color": "#c79a63",
       "subcategories": [
         {
           "id": "bread",
@@ -213,24 +257,29 @@
             {
               "id": "bakery.bread.white-loaf",
               "title": "White loaf",
-              "hint": "Sliced"
+              "hint": "Sliced",
+              "colors": ["#efe3c2"]
             },
             {
               "id": "bakery.bread.brown-loaf",
               "title": "Brown loaf",
-              "hint": "Sliced"
+              "hint": "Sliced",
+              "colors": ["#8a5a33"]
             },
             {
               "id": "bakery.bread.seeded-loaf",
-              "title": "Seeded loaf"
+              "title": "Seeded loaf",
+              "colors": ["#8a5a33", "#d9b98a"]
             },
             {
               "id": "bakery.bread.sourdough",
-              "title": "Sourdough"
+              "title": "Sourdough",
+              "colors": ["#c79a63"]
             },
             {
               "id": "bakery.bread.baguette",
-              "title": "Baguette"
+              "title": "Baguette",
+              "colors": ["#d8a531"]
             }
           ]
         },
@@ -240,27 +289,33 @@
           "items": [
             {
               "id": "bakery.rolls-wraps.bread-rolls",
-              "title": "Bread rolls"
+              "title": "Bread rolls",
+              "colors": ["#c79a63"]
             },
             {
               "id": "bakery.rolls-wraps.burger-buns",
-              "title": "Burger buns"
+              "title": "Burger buns",
+              "colors": ["#d8a531"]
             },
             {
               "id": "bakery.rolls-wraps.pitta",
-              "title": "Pitta bread"
+              "title": "Pitta bread",
+              "colors": ["#e6d3b3"]
             },
             {
               "id": "bakery.rolls-wraps.wraps",
-              "title": "Tortilla wraps"
+              "title": "Tortilla wraps",
+              "colors": ["#e6d3b3"]
             },
             {
               "id": "bakery.rolls-wraps.naan",
-              "title": "Naan bread"
+              "title": "Naan bread",
+              "colors": ["#e6d3b3", "#c79a63"]
             },
             {
               "id": "bakery.rolls-wraps.bagels",
-              "title": "Bagels"
+              "title": "Bagels",
+              "colors": ["#d8a531"]
             }
           ]
         },
@@ -270,23 +325,28 @@
           "items": [
             {
               "id": "bakery.breakfast.crumpets",
-              "title": "Crumpets"
+              "title": "Crumpets",
+              "colors": ["#d9b98a"]
             },
             {
               "id": "bakery.breakfast.english-muffins",
-              "title": "English muffins"
+              "title": "English muffins",
+              "colors": ["#d9b98a"]
             },
             {
               "id": "bakery.breakfast.teacakes",
-              "title": "Teacakes"
+              "title": "Teacakes",
+              "colors": ["#8a5a33"]
             },
             {
               "id": "bakery.breakfast.croissants",
-              "title": "Croissants"
+              "title": "Croissants",
+              "colors": ["#d8a531"]
             },
             {
               "id": "bakery.breakfast.pain-au-chocolat",
-              "title": "Pain au chocolat"
+              "title": "Pain au chocolat",
+              "colors": ["#d8a531", "#4e2f1c"]
             }
           ]
         },
@@ -296,23 +356,28 @@
           "items": [
             {
               "id": "bakery.pastry.danish",
-              "title": "Danish pastries"
+              "title": "Danish pastries",
+              "colors": ["#d8a531", "#f08a24"]
             },
             {
               "id": "bakery.pastry.doughnuts",
-              "title": "Doughnuts"
+              "title": "Doughnuts",
+              "colors": ["#f29bb2", "#d9b98a"]
             },
             {
               "id": "bakery.pastry.cookies",
-              "title": "Cookies"
+              "title": "Cookies",
+              "colors": ["#c79a63", "#4e2f1c"]
             },
             {
               "id": "bakery.pastry.muffins",
-              "title": "Muffins"
+              "title": "Muffins",
+              "colors": ["#8a5a33"]
             },
             {
               "id": "bakery.pastry.scones",
-              "title": "Scones"
+              "title": "Scones",
+              "colors": ["#d9b98a"]
             }
           ]
         }
@@ -321,6 +386,7 @@
     {
       "id": "meat-fish",
       "title": "Meat & Fish",
+      "color": "#d93a2b",
       "subcategories": [
         {
           "id": "chicken",
@@ -328,19 +394,23 @@
           "items": [
             {
               "id": "meat-fish.chicken.chicken-breasts",
-              "title": "Chicken breasts"
+              "title": "Chicken breasts",
+              "colors": ["#e8a3a0"]
             },
             {
               "id": "meat-fish.chicken.chicken-thighs",
-              "title": "Chicken thighs"
+              "title": "Chicken thighs",
+              "colors": ["#e8a3a0"]
             },
             {
               "id": "meat-fish.chicken.whole-chicken",
-              "title": "Whole chicken"
+              "title": "Whole chicken",
+              "colors": ["#e8a3a0", "#d8a531"]
             },
             {
               "id": "meat-fish.chicken.chicken-mince",
-              "title": "Chicken mince"
+              "title": "Chicken mince",
+              "colors": ["#e8a3a0"]
             }
           ]
         },
@@ -350,24 +420,29 @@
           "items": [
             {
               "id": "meat-fish.beef-lamb.beef-mince",
-              "title": "Beef mince"
+              "title": "Beef mince",
+              "colors": ["#8e1f2a"]
             },
             {
               "id": "meat-fish.beef-lamb.steak",
-              "title": "Steak"
+              "title": "Steak",
+              "colors": ["#8e1f2a"]
             },
             {
               "id": "meat-fish.beef-lamb.stewing-beef",
               "title": "Diced beef",
-              "hint": "For stewing"
+              "hint": "For stewing",
+              "colors": ["#8e1f2a"]
             },
             {
               "id": "meat-fish.beef-lamb.lamb-mince",
-              "title": "Lamb mince"
+              "title": "Lamb mince",
+              "colors": ["#e8a3a0", "#8e1f2a"]
             },
             {
               "id": "meat-fish.beef-lamb.lamb-chops",
-              "title": "Lamb chops"
+              "title": "Lamb chops",
+              "colors": ["#e8a3a0"]
             }
           ]
         },
@@ -378,23 +453,28 @@
             {
               "id": "meat-fish.pork.bacon",
               "title": "Bacon",
-              "hint": "Back rashers"
+              "hint": "Back rashers",
+              "colors": ["#f29bb2", "#d93a2b"]
             },
             {
               "id": "meat-fish.pork.sausages",
-              "title": "Sausages"
+              "title": "Sausages",
+              "colors": ["#e8a3a0", "#8a5a33"]
             },
             {
               "id": "meat-fish.pork.pork-chops",
-              "title": "Pork chops"
+              "title": "Pork chops",
+              "colors": ["#e8a3a0"]
             },
             {
               "id": "meat-fish.pork.gammon",
-              "title": "Gammon"
+              "title": "Gammon",
+              "colors": ["#f29bb2"]
             },
             {
               "id": "meat-fish.pork.pork-mince",
-              "title": "Pork mince"
+              "title": "Pork mince",
+              "colors": ["#f29bb2"]
             }
           ]
         },
@@ -404,23 +484,28 @@
           "items": [
             {
               "id": "meat-fish.fish.salmon",
-              "title": "Salmon fillets"
+              "title": "Salmon fillets",
+              "colors": ["#f08a6c"]
             },
             {
               "id": "meat-fish.fish.cod",
-              "title": "Cod fillets"
+              "title": "Cod fillets",
+              "colors": ["#f4f1ea"]
             },
             {
               "id": "meat-fish.fish.haddock",
-              "title": "Smoked haddock"
+              "title": "Smoked haddock",
+              "colors": ["#d8a531"]
             },
             {
               "id": "meat-fish.fish.prawns",
-              "title": "Prawns"
+              "title": "Prawns",
+              "colors": ["#f08a6c"]
             },
             {
               "id": "meat-fish.fish.mackerel",
-              "title": "Smoked mackerel"
+              "title": "Smoked mackerel",
+              "colors": ["#c0c4c8", "#3b7dd8"]
             }
           ]
         }
@@ -429,6 +514,7 @@
     {
       "id": "dairy-eggs",
       "title": "Dairy & Eggs",
+      "color": "#8cc4ea",
       "subcategories": [
         {
           "id": "milk",
@@ -436,20 +522,24 @@
           "items": [
             {
               "id": "dairy-eggs.milk.semi-skimmed",
-              "title": "Semi-skimmed milk"
+              "title": "Semi-skimmed milk",
+              "colors": ["#f4f1ea", "#3f9a3f"]
             },
             {
               "id": "dairy-eggs.milk.whole-milk",
-              "title": "Whole milk"
+              "title": "Whole milk",
+              "colors": ["#f4f1ea", "#3b7dd8"]
             },
             {
               "id": "dairy-eggs.milk.skimmed",
-              "title": "Skimmed milk"
+              "title": "Skimmed milk",
+              "colors": ["#f4f1ea", "#d93a2b"]
             },
             {
               "id": "dairy-eggs.milk.oat-drink",
               "title": "Oat drink",
-              "hint": "Plant-based"
+              "hint": "Plant-based",
+              "colors": ["#e6d3b3"]
             }
           ]
         },
@@ -459,32 +549,39 @@
           "items": [
             {
               "id": "dairy-eggs.cheese.cheddar",
-              "title": "Cheddar"
+              "title": "Cheddar",
+              "colors": ["#f2c230"]
             },
             {
               "id": "dairy-eggs.cheese.mozzarella",
-              "title": "Mozzarella"
+              "title": "Mozzarella",
+              "colors": ["#f4f1ea"]
             },
             {
               "id": "dairy-eggs.cheese.parmesan",
-              "title": "Parmesan"
+              "title": "Parmesan",
+              "colors": ["#efe3c2"]
             },
             {
               "id": "dairy-eggs.cheese.feta",
-              "title": "Feta"
+              "title": "Feta",
+              "colors": ["#f4f1ea"]
             },
             {
               "id": "dairy-eggs.cheese.halloumi",
-              "title": "Halloumi"
+              "title": "Halloumi",
+              "colors": ["#f4f1ea"]
             },
             {
               "id": "dairy-eggs.cheese.soft-cheese",
               "title": "Soft cheese",
-              "hint": "Cream cheese"
+              "hint": "Cream cheese",
+              "colors": ["#f4f1ea"]
             },
             {
               "id": "dairy-eggs.cheese.grated-cheese",
-              "title": "Grated cheese"
+              "title": "Grated cheese",
+              "colors": ["#f2c230"]
             }
           ]
         },
@@ -494,31 +591,38 @@
           "items": [
             {
               "id": "dairy-eggs.yoghurt-cream.natural-yoghurt",
-              "title": "Natural yoghurt"
+              "title": "Natural yoghurt",
+              "colors": ["#f4f1ea"]
             },
             {
               "id": "dairy-eggs.yoghurt-cream.greek-yoghurt",
-              "title": "Greek-style yoghurt"
+              "title": "Greek-style yoghurt",
+              "colors": ["#f4f1ea"]
             },
             {
               "id": "dairy-eggs.yoghurt-cream.fruit-yoghurt",
-              "title": "Fruit yoghurts"
+              "title": "Fruit yoghurts",
+              "colors": ["#f29bb2"]
             },
             {
               "id": "dairy-eggs.yoghurt-cream.single-cream",
-              "title": "Single cream"
+              "title": "Single cream",
+              "colors": ["#f4f1ea"]
             },
             {
               "id": "dairy-eggs.yoghurt-cream.double-cream",
-              "title": "Double cream"
+              "title": "Double cream",
+              "colors": ["#efe3c2"]
             },
             {
               "id": "dairy-eggs.yoghurt-cream.creme-fraiche",
-              "title": "Crème fraîche"
+              "title": "Crème fraîche",
+              "colors": ["#f4f1ea"]
             },
             {
               "id": "dairy-eggs.yoghurt-cream.sour-cream",
-              "title": "Soured cream"
+              "title": "Soured cream",
+              "colors": ["#f4f1ea"]
             }
           ]
         },
@@ -528,17 +632,20 @@
           "items": [
             {
               "id": "dairy-eggs.butter-eggs.butter",
-              "title": "Butter"
+              "title": "Butter",
+              "colors": ["#f2c230"]
             },
             {
               "id": "dairy-eggs.butter-eggs.spread",
               "title": "Spread",
-              "hint": "Spreadable butter or margarine"
+              "hint": "Spreadable butter or margarine",
+              "colors": ["#f2c230"]
             },
             {
               "id": "dairy-eggs.butter-eggs.eggs",
               "title": "Eggs",
-              "hint": "Free range"
+              "hint": "Free range",
+              "colors": ["#f4f1ea", "#f2c230"]
             }
           ]
         }
@@ -547,6 +654,7 @@
     {
       "id": "chilled",
       "title": "Chilled",
+      "color": "#2a9d8f",
       "subcategories": [
         {
           "id": "cooked-meats",
@@ -554,23 +662,28 @@
           "items": [
             {
               "id": "chilled.cooked-meats.ham",
-              "title": "Sliced ham"
+              "title": "Sliced ham",
+              "colors": ["#f29bb2"]
             },
             {
               "id": "chilled.cooked-meats.chicken-slices",
-              "title": "Sliced chicken"
+              "title": "Sliced chicken",
+              "colors": ["#e8a3a0"]
             },
             {
               "id": "chilled.cooked-meats.chorizo",
-              "title": "Chorizo"
+              "title": "Chorizo",
+              "colors": ["#d93a2b"]
             },
             {
               "id": "chilled.cooked-meats.salami",
-              "title": "Salami"
+              "title": "Salami",
+              "colors": ["#8e1f2a"]
             },
             {
               "id": "chilled.cooked-meats.pate",
-              "title": "Pâté"
+              "title": "Pâté",
+              "colors": ["#8a5a33"]
             }
           ]
         },
@@ -580,19 +693,23 @@
           "items": [
             {
               "id": "chilled.ready-meals.ready-meal",
-              "title": "Ready meal"
+              "title": "Ready meal",
+              "colors": ["#f08a24"]
             },
             {
               "id": "chilled.ready-meals.fresh-pizza",
-              "title": "Fresh pizza"
+              "title": "Fresh pizza",
+              "colors": ["#d93a2b", "#f2c230"]
             },
             {
               "id": "chilled.ready-meals.fresh-soup",
-              "title": "Fresh soup"
+              "title": "Fresh soup",
+              "colors": ["#f08a24"]
             },
             {
               "id": "chilled.ready-meals.sandwiches",
-              "title": "Sandwiches"
+              "title": "Sandwiches",
+              "colors": ["#d9b98a"]
             }
           ]
         },
@@ -602,19 +719,23 @@
           "items": [
             {
               "id": "chilled.dips-sides.hummus",
-              "title": "Houmous"
+              "title": "Houmous",
+              "colors": ["#e6d3b3"]
             },
             {
               "id": "chilled.dips-sides.coleslaw",
-              "title": "Coleslaw"
+              "title": "Coleslaw",
+              "colors": ["#efe3c2", "#f08a24"]
             },
             {
               "id": "chilled.dips-sides.guacamole",
-              "title": "Guacamole"
+              "title": "Guacamole",
+              "colors": ["#9ccf5a"]
             },
             {
               "id": "chilled.dips-sides.olives",
-              "title": "Olives"
+              "title": "Olives",
+              "colors": ["#7d8a3a", "#2b2b2b"]
             }
           ]
         },
@@ -624,21 +745,25 @@
           "items": [
             {
               "id": "chilled.fresh-pasta.fresh-pasta",
-              "title": "Fresh pasta"
+              "title": "Fresh pasta",
+              "colors": ["#f2c230"]
             },
             {
               "id": "chilled.fresh-pasta.gnocchi",
-              "title": "Gnocchi"
+              "title": "Gnocchi",
+              "colors": ["#efe3c2"]
             },
             {
               "id": "chilled.fresh-pasta.puff-pastry",
               "title": "Puff pastry",
-              "hint": "Ready-rolled"
+              "hint": "Ready-rolled",
+              "colors": ["#d8a531"]
             },
             {
               "id": "chilled.fresh-pasta.shortcrust-pastry",
               "title": "Shortcrust pastry",
-              "hint": "Ready-rolled"
+              "hint": "Ready-rolled",
+              "colors": ["#d9b98a"]
             }
           ]
         },
@@ -648,15 +773,18 @@
           "items": [
             {
               "id": "chilled.meat-free.tofu",
-              "title": "Tofu"
+              "title": "Tofu",
+              "colors": ["#f4f1ea"]
             },
             {
               "id": "chilled.meat-free.veggie-sausages",
-              "title": "Veggie sausages"
+              "title": "Veggie sausages",
+              "colors": ["#8a5a33"]
             },
             {
               "id": "chilled.meat-free.veggie-mince",
-              "title": "Meat-free mince"
+              "title": "Meat-free mince",
+              "colors": ["#8a5a33"]
             }
           ]
         }
@@ -665,6 +793,7 @@
     {
       "id": "frozen",
       "title": "Frozen",
+      "color": "#8cc4ea",
       "subcategories": [
         {
           "id": "frozen-veg",
@@ -672,27 +801,33 @@
           "items": [
             {
               "id": "frozen.frozen-veg.peas",
-              "title": "Peas"
+              "title": "Peas",
+              "colors": ["#3f9a3f"]
             },
             {
               "id": "frozen.frozen-veg.sweetcorn",
-              "title": "Sweetcorn"
+              "title": "Sweetcorn",
+              "colors": ["#f2c230"]
             },
             {
               "id": "frozen.frozen-veg.mixed-veg",
-              "title": "Mixed vegetables"
+              "title": "Mixed vegetables",
+              "colors": ["#3f9a3f", "#f08a24"]
             },
             {
               "id": "frozen.frozen-veg.chips",
-              "title": "Oven chips"
+              "title": "Oven chips",
+              "colors": ["#d8a531"]
             },
             {
               "id": "frozen.frozen-veg.roast-potatoes",
-              "title": "Roast potatoes"
+              "title": "Roast potatoes",
+              "colors": ["#d8a531"]
             },
             {
               "id": "frozen.frozen-veg.hash-browns",
-              "title": "Hash browns"
+              "title": "Hash browns",
+              "colors": ["#d8a531"]
             }
           ]
         },
@@ -702,23 +837,28 @@
           "items": [
             {
               "id": "frozen.frozen-meat-fish.fish-fingers",
-              "title": "Fish fingers"
+              "title": "Fish fingers",
+              "colors": ["#f08a24"]
             },
             {
               "id": "frozen.frozen-meat-fish.breaded-fish",
-              "title": "Breaded fish fillets"
+              "title": "Breaded fish fillets",
+              "colors": ["#d8a531"]
             },
             {
               "id": "frozen.frozen-meat-fish.chicken-nuggets",
-              "title": "Chicken nuggets"
+              "title": "Chicken nuggets",
+              "colors": ["#d8a531"]
             },
             {
               "id": "frozen.frozen-meat-fish.burgers",
-              "title": "Burgers"
+              "title": "Burgers",
+              "colors": ["#8a5a33"]
             },
             {
               "id": "frozen.frozen-meat-fish.frozen-prawns",
-              "title": "Frozen prawns"
+              "title": "Frozen prawns",
+              "colors": ["#f08a6c", "#8cc4ea"]
             }
           ]
         },
@@ -728,15 +868,18 @@
           "items": [
             {
               "id": "frozen.frozen-meals.frozen-pizza",
-              "title": "Frozen pizza"
+              "title": "Frozen pizza",
+              "colors": ["#d93a2b", "#f2c230"]
             },
             {
               "id": "frozen.frozen-meals.frozen-ready-meal",
-              "title": "Frozen ready meal"
+              "title": "Frozen ready meal",
+              "colors": ["#f08a24", "#8cc4ea"]
             },
             {
               "id": "frozen.frozen-meals.yorkshire-puddings",
-              "title": "Yorkshire puddings"
+              "title": "Yorkshire puddings",
+              "colors": ["#d8a531"]
             }
           ]
         },
@@ -746,19 +889,23 @@
           "items": [
             {
               "id": "frozen.ice-desserts.ice-cream",
-              "title": "Ice cream"
+              "title": "Ice cream",
+              "colors": ["#efe3c2", "#f29bb2"]
             },
             {
               "id": "frozen.ice-desserts.ice-lollies",
-              "title": "Ice lollies"
+              "title": "Ice lollies",
+              "colors": ["#d93a2b", "#8cc4ea"]
             },
             {
               "id": "frozen.ice-desserts.frozen-berries",
-              "title": "Frozen berries"
+              "title": "Frozen berries",
+              "colors": ["#6b3fa0", "#d93a2b"]
             },
             {
               "id": "frozen.ice-desserts.ice",
-              "title": "Ice cubes"
+              "title": "Ice cubes",
+              "colors": ["#8cc4ea", "#f4f1ea"]
             }
           ]
         }
@@ -767,6 +914,7 @@
     {
       "id": "tins-jars",
       "title": "Tins & Jars",
+      "color": "#f08a24",
       "subcategories": [
         {
           "id": "tinned-veg",
@@ -775,31 +923,38 @@
             {
               "id": "tins-jars.tinned-veg.baked-beans",
               "title": "Baked beans",
-              "hint": "In tomato sauce"
+              "hint": "In tomato sauce",
+              "colors": ["#f08a24"]
             },
             {
               "id": "tins-jars.tinned-veg.chopped-tomatoes",
-              "title": "Chopped tomatoes"
+              "title": "Chopped tomatoes",
+              "colors": ["#d93a2b"]
             },
             {
               "id": "tins-jars.tinned-veg.chickpeas",
-              "title": "Chickpeas"
+              "title": "Chickpeas",
+              "colors": ["#d9b98a"]
             },
             {
               "id": "tins-jars.tinned-veg.kidney-beans",
-              "title": "Kidney beans"
+              "title": "Kidney beans",
+              "colors": ["#8e1f2a"]
             },
             {
               "id": "tins-jars.tinned-veg.butter-beans",
-              "title": "Butter beans"
+              "title": "Butter beans",
+              "colors": ["#efe3c2"]
             },
             {
               "id": "tins-jars.tinned-veg.lentils",
-              "title": "Lentils"
+              "title": "Lentils",
+              "colors": ["#f08a24"]
             },
             {
               "id": "tins-jars.tinned-veg.tinned-sweetcorn",
-              "title": "Sweetcorn"
+              "title": "Sweetcorn",
+              "colors": ["#f2c230"]
             }
           ]
         },
@@ -810,20 +965,24 @@
             {
               "id": "tins-jars.tinned-fish-meat.tuna",
               "title": "Tuna",
-              "hint": "In spring water"
+              "hint": "In spring water",
+              "colors": ["#c79a63", "#3b7dd8"]
             },
             {
               "id": "tins-jars.tinned-fish-meat.sardines",
               "title": "Sardines",
-              "hint": "In tomato sauce"
+              "hint": "In tomato sauce",
+              "colors": ["#c0c4c8", "#d93a2b"]
             },
             {
               "id": "tins-jars.tinned-fish-meat.mackerel-tin",
-              "title": "Mackerel fillets"
+              "title": "Mackerel fillets",
+              "colors": ["#c0c4c8"]
             },
             {
               "id": "tins-jars.tinned-fish-meat.corned-beef",
-              "title": "Corned beef"
+              "title": "Corned beef",
+              "colors": ["#8e1f2a"]
             }
           ]
         },
@@ -833,15 +992,18 @@
           "items": [
             {
               "id": "tins-jars.soups.tomato-soup",
-              "title": "Tomato soup"
+              "title": "Tomato soup",
+              "colors": ["#d93a2b"]
             },
             {
               "id": "tins-jars.soups.chicken-soup",
-              "title": "Chicken soup"
+              "title": "Chicken soup",
+              "colors": ["#efe3c2"]
             },
             {
               "id": "tins-jars.soups.vegetable-soup",
-              "title": "Vegetable soup"
+              "title": "Vegetable soup",
+              "colors": ["#f08a24", "#3f9a3f"]
             }
           ]
         },
@@ -851,27 +1013,33 @@
           "items": [
             {
               "id": "tins-jars.cooking-sauces.pasta-sauce",
-              "title": "Pasta sauce"
+              "title": "Pasta sauce",
+              "colors": ["#d93a2b"]
             },
             {
               "id": "tins-jars.cooking-sauces.curry-sauce",
-              "title": "Curry sauce"
+              "title": "Curry sauce",
+              "colors": ["#f08a24"]
             },
             {
               "id": "tins-jars.cooking-sauces.pesto",
-              "title": "Pesto"
+              "title": "Pesto",
+              "colors": ["#3f9a3f"]
             },
             {
               "id": "tins-jars.cooking-sauces.passata",
-              "title": "Passata"
+              "title": "Passata",
+              "colors": ["#d93a2b"]
             },
             {
               "id": "tins-jars.cooking-sauces.tomato-puree",
-              "title": "Tomato purée"
+              "title": "Tomato purée",
+              "colors": ["#d93a2b"]
             },
             {
               "id": "tins-jars.cooking-sauces.coconut-milk",
-              "title": "Coconut milk"
+              "title": "Coconut milk",
+              "colors": ["#f4f1ea", "#8a5a33"]
             }
           ]
         },
@@ -881,19 +1049,23 @@
           "items": [
             {
               "id": "tins-jars.tinned-fruit.tinned-peaches",
-              "title": "Peaches"
+              "title": "Peaches",
+              "colors": ["#f08a24"]
             },
             {
               "id": "tins-jars.tinned-fruit.pineapple",
-              "title": "Pineapple chunks"
+              "title": "Pineapple chunks",
+              "colors": ["#f2c230"]
             },
             {
               "id": "tins-jars.tinned-fruit.custard",
-              "title": "Custard"
+              "title": "Custard",
+              "colors": ["#f2c230"]
             },
             {
               "id": "tins-jars.tinned-fruit.rice-pudding",
-              "title": "Rice pudding"
+              "title": "Rice pudding",
+              "colors": ["#efe3c2"]
             }
           ]
         }
@@ -902,6 +1074,7 @@
     {
       "id": "cupboard",
       "title": "Food Cupboard",
+      "color": "#d9b98a",
       "subcategories": [
         {
           "id": "pasta-rice",
@@ -909,33 +1082,40 @@
           "items": [
             {
               "id": "cupboard.pasta-rice.spaghetti",
-              "title": "Spaghetti"
+              "title": "Spaghetti",
+              "colors": ["#d8a531"]
             },
             {
               "id": "cupboard.pasta-rice.pasta",
               "title": "Pasta",
-              "hint": "Penne or fusilli"
+              "hint": "Penne or fusilli",
+              "colors": ["#d8a531"]
             },
             {
               "id": "cupboard.pasta-rice.lasagne-sheets",
-              "title": "Lasagne sheets"
+              "title": "Lasagne sheets",
+              "colors": ["#d8a531"]
             },
             {
               "id": "cupboard.pasta-rice.rice",
               "title": "Rice",
-              "hint": "Basmati"
+              "hint": "Basmati",
+              "colors": ["#f4f1ea"]
             },
             {
               "id": "cupboard.pasta-rice.risotto-rice",
-              "title": "Risotto rice"
+              "title": "Risotto rice",
+              "colors": ["#f4f1ea"]
             },
             {
               "id": "cupboard.pasta-rice.noodles",
-              "title": "Noodles"
+              "title": "Noodles",
+              "colors": ["#d8a531"]
             },
             {
               "id": "cupboard.pasta-rice.couscous",
-              "title": "Couscous"
+              "title": "Couscous",
+              "colors": ["#d9b98a"]
             }
           ]
         },
@@ -945,19 +1125,23 @@
           "items": [
             {
               "id": "cupboard.cereals.cereal",
-              "title": "Cereal"
+              "title": "Cereal",
+              "colors": ["#d8a531"]
             },
             {
               "id": "cupboard.cereals.porridge-oats",
-              "title": "Porridge oats"
+              "title": "Porridge oats",
+              "colors": ["#e6d3b3"]
             },
             {
               "id": "cupboard.cereals.muesli",
-              "title": "Muesli"
+              "title": "Muesli",
+              "colors": ["#d9b98a", "#8a5a33"]
             },
             {
               "id": "cupboard.cereals.granola",
-              "title": "Granola"
+              "title": "Granola",
+              "colors": ["#c79a63"]
             }
           ]
         },
@@ -967,27 +1151,33 @@
           "items": [
             {
               "id": "cupboard.spreads.jam",
-              "title": "Jam"
+              "title": "Jam",
+              "colors": ["#d93a2b"]
             },
             {
               "id": "cupboard.spreads.marmalade",
-              "title": "Marmalade"
+              "title": "Marmalade",
+              "colors": ["#f08a24"]
             },
             {
               "id": "cupboard.spreads.peanut-butter",
-              "title": "Peanut butter"
+              "title": "Peanut butter",
+              "colors": ["#c79a63"]
             },
             {
               "id": "cupboard.spreads.honey",
-              "title": "Honey"
+              "title": "Honey",
+              "colors": ["#d8a531"]
             },
             {
               "id": "cupboard.spreads.chocolate-spread",
-              "title": "Chocolate spread"
+              "title": "Chocolate spread",
+              "colors": ["#4e2f1c"]
             },
             {
               "id": "cupboard.spreads.yeast-extract",
-              "title": "Yeast extract"
+              "title": "Yeast extract",
+              "colors": ["#4e2f1c", "#f2c230"]
             }
           ]
         },
@@ -997,35 +1187,43 @@
           "items": [
             {
               "id": "cupboard.condiments.ketchup",
-              "title": "Tomato ketchup"
+              "title": "Tomato ketchup",
+              "colors": ["#d93a2b"]
             },
             {
               "id": "cupboard.condiments.mayonnaise",
-              "title": "Mayonnaise"
+              "title": "Mayonnaise",
+              "colors": ["#efe3c2"]
             },
             {
               "id": "cupboard.condiments.brown-sauce",
-              "title": "Brown sauce"
+              "title": "Brown sauce",
+              "colors": ["#4e2f1c"]
             },
             {
               "id": "cupboard.condiments.mustard",
-              "title": "Mustard"
+              "title": "Mustard",
+              "colors": ["#f2c230"]
             },
             {
               "id": "cupboard.condiments.soy-sauce",
-              "title": "Soy sauce"
+              "title": "Soy sauce",
+              "colors": ["#4e2f1c"]
             },
             {
               "id": "cupboard.condiments.worcestershire",
-              "title": "Worcestershire sauce"
+              "title": "Worcestershire sauce",
+              "colors": ["#4e2f1c", "#f08a24"]
             },
             {
               "id": "cupboard.condiments.gravy",
-              "title": "Gravy granules"
+              "title": "Gravy granules",
+              "colors": ["#8a5a33"]
             },
             {
               "id": "cupboard.condiments.stock-cubes",
-              "title": "Stock cubes"
+              "title": "Stock cubes",
+              "colors": ["#d8a531"]
             }
           ]
         },
@@ -1035,39 +1233,48 @@
           "items": [
             {
               "id": "cupboard.oils-spices.olive-oil",
-              "title": "Olive oil"
+              "title": "Olive oil",
+              "colors": ["#7d8a3a", "#d8a531"]
             },
             {
               "id": "cupboard.oils-spices.vegetable-oil",
-              "title": "Vegetable oil"
+              "title": "Vegetable oil",
+              "colors": ["#d8a531"]
             },
             {
               "id": "cupboard.oils-spices.vinegar",
-              "title": "Vinegar"
+              "title": "Vinegar",
+              "colors": ["#e6d3b3"]
             },
             {
               "id": "cupboard.oils-spices.salt",
-              "title": "Salt"
+              "title": "Salt",
+              "colors": ["#f4f1ea"]
             },
             {
               "id": "cupboard.oils-spices.black-pepper",
-              "title": "Black pepper"
+              "title": "Black pepper",
+              "colors": ["#2b2b2b"]
             },
             {
               "id": "cupboard.oils-spices.mixed-herbs",
-              "title": "Dried mixed herbs"
+              "title": "Dried mixed herbs",
+              "colors": ["#2f5d34"]
             },
             {
               "id": "cupboard.oils-spices.paprika",
-              "title": "Paprika"
+              "title": "Paprika",
+              "colors": ["#d93a2b"]
             },
             {
               "id": "cupboard.oils-spices.cumin",
-              "title": "Cumin"
+              "title": "Cumin",
+              "colors": ["#8a5a33"]
             },
             {
               "id": "cupboard.oils-spices.curry-powder",
-              "title": "Curry powder"
+              "title": "Curry powder",
+              "colors": ["#d8a531"]
             }
           ]
         },
@@ -1077,31 +1284,38 @@
           "items": [
             {
               "id": "cupboard.baking.plain-flour",
-              "title": "Plain flour"
+              "title": "Plain flour",
+              "colors": ["#f4f1ea"]
             },
             {
               "id": "cupboard.baking.self-raising-flour",
-              "title": "Self-raising flour"
+              "title": "Self-raising flour",
+              "colors": ["#f4f1ea"]
             },
             {
               "id": "cupboard.baking.caster-sugar",
-              "title": "Caster sugar"
+              "title": "Caster sugar",
+              "colors": ["#f4f1ea"]
             },
             {
               "id": "cupboard.baking.granulated-sugar",
-              "title": "Granulated sugar"
+              "title": "Granulated sugar",
+              "colors": ["#f4f1ea"]
             },
             {
               "id": "cupboard.baking.icing-sugar",
-              "title": "Icing sugar"
+              "title": "Icing sugar",
+              "colors": ["#f4f1ea"]
             },
             {
               "id": "cupboard.baking.baking-powder",
-              "title": "Baking powder"
+              "title": "Baking powder",
+              "colors": ["#f4f1ea"]
             },
             {
               "id": "cupboard.baking.vanilla",
-              "title": "Vanilla extract"
+              "title": "Vanilla extract",
+              "colors": ["#4e2f1c"]
             }
           ]
         },
@@ -1111,23 +1325,28 @@
           "items": [
             {
               "id": "cupboard.world.tortillas-kit",
-              "title": "Fajita kit"
+              "title": "Fajita kit",
+              "colors": ["#f2c230", "#d93a2b"]
             },
             {
               "id": "cupboard.world.curry-paste",
-              "title": "Curry paste"
+              "title": "Curry paste",
+              "colors": ["#d93a2b"]
             },
             {
               "id": "cupboard.world.poppadoms",
-              "title": "Poppadoms"
+              "title": "Poppadoms",
+              "colors": ["#efe3c2"]
             },
             {
               "id": "cupboard.world.salsa",
-              "title": "Salsa"
+              "title": "Salsa",
+              "colors": ["#d93a2b"]
             },
             {
               "id": "cupboard.world.sweet-chilli",
-              "title": "Sweet chilli sauce"
+              "title": "Sweet chilli sauce",
+              "colors": ["#d93a2b"]
             }
           ]
         }
@@ -1136,6 +1355,7 @@
     {
       "id": "snacks",
       "title": "Snacks & Sweets",
+      "color": "#f2c230",
       "subcategories": [
         {
           "id": "crisps",
@@ -1144,19 +1364,23 @@
             {
               "id": "snacks.crisps.crisps",
               "title": "Crisps",
-              "hint": "Multipack"
+              "hint": "Multipack",
+              "colors": ["#f2c230"]
             },
             {
               "id": "snacks.crisps.tortilla-chips",
-              "title": "Tortilla chips"
+              "title": "Tortilla chips",
+              "colors": ["#d8a531"]
             },
             {
               "id": "snacks.crisps.popcorn",
-              "title": "Popcorn"
+              "title": "Popcorn",
+              "colors": ["#efe3c2"]
             },
             {
               "id": "snacks.crisps.nuts",
-              "title": "Nuts"
+              "title": "Nuts",
+              "colors": ["#c79a63"]
             }
           ]
         },
@@ -1166,19 +1390,23 @@
           "items": [
             {
               "id": "snacks.biscuits.digestives",
-              "title": "Digestives"
+              "title": "Digestives",
+              "colors": ["#c79a63"]
             },
             {
               "id": "snacks.biscuits.chocolate-biscuits",
-              "title": "Chocolate biscuits"
+              "title": "Chocolate biscuits",
+              "colors": ["#4e2f1c"]
             },
             {
               "id": "snacks.biscuits.rich-tea",
-              "title": "Rich tea"
+              "title": "Rich tea",
+              "colors": ["#d9b98a"]
             },
             {
               "id": "snacks.biscuits.crackers",
-              "title": "Crackers"
+              "title": "Crackers",
+              "colors": ["#d9b98a"]
             }
           ]
         },
@@ -1188,16 +1416,19 @@
           "items": [
             {
               "id": "snacks.chocolate-sweets.chocolate-bar",
-              "title": "Chocolate bar"
+              "title": "Chocolate bar",
+              "colors": ["#4e2f1c"]
             },
             {
               "id": "snacks.chocolate-sweets.sharing-bag",
               "title": "Sweets",
-              "hint": "Sharing bag"
+              "hint": "Sharing bag",
+              "colors": ["#f29bb2", "#f5e04a"]
             },
             {
               "id": "snacks.chocolate-sweets.chewing-gum",
-              "title": "Chewing gum"
+              "title": "Chewing gum",
+              "colors": ["#8fd9b6"]
             }
           ]
         },
@@ -1207,15 +1438,18 @@
           "items": [
             {
               "id": "snacks.cereal-bars.cereal-bars",
-              "title": "Cereal bars"
+              "title": "Cereal bars",
+              "colors": ["#d9b98a"]
             },
             {
               "id": "snacks.cereal-bars.raisins",
-              "title": "Raisins"
+              "title": "Raisins",
+              "colors": ["#5a2a5c"]
             },
             {
               "id": "snacks.cereal-bars.dried-fruit",
-              "title": "Dried fruit"
+              "title": "Dried fruit",
+              "colors": ["#f08a24", "#5a2a5c"]
             }
           ]
         }
@@ -1224,6 +1458,7 @@
     {
       "id": "drinks",
       "title": "Drinks",
+      "color": "#3b7dd8",
       "subcategories": [
         {
           "id": "tea-coffee",
@@ -1231,27 +1466,33 @@
           "items": [
             {
               "id": "drinks.tea-coffee.tea-bags",
-              "title": "Tea bags"
+              "title": "Tea bags",
+              "colors": ["#4e2f1c"]
             },
             {
               "id": "drinks.tea-coffee.herbal-tea",
-              "title": "Herbal tea"
+              "title": "Herbal tea",
+              "colors": ["#8fd9b6"]
             },
             {
               "id": "drinks.tea-coffee.instant-coffee",
-              "title": "Instant coffee"
+              "title": "Instant coffee",
+              "colors": ["#4e2f1c"]
             },
             {
               "id": "drinks.tea-coffee.ground-coffee",
-              "title": "Ground coffee"
+              "title": "Ground coffee",
+              "colors": ["#4e2f1c"]
             },
             {
               "id": "drinks.tea-coffee.coffee-beans",
-              "title": "Coffee beans"
+              "title": "Coffee beans",
+              "colors": ["#4e2f1c"]
             },
             {
               "id": "drinks.tea-coffee.hot-chocolate",
-              "title": "Hot chocolate"
+              "title": "Hot chocolate",
+              "colors": ["#8a5a33"]
             }
           ]
         },
@@ -1261,15 +1502,18 @@
           "items": [
             {
               "id": "drinks.juice.orange-juice",
-              "title": "Orange juice"
+              "title": "Orange juice",
+              "colors": ["#f08a24"]
             },
             {
               "id": "drinks.juice.apple-juice",
-              "title": "Apple juice"
+              "title": "Apple juice",
+              "colors": ["#d8a531"]
             },
             {
               "id": "drinks.juice.smoothie",
-              "title": "Smoothie"
+              "title": "Smoothie",
+              "colors": ["#f29bb2", "#6b3fa0"]
             }
           ]
         },
@@ -1279,28 +1523,34 @@
           "items": [
             {
               "id": "drinks.soft-drinks.cola",
-              "title": "Cola"
+              "title": "Cola",
+              "colors": ["#4e2f1c", "#d93a2b"]
             },
             {
               "id": "drinks.soft-drinks.lemonade",
-              "title": "Lemonade"
+              "title": "Lemonade",
+              "colors": ["#f5e04a"]
             },
             {
               "id": "drinks.soft-drinks.squash",
               "title": "Squash",
-              "hint": "Diluting"
+              "hint": "Diluting",
+              "colors": ["#f08a24"]
             },
             {
               "id": "drinks.soft-drinks.tonic",
-              "title": "Tonic water"
+              "title": "Tonic water",
+              "colors": ["#8cc4ea"]
             },
             {
               "id": "drinks.soft-drinks.sparkling-water",
-              "title": "Sparkling water"
+              "title": "Sparkling water",
+              "colors": ["#8cc4ea"]
             },
             {
               "id": "drinks.soft-drinks.still-water",
-              "title": "Still water"
+              "title": "Still water",
+              "colors": ["#8cc4ea"]
             }
           ]
         }
@@ -1309,6 +1559,7 @@
     {
       "id": "alcohol",
       "title": "Beer, Wine & Spirits",
+      "color": "#5a2a5c",
       "subcategories": [
         {
           "id": "beer-cider",
@@ -1316,19 +1567,23 @@
           "items": [
             {
               "id": "alcohol.beer-cider.lager",
-              "title": "Lager"
+              "title": "Lager",
+              "colors": ["#d8a531"]
             },
             {
               "id": "alcohol.beer-cider.ale",
-              "title": "Ale"
+              "title": "Ale",
+              "colors": ["#8a5a33"]
             },
             {
               "id": "alcohol.beer-cider.cider",
-              "title": "Cider"
+              "title": "Cider",
+              "colors": ["#d8a531"]
             },
             {
               "id": "alcohol.beer-cider.alcohol-free-beer",
-              "title": "Alcohol-free beer"
+              "title": "Alcohol-free beer",
+              "colors": ["#d8a531"]
             }
           ]
         },
@@ -1338,20 +1593,24 @@
           "items": [
             {
               "id": "alcohol.wine.red-wine",
-              "title": "Red wine"
+              "title": "Red wine",
+              "colors": ["#8e1f2a"]
             },
             {
               "id": "alcohol.wine.white-wine",
-              "title": "White wine"
+              "title": "White wine",
+              "colors": ["#f5e04a"]
             },
             {
               "id": "alcohol.wine.rose-wine",
-              "title": "Rosé wine"
+              "title": "Rosé wine",
+              "colors": ["#f29bb2"]
             },
             {
               "id": "alcohol.wine.sparkling-wine",
               "title": "Sparkling wine",
-              "hint": "Prosecco"
+              "hint": "Prosecco",
+              "colors": ["#d8a531"]
             }
           ]
         },
@@ -1361,19 +1620,23 @@
           "items": [
             {
               "id": "alcohol.spirits.gin",
-              "title": "Gin"
+              "title": "Gin",
+              "colors": ["#8cc4ea"]
             },
             {
               "id": "alcohol.spirits.vodka",
-              "title": "Vodka"
+              "title": "Vodka",
+              "colors": ["#f4f1ea"]
             },
             {
               "id": "alcohol.spirits.whisky",
-              "title": "Whisky"
+              "title": "Whisky",
+              "colors": ["#8a5a33"]
             },
             {
               "id": "alcohol.spirits.rum",
-              "title": "Rum"
+              "title": "Rum",
+              "colors": ["#8a5a33"]
             }
           ]
         }
@@ -1382,6 +1645,7 @@
     {
       "id": "household",
       "title": "Household",
+      "color": "#8fd9b6",
       "subcategories": [
         {
           "id": "cleaning",
@@ -1389,27 +1653,33 @@
           "items": [
             {
               "id": "household.cleaning.washing-up-liquid",
-              "title": "Washing-up liquid"
+              "title": "Washing-up liquid",
+              "colors": ["#9ccf5a"]
             },
             {
               "id": "household.cleaning.dishwasher-tablets",
-              "title": "Dishwasher tablets"
+              "title": "Dishwasher tablets",
+              "colors": ["#3b7dd8", "#f4f1ea"]
             },
             {
               "id": "household.cleaning.surface-spray",
-              "title": "Surface spray"
+              "title": "Surface spray",
+              "colors": ["#3b7dd8"]
             },
             {
               "id": "household.cleaning.bleach",
-              "title": "Bleach"
+              "title": "Bleach",
+              "colors": ["#f4f1ea"]
             },
             {
               "id": "household.cleaning.sponges",
-              "title": "Sponges"
+              "title": "Sponges",
+              "colors": ["#f2c230", "#3f9a3f"]
             },
             {
               "id": "household.cleaning.bin-bags",
-              "title": "Bin bags"
+              "title": "Bin bags",
+              "colors": ["#2b2b2b"]
             }
           ]
         },
@@ -1419,15 +1689,18 @@
           "items": [
             {
               "id": "household.laundry.washing-liquid",
-              "title": "Washing liquid"
+              "title": "Washing liquid",
+              "colors": ["#3b7dd8"]
             },
             {
               "id": "household.laundry.washing-capsules",
-              "title": "Washing capsules"
+              "title": "Washing capsules",
+              "colors": ["#3b7dd8", "#f08a24"]
             },
             {
               "id": "household.laundry.fabric-conditioner",
-              "title": "Fabric conditioner"
+              "title": "Fabric conditioner",
+              "colors": ["#b9a3e3"]
             }
           ]
         },
@@ -1437,31 +1710,38 @@
           "items": [
             {
               "id": "household.paper.toilet-roll",
-              "title": "Toilet roll"
+              "title": "Toilet roll",
+              "colors": ["#f4f1ea"]
             },
             {
               "id": "household.paper.kitchen-roll",
-              "title": "Kitchen roll"
+              "title": "Kitchen roll",
+              "colors": ["#f4f1ea"]
             },
             {
               "id": "household.paper.tissues",
-              "title": "Tissues"
+              "title": "Tissues",
+              "colors": ["#f4f1ea"]
             },
             {
               "id": "household.paper.foil",
-              "title": "Kitchen foil"
+              "title": "Kitchen foil",
+              "colors": ["#c0c4c8"]
             },
             {
               "id": "household.paper.cling-film",
-              "title": "Cling film"
+              "title": "Cling film",
+              "colors": ["#8cc4ea"]
             },
             {
               "id": "household.paper.baking-paper",
-              "title": "Baking paper"
+              "title": "Baking paper",
+              "colors": ["#e6d3b3"]
             },
             {
               "id": "household.paper.freezer-bags",
-              "title": "Freezer bags"
+              "title": "Freezer bags",
+              "colors": ["#8cc4ea"]
             }
           ]
         },
@@ -1471,15 +1751,18 @@
           "items": [
             {
               "id": "household.home-misc.batteries",
-              "title": "Batteries"
+              "title": "Batteries",
+              "colors": ["#2b2b2b", "#d8a531"]
             },
             {
               "id": "household.home-misc.light-bulbs",
-              "title": "Light bulbs"
+              "title": "Light bulbs",
+              "colors": ["#f5e04a"]
             },
             {
               "id": "household.home-misc.matches",
-              "title": "Matches"
+              "title": "Matches",
+              "colors": ["#d93a2b", "#8a5a33"]
             }
           ]
         }
@@ -1488,6 +1771,7 @@
     {
       "id": "health-beauty",
       "title": "Health & Beauty",
+      "color": "#b9a3e3",
       "subcategories": [
         {
           "id": "bath-shower",
@@ -1495,15 +1779,18 @@
           "items": [
             {
               "id": "health-beauty.bath-shower.shower-gel",
-              "title": "Shower gel"
+              "title": "Shower gel",
+              "colors": ["#3b7dd8"]
             },
             {
               "id": "health-beauty.bath-shower.soap",
-              "title": "Hand soap"
+              "title": "Hand soap",
+              "colors": ["#f29bb2"]
             },
             {
               "id": "health-beauty.bath-shower.bubble-bath",
-              "title": "Bubble bath"
+              "title": "Bubble bath",
+              "colors": ["#b9a3e3"]
             }
           ]
         },
@@ -1513,11 +1800,13 @@
           "items": [
             {
               "id": "health-beauty.hair.shampoo",
-              "title": "Shampoo"
+              "title": "Shampoo",
+              "colors": ["#2a9d8f"]
             },
             {
               "id": "health-beauty.hair.conditioner",
-              "title": "Conditioner"
+              "title": "Conditioner",
+              "colors": ["#b9a3e3"]
             }
           ]
         },
@@ -1527,19 +1816,23 @@
           "items": [
             {
               "id": "health-beauty.dental.toothpaste",
-              "title": "Toothpaste"
+              "title": "Toothpaste",
+              "colors": ["#f4f1ea", "#3b7dd8"]
             },
             {
               "id": "health-beauty.dental.toothbrushes",
-              "title": "Toothbrushes"
+              "title": "Toothbrushes",
+              "colors": ["#3b7dd8"]
             },
             {
               "id": "health-beauty.dental.mouthwash",
-              "title": "Mouthwash"
+              "title": "Mouthwash",
+              "colors": ["#2a9d8f"]
             },
             {
               "id": "health-beauty.dental.floss",
-              "title": "Dental floss"
+              "title": "Dental floss",
+              "colors": ["#8fd9b6"]
             }
           ]
         },
@@ -1549,27 +1842,33 @@
           "items": [
             {
               "id": "health-beauty.personal-care.deodorant",
-              "title": "Deodorant"
+              "title": "Deodorant",
+              "colors": ["#c0c4c8"]
             },
             {
               "id": "health-beauty.personal-care.razors",
-              "title": "Razors"
+              "title": "Razors",
+              "colors": ["#3b7dd8"]
             },
             {
               "id": "health-beauty.personal-care.shaving-foam",
-              "title": "Shaving foam"
+              "title": "Shaving foam",
+              "colors": ["#f4f1ea", "#3b7dd8"]
             },
             {
               "id": "health-beauty.personal-care.sanitary",
-              "title": "Sanitary products"
+              "title": "Sanitary products",
+              "colors": ["#f29bb2"]
             },
             {
               "id": "health-beauty.personal-care.cotton-pads",
-              "title": "Cotton pads"
+              "title": "Cotton pads",
+              "colors": ["#f4f1ea"]
             },
             {
               "id": "health-beauty.personal-care.sun-cream",
-              "title": "Sun cream"
+              "title": "Sun cream",
+              "colors": ["#f08a24", "#f2c230"]
             }
           ]
         },
@@ -1579,23 +1878,28 @@
           "items": [
             {
               "id": "health-beauty.medicine.paracetamol",
-              "title": "Paracetamol"
+              "title": "Paracetamol",
+              "colors": ["#f4f1ea", "#3b7dd8"]
             },
             {
               "id": "health-beauty.medicine.ibuprofen",
-              "title": "Ibuprofen"
+              "title": "Ibuprofen",
+              "colors": ["#f4f1ea", "#d93a2b"]
             },
             {
               "id": "health-beauty.medicine.plasters",
-              "title": "Plasters"
+              "title": "Plasters",
+              "colors": ["#d9b98a"]
             },
             {
               "id": "health-beauty.medicine.vitamins",
-              "title": "Vitamins"
+              "title": "Vitamins",
+              "colors": ["#f08a24"]
             },
             {
               "id": "health-beauty.medicine.cold-remedy",
-              "title": "Cold & flu remedy"
+              "title": "Cold & flu remedy",
+              "colors": ["#3f9a3f"]
             }
           ]
         }
@@ -1604,6 +1908,7 @@
     {
       "id": "baby",
       "title": "Baby & Toddler",
+      "color": "#f29bb2",
       "subcategories": [
         {
           "id": "nappies-wipes",
@@ -1611,15 +1916,18 @@
           "items": [
             {
               "id": "baby.nappies-wipes.nappies",
-              "title": "Nappies"
+              "title": "Nappies",
+              "colors": ["#f4f1ea", "#8cc4ea"]
             },
             {
               "id": "baby.nappies-wipes.baby-wipes",
-              "title": "Baby wipes"
+              "title": "Baby wipes",
+              "colors": ["#f4f1ea"]
             },
             {
               "id": "baby.nappies-wipes.nappy-bags",
-              "title": "Nappy bags"
+              "title": "Nappy bags",
+              "colors": ["#8cc4ea"]
             }
           ]
         },
@@ -1630,16 +1938,19 @@
             {
               "id": "baby.baby-food.baby-milk",
               "title": "Baby milk",
-              "hint": "Formula"
+              "hint": "Formula",
+              "colors": ["#f4f1ea"]
             },
             {
               "id": "baby.baby-food.baby-food",
               "title": "Baby food",
-              "hint": "Pouches or jars"
+              "hint": "Pouches or jars",
+              "colors": ["#f08a24"]
             },
             {
               "id": "baby.baby-food.baby-snacks",
-              "title": "Baby snacks"
+              "title": "Baby snacks",
+              "colors": ["#d9b98a"]
             }
           ]
         },
@@ -1649,11 +1960,13 @@
           "items": [
             {
               "id": "baby.baby-toiletries.baby-bath",
-              "title": "Baby bath"
+              "title": "Baby bath",
+              "colors": ["#8cc4ea"]
             },
             {
               "id": "baby.baby-toiletries.baby-lotion",
-              "title": "Baby lotion"
+              "title": "Baby lotion",
+              "colors": ["#f29bb2"]
             }
           ]
         }
@@ -1662,6 +1975,7 @@
     {
       "id": "pets",
       "title": "Pets",
+      "color": "#8a5a33",
       "subcategories": [
         {
           "id": "cat",
@@ -1670,19 +1984,23 @@
             {
               "id": "pets.cat.cat-food-wet",
               "title": "Cat food",
-              "hint": "Pouches"
+              "hint": "Pouches",
+              "colors": ["#8a5a33"]
             },
             {
               "id": "pets.cat.cat-food-dry",
-              "title": "Dry cat food"
+              "title": "Dry cat food",
+              "colors": ["#c79a63"]
             },
             {
               "id": "pets.cat.cat-litter",
-              "title": "Cat litter"
+              "title": "Cat litter",
+              "colors": ["#9a9a96"]
             },
             {
               "id": "pets.cat.cat-treats",
-              "title": "Cat treats"
+              "title": "Cat treats",
+              "colors": ["#c79a63"]
             }
           ]
         },
@@ -1693,19 +2011,23 @@
             {
               "id": "pets.dog.dog-food-wet",
               "title": "Dog food",
-              "hint": "Tins or pouches"
+              "hint": "Tins or pouches",
+              "colors": ["#8a5a33"]
             },
             {
               "id": "pets.dog.dog-food-dry",
-              "title": "Dry dog food"
+              "title": "Dry dog food",
+              "colors": ["#c79a63"]
             },
             {
               "id": "pets.dog.dog-treats",
-              "title": "Dog treats"
+              "title": "Dog treats",
+              "colors": ["#8a5a33"]
             },
             {
               "id": "pets.dog.poo-bags",
-              "title": "Poo bags"
+              "title": "Poo bags",
+              "colors": ["#3f9a3f"]
             }
           ]
         }
