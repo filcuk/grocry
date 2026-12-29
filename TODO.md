@@ -18,7 +18,7 @@
 
 ## Postponed from phase 1
 
-- [ ] CI pipeline (lint, typecheck, test, format check, build, Docker image).
+- [x] CI pipeline (lint, typecheck, test, format check, build, Docker image), and a release workflow. See [DEVELOPMENT.md](DEVELOPMENT.md#cicd).
 - [ ] Svelte component and end-to-end browser tests (e.g. Playwright). Only data and logic layers are tested automatically today.
 - [ ] Long-lived cache headers for `/_app/immutable/*` on the server.
 - [ ] Server limits beyond message size, such as per-connection rate limiting and a total event cap.

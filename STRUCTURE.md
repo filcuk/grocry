@@ -41,6 +41,7 @@ grocry/
 │               ├── +page.svelte                 # Shopping list
 │               ├── add/…/[category]/[sub]/      # Drill-down add screens
 │               └── items/new, items/[id]/       # Create and edit items
+├── .github/workflows/          # CI checks, and publishing a release from a version tag
 ├── design/icon-concepts.html    # App icon concepts and the source of the exported icons
 ├── docs/demo.avif              # Demo shown in the README, made by `pnpm demo`
 ├── scripts/demo/               # `pnpm demo`: storyboard (scenes.mjs), recorder and backdrop

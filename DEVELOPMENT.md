@@ -99,6 +99,8 @@ Or use `docker compose up -d --build` with the example `docker-compose.yml`.
 
 ### Exporting a release
 
+For a server that can't pull from the registry:
+
 ```sh
 git tag v0.1.0   # once per release
 pnpm export      # → deployments/grocry-v0.1.0.tar.gz
@@ -115,4 +117,22 @@ docker compose up -d --no-build
 
 ## CI/CD
 
-None yet (see [TODO.md](TODO.md)). Until then, run `pnpm lint && pnpm typecheck && pnpm test && pnpm format:check && pnpm build` before merging.
+GitHub Actions, in `.github/workflows/`:
+
+- **`ci.yml`** runs on pull requests and pushes to `main`: lint, typecheck, tests, format check, build, and a Docker build that isn't published.
+- **`release.yml`** runs the same checks for a `vX.Y.Z` tag, publishes the image and drafts a release.
+
+### Publishing a release
+
+1. Do the [manual checks](#manual-checks-before-a-release).
+2. Tag the commit and push the tag:
+
+   ```sh
+   git tag v0.2.0
+   git push origin v0.2.0
+   ```
+
+3. Wait for the **Release** workflow. It pushes `ghcr.io/filcuk/grocry:v0.2.0` for amd64 and arm64, and drafts a GitHub release with generated notes.
+4. Edit the draft and publish it. This also moves the image's `latest` tag, unless it is a pre-release or not the latest release.
+
+The versioned image can be pulled before the draft is published. GitHub creates the package as private the first time; make it public in its settings so that servers can pull it without logging in.
