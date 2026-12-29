@@ -1,6 +1,6 @@
 import { DEFAULT_LIST_ID, encodeHlc, reduce, seedItems, type GrocryEvent } from '@grocry/shared';
 import { describe, expect, it } from 'vitest';
-import { countOnList, groupedList, itemsAt, onListIds } from './view.js';
+import { countOnList, groupedList, itemsAt, onListIds, searchItems } from './view.js';
 
 let n = 0;
 const add = (itemId: string): GrocryEvent => ({
@@ -40,5 +40,60 @@ describe('view helpers', () => {
     const titles = itemsAt(state, 'tins-jars', 'tinned-veg').map((i) => i.title);
     expect(titles).toEqual([...titles].sort((a, b) => a.localeCompare(b, 'en-GB')));
     expect(titles).toContain('Baked beans');
+  });
+});
+
+describe('searchItems', () => {
+  const state = reduce([], seedItems);
+  const titles = (q: string) => searchItems(state, q).map((r) => r.item.title);
+
+  it('returns nothing for an empty query', () => {
+    expect(searchItems(state, '   ')).toEqual([]);
+  });
+
+  it('ranks title prefix matches first', () => {
+    expect(titles('ban')[0]).toBe('Bananas');
+    // Items with 'milk' in the title rank above ones that only match by category.
+    const milk = titles('milk');
+    const split = milk.findIndex((t) => !/milk/i.test(t));
+    const titleMatches = split === -1 ? milk : milk.slice(0, split);
+    const otherMatches = split === -1 ? [] : milk.slice(split);
+    expect(titleMatches.length).toBeGreaterThanOrEqual(5);
+    expect(otherMatches.every((t) => !/milk/i.test(t))).toBe(true);
+  });
+
+  it('matches every word across title, hint and catalogue path', () => {
+    expect(titles('beans tomato')).toContain('Baked beans');
+    expect(titles('beans tomato')).not.toContain('Kidney beans');
+  });
+
+  it('ignores case and accents', () => {
+    expect(titles('CREME FRAICHE')).toContain('Crème fraîche');
+  });
+
+  it('includes where the item lives', () => {
+    expect(searchItems(state, 'danish')[0]).toMatchObject({
+      item: { id: 'bakery.pastry.danish' },
+      where: 'Bakery › Pastry & cakes',
+    });
+  });
+
+  it('skips deleted items and caps results', () => {
+    const deleted = reduce(
+      [
+        {
+          id: '00000000-0000-4000-8000-999999999999',
+          type: 'item.deleted',
+          listId: DEFAULT_LIST_ID,
+          itemId: 'fruit-veg.fruit.bananas',
+          payload: {},
+          ts: encodeHlc({ wall: 1, counter: 0, node: 'a' }),
+          clientId: 'a',
+        },
+      ],
+      seedItems,
+    );
+    expect(searchItems(deleted, 'bananas')).toEqual([]);
+    expect(searchItems(state, 'a', 5)).toHaveLength(5);
   });
 });

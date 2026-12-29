@@ -9,6 +9,8 @@
 
   const { actions } = getGrocry();
 
+  // Prefilled from the add screen's search ("Create …").
+  const initialTitle = (page.url.searchParams.get('title') ?? '').slice(0, 100);
   const [catParam = '', subParam = ''] = (page.url.searchParams.get('path') ?? '').split('/');
   const fallback = categories[0]!;
   const initialPath: [string, string] = isValidPath([catParam, subParam])
@@ -37,7 +39,7 @@
     ]}
   />
   <ItemForm
-    initial={{ title: '', hint: '', path: initialPath }}
+    initial={{ title: initialTitle, hint: '', path: initialPath }}
     submitLabel="Create and add to list"
     onsubmit={create}
   />

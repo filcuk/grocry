@@ -10,7 +10,7 @@
 
 - [ ] GRCY-25 Multiple lists (`list.created`, `list.renamed`; events already carry `listId`).
 - [ ] GRCY-26 Suggestions based on add and check history in the event log.
-- [ ] GRCY-27 Search and quick add.
+- [x] GRCY-27 Search and quick add: search box on the add screen, plus "Create …" from a search.
 - [ ] GRCY-28 Quantities and notes per list entry. The `list.*` payloads are empty and strict today, so this needs a schema change.
 - [ ] GRCY-29 Snapshots and compaction of the event log. This also fixes the full re-reduce on every change.
 - [ ] GRCY-30 Undo check-off.

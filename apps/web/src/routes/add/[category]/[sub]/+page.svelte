@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { findCategory, findSubcategory, itemColors } from '@grocry/shared';
+  import { findCategory, findSubcategory } from '@grocry/shared';
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
   import { getGrocry } from '#lib/data/index.ts';
   import Breadcrumb from '#lib/ui/Breadcrumb.svelte';
-  import { tint } from '#lib/tint.ts';
+  import ItemTile from '#lib/ui/ItemTile.svelte';
   import { itemsAt, onListIds } from '#lib/view.ts';
 
   const { state: appState, actions } = getGrocry();
@@ -51,20 +51,8 @@
     {/if}
     <ul class="tiles">
       {#each items as item (item.id)}
-        {const added = $derived(onList.has(item.id))}
         <li>
-          <button
-            type="button"
-            class={['tile', 'tinted', { added, editing }]}
-            style={tint(itemColors(item))}
-            aria-pressed={editing ? undefined : added}
-            aria-label={editing ? `Edit ${item.title}` : undefined}
-            onclick={() => tap(item.id)}
-          >
-            <span class="title">{item.title}</span>
-            {#if item.hint}<span class="hint">{item.hint}</span>{/if}
-            {#if added}<span class="badge" aria-hidden="true">✓</span>{/if}
-          </button>
+          <ItemTile {item} added={onList.has(item.id)} {editing} onclick={() => tap(item.id)} />
         </li>
       {/each}
       <li>
@@ -92,16 +80,6 @@
   .mode {
     margin: -6px 4px 12px;
     color: var(--muted);
-  }
-
-  .tile.added {
-    border-color: var(--accent);
-    box-shadow: inset 0 0 0 2px var(--accent);
-  }
-
-  .tile.editing {
-    border-style: dashed;
-    border-color: var(--text);
   }
 
   .new {

@@ -54,3 +54,60 @@ export function countOnList(
     (r) => r.item.path[0] === categoryId && (!subcategoryId || r.item.path[1] === subcategoryId),
   ).length;
 }
+
+const normalise = (text: string) =>
+  text
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase();
+
+export interface SearchResult {
+  item: CatalogueItem;
+  /** "Category › Subcategory", for context in results. */
+  where: string;
+}
+
+/**
+ * Catalogue search: every word of the query must appear in the item's title,
+ * hint, subcategory or category (case- and accent-insensitive). Title matches
+ * rank first, then alphabetical.
+ */
+export function searchItems(state: State, query: string, limit = 50): SearchResult[] {
+  const q = normalise(query).trim();
+  const words = q.split(/\s+/).filter(Boolean);
+  if (words.length === 0) return [];
+
+  const scored: { result: SearchResult; score: number }[] = [];
+  for (const item of activeItems(state)) {
+    const category = categories.find((c) => c.id === item.path[0]);
+    const sub = category?.subcategories.find((s) => s.id === item.path[1]);
+    const title = normalise(item.title);
+    const haystack = [
+      title,
+      normalise(item.hint),
+      normalise(sub?.title ?? ''),
+      normalise(category?.title ?? ''),
+    ].join(' ');
+    if (!words.every((w) => haystack.includes(w))) continue;
+
+    const score = title.startsWith(q)
+      ? 0
+      : title.split(/[\s-]+/).some((part) => part.startsWith(words[0]!))
+        ? 1
+        : title.includes(words[0]!)
+          ? 2
+          : 3;
+    scored.push({
+      result: { item, where: [category?.title, sub?.title].filter(Boolean).join(' › ') },
+      score,
+    });
+  }
+
+  return scored
+    .sort(
+      (a, b) =>
+        a.score - b.score || a.result.item.title.localeCompare(b.result.item.title, 'en-GB'),
+    )
+    .slice(0, limit)
+    .map((s) => s.result);
+}

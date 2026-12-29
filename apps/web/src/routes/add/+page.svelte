@@ -3,31 +3,130 @@
   import { resolve } from '$app/paths';
   import { getGrocry } from '#lib/data/index.ts';
   import Breadcrumb from '#lib/ui/Breadcrumb.svelte';
+  import ItemTile from '#lib/ui/ItemTile.svelte';
   import { tint } from '#lib/tint.ts';
-  import { countOnList } from '#lib/view.ts';
+  import { countOnList, onListIds, searchItems } from '#lib/view.ts';
 
-  const { state: appState } = getGrocry();
+  const { state: appState, actions } = getGrocry();
+
+  // Never focused automatically: the keyboard only opens when the user taps the box.
+  let query = $state('');
+  const trimmed = $derived(query.trim());
+  const results = $derived(searchItems($appState, query));
+  const onList = $derived(onListIds($appState));
+
+  function toggle(itemId: string) {
+    return onList.has(itemId) ? actions.removeFromList(itemId) : actions.addToList(itemId);
+  }
+
+  function onkeydown(event: KeyboardEvent) {
+    const input = event.currentTarget as HTMLInputElement;
+    if (event.key === 'Enter') input.blur();
+    if (event.key === 'Escape') {
+      query = '';
+      input.blur();
+    }
+  }
 </script>
 
 <svelte:head><title>Add items · Grocry</title></svelte:head>
 
 <main class="page">
   <Breadcrumb crumbs={[{ label: 'List', href: resolve('/') }, { label: 'Add' }]} />
-  <ul class="tiles">
-    {#each categories as category (category.id)}
-      {const count = $derived(countOnList($appState, category.id))}
+
+  <form class="search" role="search" onsubmit={(e) => e.preventDefault()}>
+    <label class="visually-hidden" for="search">Search items</label>
+    <input
+      id="search"
+      type="search"
+      placeholder="Search items"
+      enterkeyhint="search"
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      maxlength="100"
+      bind:value={query}
+      {onkeydown}
+    />
+    {#if query}
+      <button class="clear" type="button" onclick={() => (query = '')}>Clear</button>
+    {/if}
+  </form>
+
+  {#if trimmed}
+    <ul class="tiles" aria-label="Search results">
+      {#each results as { item, where } (item.id)}
+        <li>
+          <ItemTile
+            {item}
+            note={where}
+            added={onList.has(item.id)}
+            onclick={() => toggle(item.id)}
+          />
+        </li>
+      {/each}
       <li>
-        <a
-          class="tile tinted"
-          style={tint([category.color])}
-          href={resolve('/add/[category]', { category: category.id })}
-        >
-          <span class="title">{category.title}</span>
-          {#if count > 0}<span class="badge" aria-label="{count} on list">{count}</span>{/if}
+        <a class="tile new" href={resolve(`/items/new?title=${encodeURIComponent(trimmed)}`)}>
+          <span class="title">Create “{trimmed}”…</span>
         </a>
       </li>
-    {/each}
-  </ul>
+    </ul>
+    {#if results.length === 0}
+      <p class="none">No items match.</p>
+    {/if}
+  {:else}
+    <ul class="tiles">
+      {#each categories as category (category.id)}
+        {const count = $derived(countOnList($appState, category.id))}
+        <li>
+          <a
+            class="tile tinted"
+            style={tint([category.color])}
+            href={resolve('/add/[category]', { category: category.id })}
+          >
+            <span class="title">{category.title}</span>
+            {#if count > 0}<span class="badge" aria-label="{count} on list">{count}</span>{/if}
+          </a>
+        </li>
+      {/each}
+    </ul>
+  {/if}
 </main>
 
 <a class="btn primary fab" href={resolve('/')}>Done</a>
+
+<style>
+  .search {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    min-height: 52px;
+    padding: 0 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .clear {
+    min-height: 52px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    font-weight: 600;
+  }
+
+  .new {
+    border-style: dashed;
+    color: var(--muted);
+  }
+
+  .none {
+    color: var(--muted);
+  }
+</style>
