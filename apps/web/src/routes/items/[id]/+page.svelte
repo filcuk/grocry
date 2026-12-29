@@ -86,7 +86,7 @@
     {#if confirmingDelete}
       <Dialog
         title="Delete “{item.title}”?"
-        message="It is removed from the catalogue for everyone sharing the list."
+        message="It is removed for everyone sharing the list. You can restore it later from Edit."
         actions={[{ label: 'Delete', danger: true, run: remove }]}
         onclose={() => (confirmingDelete = false)}
       />

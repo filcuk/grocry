@@ -22,6 +22,8 @@ export interface CatalogueItem {
   icon?: string;
   source: 'seed' | 'custom';
   deleted: boolean;
+  /** Deleted forever: also hidden from the deleted items. Implies `deleted`. */
+  purged: boolean;
 }
 
 export interface ListEntry {
@@ -66,6 +68,7 @@ export function initialState(seed: readonly SeedItem[] = []): State {
       colors: s.colors ?? [],
       source: 'seed',
       deleted: false,
+      purged: false,
     });
   }
   return { items, lists: new Map(), checked: new Map() };
@@ -96,6 +99,7 @@ function apply(state: State, e: GrocryEvent): void {
         ...(icon !== undefined ? { icon } : {}),
         source: existing?.source ?? 'custom',
         deleted: false,
+        purged: false,
       });
       return;
     }
@@ -113,6 +117,12 @@ function apply(state: State, e: GrocryEvent): void {
     case 'item.deleted': {
       const item = state.items.get(e.itemId);
       if (item) item.deleted = true;
+      return;
+    }
+    case 'item.restored':
+    case 'item.purged': {
+      const item = state.items.get(e.itemId);
+      if (item) item.deleted = item.purged = e.type === 'item.purged';
       return;
     }
     case 'list.item_added': {
@@ -189,4 +199,9 @@ export function completedItems(state: State, listId: string): CompletedEntry[] {
 /** Catalogue items that have not been deleted. */
 export function activeItems(state: State): CatalogueItem[] {
   return [...state.items.values()].filter((i) => !i.deleted);
+}
+
+/** Deleted catalogue items that can still be restored. */
+export function deletedItems(state: State): CatalogueItem[] {
+  return [...state.items.values()].filter((i) => i.deleted && !i.purged);
 }

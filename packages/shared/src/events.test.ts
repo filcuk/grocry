@@ -13,11 +13,13 @@ const base = {
 const listOnly = { id: base.id, listId: base.listId, ts: base.ts, clientId: base.clientId };
 
 describe('event schema', () => {
-  it('accepts every phase-1 event type', () => {
+  it('accepts every event type', () => {
     const events = [
       { ...base, type: 'item.created', payload: { title: 'Danish', path: ['bakery', 'pastry'] } },
       { ...base, type: 'item.updated', payload: { hint: 'Apricot' } },
       { ...base, type: 'item.deleted', payload: {} },
+      { ...base, type: 'item.restored', payload: {} },
+      { ...base, type: 'item.purged', payload: {} },
       { ...base, type: 'list.item_added', payload: {} },
       { ...base, type: 'list.item_checked', payload: {} },
       { ...base, type: 'list.item_removed', payload: {} },

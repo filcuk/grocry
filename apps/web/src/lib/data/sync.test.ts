@@ -164,6 +164,22 @@ describe('SyncClient', () => {
     expect(store.since(0, 10).at(-1)?.event.type).toBe('list.history_cleared');
   });
 
+  it('syncs restored and purged items to other devices', async () => {
+    const a = await newClient();
+    const b = await newClient();
+    await until(() => a.sync.status === 'online' && b.sync.status === 'online');
+    const id = 'bakery.pastry.danish';
+    const onB = async () => (await localState(b.db)).items.get(id);
+
+    await a.actions.deleteItem(id);
+    await until(async () => (await onB())?.deleted === true);
+    await a.actions.restoreItem(id);
+    await until(async () => (await onB())?.deleted === false);
+    await a.actions.purgeItem(id);
+    await until(async () => (await onB())?.purged === true);
+    expect(await localState(b.db)).toEqual(await localState(a.db));
+  });
+
   it('drops events the server rejects', async () => {
     const a = await newClient(undefined, false);
     const bad = await a.actions.addToList('bakery.pastry.danish');

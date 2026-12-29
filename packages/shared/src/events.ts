@@ -65,6 +65,12 @@ export const itemUpdated = z.object({
 
 export const itemDeleted = z.object({ ...base, type: z.literal('item.deleted'), payload: empty });
 
+/** Undoes a deletion; the item keeps its details. */
+export const itemRestored = z.object({ ...base, type: z.literal('item.restored'), payload: empty });
+
+/** Deletes an item and hides it from the deleted items as well. */
+export const itemPurged = z.object({ ...base, type: z.literal('item.purged'), payload: empty });
+
 export const listItemAdded = z.object({
   ...base,
   type: z.literal('list.item_added'),
@@ -94,6 +100,8 @@ export const grocryEvent = z.discriminatedUnion('type', [
   itemCreated,
   itemUpdated,
   itemDeleted,
+  itemRestored,
+  itemPurged,
   listItemAdded,
   listItemChecked,
   listItemRemoved,

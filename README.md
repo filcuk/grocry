@@ -14,6 +14,7 @@ Grocry is a self-hosted web app (PWA) you install to your phone's home screen. I
 - **Add**: tap **Add**, then a category, a subcategory and the items you want. Tap an item again to take it back off. **Done** returns to the list.
 - **Search**: on the add screen, tap the search box and type. Tap results to add them, or **Create …** to make a new item with that name. The keyboard only opens when you tap the box.
 - **Your own items**: use **New item…** at the end of any subcategory. To rename, move, recolour or delete an item, tap **Edit** at the bottom of the screen, then tap the item. Built-in items can be edited too.
+- **Deleted items**: in **Edit** mode, items deleted from a subcategory are listed below the others. Tap one to restore it or delete it forever. Both apply to everyone sharing the list.
 - **Duplicate an item**: on its edit screen, tap **Duplicate item**. This opens a new item with the same details; change what you need and create it. Save any edits first, as only saved details are copied.
 - **Colours**: the item form has a palette. Pick one colour, add a second for a gradient, or use the category's colour. Built-in items can be reset to their original colours.
 - **Icons**: when you create an item, a matching icon is picked from its name if there's a clear one (_Red apples_ gets the apple). Tap a suggestion, browse all icons, or choose **No icon**.

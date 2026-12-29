@@ -11,6 +11,10 @@ export interface Actions {
   createItem(item: ItemCreatedPayload): Promise<EventOf<'item.created'>>;
   updateItem(itemId: string, patch: ItemUpdatedPayload): Promise<EventOf<'item.updated'>>;
   deleteItem(itemId: string): Promise<EventOf<'item.deleted'>>;
+  /** Undo a deletion. */
+  restoreItem(itemId: string): Promise<EventOf<'item.restored'>>;
+  /** Delete for good: the item can no longer be restored from the app. */
+  purgeItem(itemId: string): Promise<EventOf<'item.purged'>>;
   /** Empty the completed view; the event log keeps the history. */
   clearHistory(): Promise<EventOf<'list.history_cleared'>>;
 }
@@ -40,6 +44,8 @@ export function createActions(client: SyncClient | Promise<SyncClient>): Actions
       return emit('item.updated', itemId, patch);
     },
     deleteItem: (itemId) => emit('item.deleted', itemId, {}),
+    restoreItem: (itemId) => emit('item.restored', itemId, {}),
+    purgeItem: (itemId) => emit('item.purged', itemId, {}),
     clearHistory: async () => (await client).emitListEvent('list.history_cleared', {}),
   };
 }

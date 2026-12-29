@@ -10,7 +10,7 @@ All state changes are immutable events. They are validated by zod schemas in `pa
 { id: uuid, type, listId, itemId, payload, ts: HLC, clientId }
 ```
 
-Item events are `item.created`, `item.updated`, `item.deleted`, `list.item_added`, `list.item_checked` and `list.item_removed`. `list.history_cleared` is a list-level event and has no `itemId`.
+Item events are `item.created`, `item.updated`, `item.deleted`, `item.restored`, `item.purged`, `list.item_added`, `list.item_checked` and `list.item_removed`. `list.history_cleared` is a list-level event and has no `itemId`.
 
 **Why a custom log rather than a CRDT library:** the domain is small, and the log doubles as usage history for future suggestions. It also keeps the server a dumb, append-only relay. Merging is a set union of events.
 
@@ -19,6 +19,7 @@ Item events are `item.created`, `item.updated`, `item.deleted`, `list.item_added
 - **Item fields:** last writer wins, field by field. Concurrent edits to different fields of the same item both survive.
 - **List membership:** last writer wins between add and check/remove. A check takes the item off the list but leaves it in the catalogue (GRCY-10).
 - **Completed items:** a check that takes an item off the list records its check-off time. Re-adding the item clears that record, and an item removed without checking never gets one. `list.history_cleared` empties the completed view up to its own timestamp, so a later check-off from an offline device still counts after it, and an earlier one doesn't. The events themselves stay in the log (GRCY-11).
+- **Deleted items:** `item.deleted` hides an item but keeps it restorable; `item.restored` brings it back with its details, and back onto the list if it was there. `item.purged` ("delete forever") also hides it from the deleted items. The latest of these wins. Purging hides rather than erases: the events stay in the log.
 - **Re-adding:** adding an item that is already on the list keeps its original `addedAt`.
 - **Unknown items:** updates to unknown items are ignored, and deleted items are hidden from the list.
 

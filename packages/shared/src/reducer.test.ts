@@ -4,6 +4,7 @@ import { encodeHlc } from './hlc.js';
 import {
   activeItems,
   completedItems,
+  deletedItems,
   listItems,
   mergeEvents,
   reduce,
@@ -195,6 +196,70 @@ describe('item icons', () => {
     expect(iconOf([ev(1, { type: 'item.created', itemId: 'custom.1', payload })], 'custom.1')).toBe(
       '1F95B',
     );
+  });
+});
+
+describe('deleted items', () => {
+  const id = 'tins.fish.sardines';
+  const item = (type: GrocryEvent['type'], wall: number, itemId = id) =>
+    ev(wall, { type, itemId, payload: {} });
+  const rename = (wall: number) =>
+    ev(wall, { type: 'item.updated', itemId: id, payload: { title: 'Pilchards' } });
+  const deletedIds = (events: GrocryEvent[]) => deletedItems(reduce(events, seed)).map((i) => i.id);
+  const isActive = (events: GrocryEvent[]) =>
+    activeItems(reduce(events, seed)).some((i) => i.id === id);
+
+  it('restores an item with its edits', () => {
+    const deleted = [rename(1), item('item.deleted', 2)];
+    expect(deletedIds(deleted)).toEqual([id]);
+
+    const restored = [...deleted, item('item.restored', 3)];
+    expect(deletedIds(restored)).toEqual([]);
+    expect(reduce(restored, seed).items.get(id)).toMatchObject({
+      title: 'Pilchards',
+      hint: 'In oil',
+      deleted: false,
+    });
+  });
+
+  it('puts a restored item back on the list if it was there', () => {
+    const events = [add(1, id), item('item.deleted', 2), item('item.restored', 3)];
+    expect(listItems(reduce(events, seed), DEFAULT_LIST_ID).map((e) => e.itemId)).toEqual([id]);
+  });
+
+  it('hides an item deleted forever everywhere', () => {
+    const events = [add(1, id), item('item.deleted', 2), item('item.purged', 3)];
+    expect(deletedIds(events)).toEqual([]);
+    expect(isActive(events)).toBe(false);
+    expect(listItems(reduce(events, seed), DEFAULT_LIST_ID)).toEqual([]);
+  });
+
+  it('lets the later of restore and delete forever win, in any arrival order', () => {
+    const start = [rename(1), item('item.deleted', 2)];
+    const purgeLast = [...start, item('item.restored', 3), item('item.purged', 4)];
+    for (const p of permutations(purgeLast)) {
+      expect(isActive(p)).toBe(false);
+      expect(deletedIds(p)).toEqual([]);
+    }
+    const restoreLast = [...start, item('item.purged', 3), item('item.restored', 4)];
+    for (const p of permutations(restoreLast)) expect(isActive(p)).toBe(true);
+    // Deleting again after a restore makes it restorable again.
+    expect(deletedIds([...restoreLast, item('item.deleted', 5)])).toEqual([id]);
+  });
+
+  it('ignores unknown items', () => {
+    const events = [item('item.restored', 1, 'custom.x'), item('item.purged', 2, 'custom.x')];
+    expect(reduce(events, seed).items.has('custom.x')).toBe(false);
+  });
+
+  it('brings a purged item back when it is created again', () => {
+    const payload = { title: 'New', path: ['tins', 'fish'] };
+    const events = [
+      item('item.purged', 1),
+      ev(2, { type: 'item.created', itemId: id, payload }),
+      item('item.deleted', 3),
+    ];
+    expect(deletedIds(events)).toEqual([id]);
   });
 });
 

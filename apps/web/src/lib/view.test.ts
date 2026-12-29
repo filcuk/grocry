@@ -1,11 +1,19 @@
 import { DEFAULT_LIST_ID, encodeHlc, reduce, seedItems, type GrocryEvent } from '@grocry/shared';
 import { describe, expect, it } from 'vitest';
-import { countOnList, groupedList, itemsAt, onListIds, searchItems } from './view.js';
+import {
+  countOnList,
+  deletedItemsAt,
+  groupedList,
+  itemsAt,
+  onListIds,
+  searchItems,
+} from './view.js';
 
 let n = 0;
-const add = (itemId: string): GrocryEvent => ({
+type EmptyEventType = 'list.item_added' | 'item.deleted' | 'item.purged';
+const add = (itemId: string, type: EmptyEventType = 'list.item_added'): GrocryEvent => ({
   id: `00000000-0000-4000-8000-${String(++n).padStart(12, '0')}`,
-  type: 'list.item_added',
+  type,
   listId: DEFAULT_LIST_ID,
   itemId,
   payload: {},
@@ -40,6 +48,28 @@ describe('view helpers', () => {
     const titles = itemsAt(state, 'tins-jars', 'tinned-veg').map((i) => i.title);
     expect(titles).toEqual([...titles].sort((a, b) => a.localeCompare(b, 'en-GB')));
     expect(titles).toContain('Baked beans');
+  });
+});
+
+describe('deletedItemsAt', () => {
+  it('lists only restorable items at the path, alphabetically', () => {
+    const state = reduce(
+      [
+        add('tins-jars.tinned-veg.chickpeas', 'item.deleted'),
+        add('tins-jars.tinned-veg.baked-beans', 'item.deleted'),
+        add('tins-jars.tinned-veg.tinned-sweetcorn', 'item.purged'),
+        add('fruit-veg.fruit.bananas', 'item.deleted'),
+      ],
+      seedItems,
+    );
+    const ids = (items: { id: string }[]) => items.map((i) => i.id);
+    expect(ids(deletedItemsAt(state, 'tins-jars', 'tinned-veg'))).toEqual([
+      'tins-jars.tinned-veg.baked-beans',
+      'tins-jars.tinned-veg.chickpeas',
+    ]);
+    const active = ids(itemsAt(state, 'tins-jars', 'tinned-veg'));
+    expect(active).not.toContain('tins-jars.tinned-veg.tinned-sweetcorn');
+    expect(active).not.toContain('tins-jars.tinned-veg.chickpeas');
   });
 });
 

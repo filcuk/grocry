@@ -2,6 +2,7 @@ import {
   DEFAULT_LIST_ID,
   activeItems,
   categories,
+  deletedItems,
   listItems,
   type CatalogueItem,
   type Category,
@@ -63,11 +64,23 @@ export function onListIds(state: State, listId = DEFAULT_LIST_ID): Set<string> {
   return new Set(state.lists.get(listId)?.keys() ?? []);
 }
 
-/** Items at a catalogue path, alphabetical. */
-export function itemsAt(state: State, categoryId: string, subcategoryId: string): CatalogueItem[] {
-  return activeItems(state)
+const atPath = (items: CatalogueItem[], categoryId: string, subcategoryId: string) =>
+  items
     .filter((i) => i.path[0] === categoryId && i.path[1] === subcategoryId)
     .sort((a, b) => a.title.localeCompare(b.title, 'en-GB'));
+
+/** Items at a catalogue path, alphabetical. */
+export function itemsAt(state: State, categoryId: string, subcategoryId: string): CatalogueItem[] {
+  return atPath(activeItems(state), categoryId, subcategoryId);
+}
+
+/** Deleted items at a catalogue path that can still be restored, alphabetical. */
+export function deletedItemsAt(
+  state: State,
+  categoryId: string,
+  subcategoryId: string,
+): CatalogueItem[] {
+  return atPath(deletedItems(state), categoryId, subcategoryId);
 }
 
 /** How many list items sit under a category (and optionally a subcategory). */

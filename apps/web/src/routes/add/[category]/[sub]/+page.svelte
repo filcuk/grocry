@@ -1,12 +1,13 @@
 <script lang="ts">
-  import { findCategory, findSubcategory } from '@grocry/shared';
+  import { findCategory, findSubcategory, type CatalogueItem } from '@grocry/shared';
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
   import { getGrocry } from '#lib/data/index.ts';
   import Breadcrumb from '#lib/ui/Breadcrumb.svelte';
+  import Dialog from '#lib/ui/Dialog.svelte';
   import ItemTile from '#lib/ui/ItemTile.svelte';
-  import { itemsAt, onListIds } from '#lib/view.ts';
+  import { deletedItemsAt, itemsAt, onListIds } from '#lib/view.ts';
 
   const { state: appState, actions } = getGrocry();
   const categoryId = $derived(page.params.category ?? '');
@@ -17,6 +18,10 @@
   const onList = $derived(onListIds($appState));
   // Kept in the URL so returning from the edit form stays in edit mode.
   const editing = $derived(page.url.searchParams.has('edit'));
+
+  const deleted = $derived(editing ? deletedItemsAt($appState, categoryId, subId) : []);
+  /** The deleted item the dialog is about. */
+  let selected = $state.raw<CatalogueItem | null>(null);
 
   function tap(itemId: string) {
     if (editing) return goto(resolve('/items/[id]', { id: itemId }));
@@ -64,10 +69,35 @@
         </a>
       </li>
     </ul>
+    {#if deleted.length > 0}
+      <section aria-labelledby="deleted-heading">
+        <h2 id="deleted-heading">Deleted items</h2>
+        <ul class="tiles">
+          {#each deleted as item (item.id)}
+            <li>
+              <ItemTile {item} added={false} deleted onclick={() => (selected = item)} />
+            </li>
+          {/each}
+        </ul>
+      </section>
+    {/if}
   {:else}
     <p>Not found. <a href={resolve('/add')}>Back to categories</a></p>
   {/if}
 </main>
+
+{#if selected}
+  {const { id, title } = $derived(selected)}
+  <Dialog
+    title="Restore “{title}”?"
+    message="Deleting it forever removes it for everyone sharing the list and can’t be undone."
+    actions={[
+      { label: 'Restore', run: () => actions.restoreItem(id) },
+      { label: 'Delete forever', danger: true, run: () => actions.purgeItem(id) },
+    ]}
+    onclose={() => (selected = null)}
+  />
+{/if}
 
 <div class="fab-bar">
   {#if category && sub}
@@ -79,6 +109,14 @@
 <style>
   .mode {
     margin: -6px 4px 12px;
+    color: var(--muted);
+  }
+
+  h2 {
+    margin: 28px 4px 10px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
     color: var(--muted);
   }
 
