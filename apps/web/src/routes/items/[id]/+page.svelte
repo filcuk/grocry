@@ -73,7 +73,12 @@
       />
     {/key}
     <p class="meta">{item.source === 'seed' ? 'Built-in item' : 'Custom item'}</p>
-    <button class="btn danger" type="button" onclick={remove}>Delete item</button>
+    <div class="more">
+      <a class="btn" href={resolve(`/items/new?from=${encodeURIComponent(item.id)}`)}>
+        Duplicate item
+      </a>
+      <button class="btn danger" type="button" onclick={remove}>Delete item</button>
+    </div>
   {:else}
     <p>Item not found. <a href={resolve('/add')}>Back to categories</a></p>
   {/if}
@@ -85,7 +90,8 @@
     font-size: 0.85rem;
   }
 
-  .btn.danger {
-    width: 100%;
+  .more {
+    display: grid;
+    gap: 10px;
   }
 </style>

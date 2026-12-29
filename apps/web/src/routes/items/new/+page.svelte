@@ -4,10 +4,15 @@
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
   import { getGrocry } from '#lib/data/index.ts';
+  import { duplicateOf } from '#lib/duplicate.ts';
   import Breadcrumb from '#lib/ui/Breadcrumb.svelte';
   import ItemForm, { type ItemFormValue } from '#lib/ui/ItemForm.svelte';
 
-  const { actions } = getGrocry();
+  const { state: appState, loaded, actions } = getGrocry();
+
+  // Set by "Duplicate" on the edit screen: prefill everything from that item.
+  const sourceId = page.url.searchParams.get('from');
+  const source = $derived(sourceId ? $appState.items.get(sourceId) : undefined);
 
   // Prefilled from the add screen's search ("Create …").
   const initialTitle = (page.url.searchParams.get('title') ?? '').slice(0, 100);
@@ -40,10 +45,16 @@
       { label: 'New item' },
     ]}
   />
-  <ItemForm
-    initial={{ title: initialTitle, hint: '', path: initialPath, colors: [] }}
-    autoIcon
-    submitLabel="Create and add to list"
-    onsubmit={create}
-  />
+  {#if sourceId && !$loaded}
+    <p>Loading…</p>
+  {:else}
+    <ItemForm
+      initial={source
+        ? duplicateOf(source)
+        : { title: initialTitle, hint: '', path: initialPath, colors: [] }}
+      autoIcon
+      submitLabel="Create and add to list"
+      onsubmit={create}
+    />
+  {/if}
 </main>

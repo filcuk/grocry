@@ -29,6 +29,7 @@ grocry/
 │           ├── lib/
 │           │   ├── data/       # Dexie DB, sync client, stores, actions, app singleton
 │           │   ├── ui/         # Shared components (ItemForm, ColorPicker, IconPicker, ItemTile, …)
+│           │   ├── duplicate.ts # Prefills a new item from an existing one
 │           │   ├── iconCatalogue.ts, iconSuggest.ts # Bundled icons and name matching
 │           │   ├── itemIcons.ts # Default icons for seed items
 │           │   ├── palette.ts  # Colours offered by the picker
