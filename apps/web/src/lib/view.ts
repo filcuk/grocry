@@ -38,10 +38,14 @@ export function groupedList(
     const addedAt = held.get(row.itemId)?.row.addedAt ?? row.addedAt;
     rowsById.set(row.itemId, { ...row, addedAt, checked: false });
   }
-  for (const [itemId, { row, checked }] of held) {
+  for (const [itemId, { row, checked, undoneAt }] of held) {
     const item = state.items.get(itemId);
-    if (!checked || rowsById.has(itemId) || !item || item.deleted) continue;
-    rowsById.set(itemId, { ...row, item, checked: true });
+    if (rowsById.has(itemId) || !item || item.deleted) continue;
+    // Just undone, but `state` still has the earlier check-off: without the row,
+    // the list would close the gap and open it again.
+    const checkedAt = state.checked.get(listId)?.get(itemId);
+    const undoing = undoneAt !== undefined && checkedAt !== undefined && checkedAt < undoneAt;
+    if (checked || undoing) rowsById.set(itemId, { ...row, item, checked });
   }
 
   const groups = new Map<string, GroupedRow[]>();

@@ -10,6 +10,8 @@ export interface HeldRow {
   row: ListRow;
   /** False once undone: the row then only keeps its position. */
   checked: boolean;
+  /** HLC timestamp of the undo. The list state only includes it a moment later. */
+  undoneAt?: string;
 }
 
 /**
@@ -43,14 +45,15 @@ export class RecentChecks {
 
   async undo(itemId: string): Promise<void> {
     this.stopTimer(itemId);
+    let undoneAt: string;
     try {
-      await this.actions.addToList(itemId);
+      undoneAt = (await this.actions.addToList(itemId)).ts;
     } catch (err) {
       this.startTimer(itemId);
       throw err;
     }
     const held = get(this.store).get(itemId);
-    if (held) this.set(itemId, { ...held, checked: false });
+    if (held) this.set(itemId, { row: held.row, checked: false, undoneAt });
   }
 
   destroy(): void {

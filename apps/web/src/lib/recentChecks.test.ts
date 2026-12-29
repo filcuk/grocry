@@ -77,6 +77,17 @@ describe('RecentChecks', () => {
     ]);
   });
 
+  it('keeps the row while the list state has not caught up with an undo', async () => {
+    await recent.check(row(APPLES));
+    const before = reduce(events, seedItems);
+    await recent.undo(APPLES);
+    const shown = groupedList(before, get(recent.held)).flatMap((g) => g.rows);
+    expect(shown.map((r) => [r.itemId, r.checked])).toEqual([
+      [APPLES, false],
+      [PEARS, false],
+    ]);
+  });
+
   it('can check off again after an undo', async () => {
     await recent.check(row(APPLES));
     await recent.undo(APPLES);
