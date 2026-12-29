@@ -235,8 +235,16 @@ describe('connection loss', () => {
 
   it('notices a connection that goes silent without closing, and recovers', async () => {
     const proxy = await freezableProxy();
+    let attempts = 0;
+    const CountingWebSocket = new Proxy(WebSocket, {
+      construct: (Target, [url]: [string]) => {
+        attempts++;
+        return new Target(url);
+      },
+    });
     try {
       const a = await newClient(undefined, true, {
+        WebSocket: CountingWebSocket,
         baseUrl: proxy.url,
         heartbeatMs: 30,
         heartbeatTimeoutMs: 200,
@@ -248,15 +256,16 @@ describe('connection loss', () => {
       await until(() => a.sync.status !== 'online');
       await a.actions.addToList('bakery.pastry.danish');
       // An attempt that never completes is given up as well.
-      const attempts = () => a.statuses.filter((s) => s === 'connecting').length;
-      const before = attempts();
-      await until(() => attempts() >= before + 2);
+      const before = attempts;
+      await until(() => attempts >= before + 2);
       expect(await a.sync.pendingCount()).toBe(1);
 
       proxy.frozen = false;
       await until(async () => (await a.sync.pendingCount()) === 0);
       expect(a.sync.status).toBe('online');
       expect(store.lastSeq()).toBe(1);
+      // Retries in the background don't make the status flicker.
+      expect(a.statuses).toEqual(['connecting', 'online', 'offline', 'online']);
     } finally {
       for (const c of clients) c.stop();
       proxy.close();

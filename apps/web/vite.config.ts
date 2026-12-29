@@ -54,6 +54,8 @@ export default defineConfig({
             // Never serve the app shell for sync endpoints.
             navigateFallbackDenylist: [/^\/api\//, /^\/ws$/, /^\/healthz$/],
             cleanupOutdatedCaches: true,
+            // Serve the first visit too, so "Ready to work offline" is true without a reload.
+            clientsClaim: true,
             // The SvelteKit integration adds a `prerendered/**` pattern; nothing is prerendered.
             globStrict: false,
           },

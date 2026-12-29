@@ -42,7 +42,7 @@ Seed items are not events, which keeps the log small. Edits and deletions are or
 - **Connecting:** a client opens the socket first, then catches up with `GET /api/events?since=<lastSeq>`. Doing it in that order means nothing is missed, and any overlap is harmless because merging is idempotent.
 - **`lastSeq`:** only advances over contiguous seqs. A gap in broadcasts triggers a catch-up, so a dropped connection can never skip events.
 - **Rejected events:** dropped locally as well, so devices don't diverge.
-- **Reconnects:** jittered exponential backoff (1 s up to 10 s), plus an immediate retry when the browser comes back online or the tab becomes visible. That retry replaces an attempt still in progress, which may hang if it started without a network.
+- **Reconnects:** jittered exponential backoff (1 s up to 10 s), plus an immediate retry when the browser comes back online or the tab becomes visible. That retry replaces an attempt still in progress, which may hang if it started without a network. Only these retries and the first attempt show as connecting; background retries stay offline, so the icon doesn't flicker.
 - **Lost connections:** a dead network often leaves the socket open, so the client pings every 15 s and drops the connection if nothing comes back within 5 s. It also drops it at once on the browser's `offline` event. Retries continue while offline, because a server on the local network may still be reachable.
 
 Phase 1 trades efficiency for simplicity. The client re-reduces the whole log on every change, and the server keeps every event forever. Snapshots and compaction are deferred to GRCY-29.
@@ -53,7 +53,7 @@ There is no authentication or user model. Grocry trusts whoever can reach it and
 
 ## Frontend (GRCY-12, 13, 14, 18)
 
-- **Rendering:** a client-only SPA (`ssr = false`) that boots entirely from IndexedDB. The service worker precaches the app shell, and every page the browser loads falls back to it, except `/api`, `/ws` and `/healthz`.
+- **Rendering:** a client-only SPA (`ssr = false`) that boots entirely from IndexedDB. The service worker precaches the app shell, and every page the browser loads falls back to it, except `/api`, `/ws` and `/healthz`. The worker takes over on the first visit, and the root layout loads the code of every screen at startup, so no screen depends on the network later.
 - **Updates:** the service worker uses **prompt** mode. A new version waits for the user to tap Reload, so the app never reloads itself while you are mid-shop.
 - **Touch-first:** large rows and tiles, touch targets of at least 44px, and adding items without typing. Typing is only needed in the item form.
 - **Button bar:** every list and add screen has the same bar at the bottom (`BottomBar.svelte`), so you can move between List, Add and Completed directly. Buttons are icon-only below 480px and always have an accessible name. The item form has no bar, so a stray tap can't discard edits.

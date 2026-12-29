@@ -1,6 +1,9 @@
 <script lang="ts">
   import '../app.css';
+  import { onMount } from 'svelte';
+  import { preloadCode } from '$app/navigation';
   import { resolve } from '$app/paths';
+  import type { RouteId } from '$app/types';
   import { getGrocry } from '#lib/data/index.ts';
   import connectingIcon from '#lib/ui/status-icons/1F504.svg?inline';
   import offlineIcon from '#lib/ui/status-icons/1F50C.svg?inline';
@@ -12,6 +15,15 @@
 
   const { status } = getGrocry();
   const keepScreenOn = new KeepScreenOn();
+
+  // Screens load on demand. Fetch them all now, so they open without a network even
+  // before the service worker has taken over (or without one, as in development).
+  onMount(() => {
+    for (const file of Object.keys(import.meta.glob('./**/+page.svelte'))) {
+      const route = (file.slice(1).replace('/+page.svelte', '') || '/') as RouteId;
+      preloadCode(route).catch((err: unknown) => console.warn('Failed to preload', route, err));
+    }
+  });
 
   // Inlined in the bundle: the offline icon can't be fetched once it is needed.
   const connection = $derived(

@@ -23,7 +23,7 @@ let instance: Grocry | undefined;
 export function getGrocry(): Grocry {
   if (instance) return instance;
   const db = new GrocryDB();
-  const status = writable<SyncStatus>('offline');
+  const status = writable<SyncStatus>('connecting');
   const sync = SyncClient.create({
     db,
     baseUrl: location.origin,

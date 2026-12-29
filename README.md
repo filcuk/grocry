@@ -20,7 +20,7 @@ Grocry is a self-hosted web app (PWA) you install to your phone's home screen. I
 - **Icons**: when you create an item, a matching icon is picked from its name if there's a clear one (_Red apples_ gets the apple). Tap a suggestion, browse all icons, or choose **No icon**.
 - **Screen on**: the header button stops the screen turning off while you shop. It is highlighted when active.
 - **Completed**: tap **Completed** (the trolley) on the list or add screens to see what you've checked off, most recent first. Tap an item to put it back on the list. **Clear history** at the bottom empties this view for everyone sharing the list; items stay in the catalogue.
-- **Status**: the header icon is a green Wi-Fi symbol when synced, circling arrows while connecting, or a red plug when offline. If the connection dies silently, it can take up to 20 seconds to notice.
+- **Status**: the header icon is a green Wi-Fi symbol when synced, circling arrows while connecting (on start, or when the network returns), or a red plug when offline. If the connection dies silently, it can take up to 20 seconds to notice.
 
 ## Running it
 

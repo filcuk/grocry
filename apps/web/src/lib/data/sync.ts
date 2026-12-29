@@ -14,6 +14,10 @@ import {
 } from '@grocry/shared';
 import type { GrocryDB } from './db.js';
 
+/**
+ * `connecting` is only reported on start and when the network may be back.
+ * Background retries stay `offline`, so the status doesn't flicker.
+ */
 export type SyncStatus = 'offline' | 'connecting' | 'online';
 
 export interface SyncOptions {
@@ -179,9 +183,9 @@ export class SyncClient {
     return this.db.outbox.count();
   }
 
-  private connect(): void {
+  private connect(background = false): void {
     if (this.stopped) return;
-    this.setStatus('connecting');
+    if (!background) this.setStatus('connecting');
     const socket = new this.WS(`${this.baseUrl.replace(/^http/, 'ws')}/ws`);
     this.socket = socket;
     this.inFlight = new Set();
@@ -264,7 +268,7 @@ export class SyncClient {
     const delay = base / 2 + Math.random() * (base / 2);
     this.attempt++;
     clearTimeout(this.reconnectTimer);
-    this.reconnectTimer = setTimeout(() => this.connect(), delay);
+    this.reconnectTimer = setTimeout(() => this.connect(true), delay);
   }
 
   private async flush(): Promise<void> {
