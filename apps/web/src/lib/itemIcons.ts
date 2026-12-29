@@ -15,7 +15,8 @@ export const iconItems: Readonly<Record<string, readonly string[]>> = {
   '1F347': ['fruit-veg.fruit.grapes', 'snacks.cereal-bars.raisins'],
   '1F353': ['fruit-veg.fruit.strawberries'],
   '1FAD0': ['fruit-veg.fruit.blueberries', 'frozen.ice-desserts.frozen-berries'],
-  '1F34B': ['fruit-veg.fruit.lemons', 'fruit-veg.fruit.limes'],
+  '1F34B': ['fruit-veg.fruit.lemons'],
+  E0C0: ['fruit-veg.fruit.limes'],
   '1F350': ['fruit-veg.fruit.pears'],
   '1F951': ['fruit-veg.fruit.avocados', 'chilled.dips-sides.guacamole'],
   '1F351': ['tins-jars.tinned-fruit.tinned-peaches'],
@@ -156,6 +157,7 @@ export const iconItems: Readonly<Record<string, readonly string[]>> = {
   ],
   '1F36F': ['cupboard.spreads.honey'],
   '1F95C': ['cupboard.spreads.peanut-butter', 'snacks.crisps.nuts'],
+  '1F33E': ['cupboard.baking.plain-flour', 'cupboard.baking.self-raising-flour'],
   E0CB: ['cupboard.oils-spices.vinegar'],
 
   // Snacks
@@ -166,7 +168,8 @@ export const iconItems: Readonly<Record<string, readonly string[]>> = {
   '1F9CA': ['frozen.ice-desserts.ice'],
 
   // Drinks
-  '1FAD6': ['drinks.tea-coffee.tea-bags', 'drinks.tea-coffee.herbal-tea'],
+  '1FAD6': ['drinks.tea-coffee.tea-bags'],
+  '1F375': ['drinks.tea-coffee.herbal-tea'],
   '2615': ['drinks.tea-coffee.instant-coffee', 'drinks.tea-coffee.hot-chocolate'],
   E0C6: ['drinks.tea-coffee.ground-coffee', 'drinks.tea-coffee.coffee-beans'],
   '1F9C3': ['drinks.juice.orange-juice', 'drinks.juice.apple-juice'],

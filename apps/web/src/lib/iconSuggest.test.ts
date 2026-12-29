@@ -20,6 +20,18 @@ describe('suggestIcons', () => {
     ['Dog treats', 'Bone'],
     ['Toilet paper', 'Paper roll'],
     ['Greek feta', 'Cheese'],
+    ['Limes', 'Citrus half'],
+    ['Grapefruit', 'Citrus half'],
+    ['Cooking apples', 'Green apple'],
+    ['Chestnut mushrooms', 'Brown mushroom'],
+    ['Plastic cutlery', 'Knife and fork'],
+    ['Lighters', 'Lighter'],
+    ['Firelighters', 'Flame'],
+    ['Peppermint tea', 'Teacup'],
+    ['Strong white flour', 'Wheat'],
+    ['Flour tortillas', 'Flatbread'],
+    ['Red roses', 'Rose flower'],
+    ['Rosé wine', 'Wine'],
   ])('picks an icon for %s', (title, icon) => {
     expect(best(title)).toBe(icon);
   });
@@ -27,6 +39,10 @@ describe('suggestIcons', () => {
   it('only suggests when the match is not what the item is', () => {
     expect(best('Tomato ketchup')).toBeUndefined();
     expect(names('Tomato ketchup')).toContain('Tomato');
+  });
+
+  it('does not take rosé for a flower', () => {
+    expect(best('Rosé')).toBeUndefined();
   });
 
   it('suggests while typing without picking', () => {
