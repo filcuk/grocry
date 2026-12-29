@@ -57,7 +57,7 @@ Run one package's tests with `pnpm exec vitest run --project @grocry/web` (or `@
 
 ### Manual checks before a release
 
-1. **Live sync (GRCY-22):** `docker compose up --build`, open two browsers, and check a change in one appears in the other within about 1 s.
+1. **Live sync (GRCY-22):** `docker compose -f docker-compose.yml -f docker-compose.build.yml up --build`, open two browsers, and check a change in one appears in the other within about 1 s.
 2. **Offline (GRCY-23):** in DevTools go offline, make changes and reload; the app must still start. Go back online and confirm the changes sync.
 3. **Android (GRCY-24):** in Firefox Android, choose "Add to home screen", launch it offline, and check the Screen on toggle keeps the screen awake.
 4. **Demo:** if the UI has changed, re-record it with `pnpm demo` and watch the result.
@@ -92,7 +92,11 @@ docker build -t ghcr.io/filcuk/grocry .
 docker run --rm -p 3000:3000 -v grocry-data:/data ghcr.io/filcuk/grocry
 ```
 
-Or use `docker compose up -d --build` with the example `docker-compose.yml`.
+Or use the example `docker-compose.yml`, with `docker-compose.build.yml` on top to build the image instead of pulling it:
+
+```sh
+docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
+```
 
 - **Image:** multi-stage, based on `node:26-slim`. It runs as `node`, keeps its data in the `/data` volume and has a healthcheck on `/healthz`.
 - **Packaging:** the server is copied out with production dependencies only, using `pnpm deploy --prod --legacy`.
@@ -112,7 +116,7 @@ On the server, next to `docker-compose.yml`:
 
 ```sh
 docker load -i grocry-v0.1.0.tar.gz
-docker compose up -d --no-build
+docker compose up -d
 ```
 
 ## CI/CD

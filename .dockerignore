@@ -12,4 +12,4 @@ deployments
 .env
 .env.*
 Dockerfile
-docker-compose.yml
+docker-compose*.yml

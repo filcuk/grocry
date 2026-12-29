@@ -46,7 +46,7 @@ grocry/
 ├── docs/demo.avif              # Demo shown in the README, made by `pnpm demo`
 ├── scripts/demo/               # `pnpm demo`: storyboard (scenes.mjs), recorder and backdrop
 ├── scripts/export-image.mjs    # `pnpm export`: release image → deployments/ (git-ignored)
-├── Dockerfile, docker-compose.yml, .dockerignore
+├── Dockerfile, docker-compose.yml, docker-compose.build.yml (build from source), .dockerignore
 ├── eslint.config.js, .prettierrc.json, tsconfig.base.json, vitest.config.ts
 └── AGENTS.md, README.md, DESIGN.md, DEVELOPMENT.md, STRUCTURE.md, TODO.md
 ```
