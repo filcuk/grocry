@@ -30,6 +30,7 @@ grocry/
 │           │   ├── data/       # Dexie DB, sync client, stores, actions, app singleton
 │           │   ├── ui/         # Shared components (Breadcrumb, ItemForm, UpdateBanner)
 │           │   ├── itemIcons.ts # Seed item → OpenMoji icon mapping
+│           │   ├── recentChecks.ts # Keeps checked-off rows visible for undo
 │           │   ├── view.ts     # Pure helpers deriving UI data from state
 │           │   └── wakeLock.svelte.ts
 │           └── routes/

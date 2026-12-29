@@ -7,20 +7,47 @@ import {
   type Category,
   type State,
 } from '@grocry/shared';
+import type { HeldRow } from './recentChecks.js';
 
 export type ListRow = ReturnType<typeof listItems>[number];
 
+export interface GroupedRow extends ListRow {
+  /** Just checked off and still shown so it can be undone. */
+  checked: boolean;
+}
+
 export interface ListGroup {
   category: Category | undefined;
-  rows: ListRow[];
+  rows: GroupedRow[];
 }
 
 const categoryOrder = new Map(categories.map((c, i) => [c.id, i]));
 
-/** Shopping list grouped by category in catalogue order; oldest first within a group. */
-export function groupedList(state: State, listId = DEFAULT_LIST_ID): ListGroup[] {
-  const groups = new Map<string, ListRow[]>();
+/**
+ * Shopping list grouped by category in catalogue order; oldest first within a
+ * group. `held` rows (see `RecentChecks`) stay in place after being checked off.
+ */
+export function groupedList(
+  state: State,
+  held: ReadonlyMap<string, HeldRow> = new Map(),
+  listId = DEFAULT_LIST_ID,
+): ListGroup[] {
+  const rowsById = new Map<string, GroupedRow>();
   for (const row of listItems(state, listId)) {
+    const addedAt = held.get(row.itemId)?.row.addedAt ?? row.addedAt;
+    rowsById.set(row.itemId, { ...row, addedAt, checked: false });
+  }
+  for (const [itemId, { row, checked }] of held) {
+    const item = state.items.get(itemId);
+    if (!checked || rowsById.has(itemId) || !item || item.deleted) continue;
+    rowsById.set(itemId, { ...row, item, checked: true });
+  }
+
+  const groups = new Map<string, GroupedRow[]>();
+  const ordered = [...rowsById.values()].sort((a, b) =>
+    a.addedAt !== b.addedAt ? (a.addedAt < b.addedAt ? -1 : 1) : a.itemId < b.itemId ? -1 : 1,
+  );
+  for (const row of ordered) {
     const key = row.item.path[0];
     let rows = groups.get(key);
     if (!rows) groups.set(key, (rows = []));

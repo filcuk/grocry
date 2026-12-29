@@ -1,13 +1,19 @@
 <script lang="ts">
+  import { onDestroy } from 'svelte';
   import { DEFAULT_LIST_ID, completedItems, itemColors } from '@grocry/shared';
   import { resolve } from '$app/paths';
   import { getGrocry } from '#lib/data/index.ts';
+  import { RecentChecks } from '#lib/recentChecks.ts';
   import { tint } from '#lib/tint.ts';
   import ItemIcon from '#lib/ui/ItemIcon.svelte';
   import { groupedList } from '#lib/view.ts';
 
   const { state: appState, actions } = getGrocry();
-  const groups = $derived(groupedList($appState));
+  const recent = new RecentChecks(actions);
+  const { held } = recent;
+  onDestroy(() => recent.destroy());
+
+  const groups = $derived(groupedList($appState, $held));
   const completedCount = $derived(completedItems($appState, DEFAULT_LIST_ID).length);
 </script>
 
@@ -29,16 +35,19 @@
             <li>
               <button
                 type="button"
-                class="row tinted"
+                class={['row', 'tinted', { checked: row.checked }]}
                 style={tint(itemColors(row.item))}
-                aria-label="Check off {row.item.title}"
-                onclick={() => actions.checkOff(row.itemId)}
+                aria-label={row.checked
+                  ? `Undo: put ${row.item.title} back`
+                  : `Check off ${row.item.title}`}
+                onclick={() => (row.checked ? recent.undo(row.itemId) : recent.check(row))}
               >
-                <span class="tick" aria-hidden="true"></span>
+                <span class="tick" aria-hidden="true">{row.checked ? '✓' : ''}</span>
                 <span class="text">
                   <span class="title">{row.item.title}</span>
                   {#if row.item.hint}<span class="hint">{row.item.hint}</span>{/if}
                 </span>
+                {#if row.checked}<span class="undo" aria-hidden="true">Undo</span>{/if}
                 <ItemIcon itemId={row.itemId} />
               </button>
             </li>
@@ -98,14 +107,19 @@
   }
 
   .tick {
+    display: grid;
+    place-items: center;
     flex: none;
     width: 28px;
     height: 28px;
     border: 2px solid var(--muted);
     border-radius: 50%;
+    color: var(--accent-text);
+    font-size: 0.9rem;
   }
 
-  .row:active .tick {
+  .row:active .tick,
+  .checked .tick {
     background: var(--accent);
     border-color: var(--accent);
   }
@@ -120,6 +134,16 @@
     font-weight: 600;
     font-size: 1.1rem;
     overflow-wrap: anywhere;
+  }
+
+  .checked .title {
+    text-decoration: line-through;
+    text-decoration-color: var(--muted);
+  }
+
+  .undo {
+    font-weight: 600;
+    color: var(--accent);
   }
 
   .hint {
