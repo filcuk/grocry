@@ -17,7 +17,11 @@
 
   // The mirror image of checking off: rows leave to the left, back to the list.
   const duration = $derived(prefersReducedMotion.current ? 0 : 300);
-  const slide = $derived({ x: '-100%', duration });
+  const leave = (node: Element, { row }: { row: boolean }) =>
+    row ? fly(node, { x: '-100%', duration }) : fade(node, { duration });
+
+  // The clear button (null) is part of the list, so it moves up along with the rows.
+  const rows = $derived(entries.length > 0 ? [...entries, null] : []);
 
   let confirmingClear = $state(false);
 </script>
@@ -27,36 +31,39 @@
 <main class="page">
   <Breadcrumb crumbs={[{ label: 'List', href: resolve('/') }, { label: 'Completed' }]} />
 
-  {#if entries.length === 0}
-    <p class="empty" in:fade={{ delay: duration, duration }}>Nothing checked off yet.</p>
-  {:else}
-    <p class="help">Tap an item to put it back on the list.</p>
+  <!-- Nothing may move the rows while the last ones leave: this text keeps its space
+       until they are gone, and the empty message comes after the list. -->
+  {#if entries.length > 0}
+    <p class="help" out:fade={{ duration }}>Tap an item to put it back on the list.</p>
   {/if}
-  <!-- Not in the else block: the last item would then vanish without its transition. -->
   <ul>
-    {#each entries as entry (entry.itemId)}
-      <li out:fly={slide} animate:closeGap={{ duration }}>
-        <button
-          type="button"
-          class="row tinted"
-          style={tint(itemColors(entry.item))}
-          aria-label="Add {entry.item.title} back to the list"
-          onclick={() => actions.addToList(entry.itemId)}
-        >
-          <span class="tick" aria-hidden="true">✓</span>
-          <span class="text">
-            <span class="title">{entry.item.title}</span>
-            {#if entry.item.hint}<span class="hint">{entry.item.hint}</span>{/if}
-          </span>
-          <ItemIcon icon={itemIcon(entry.item)} />
-        </button>
+    {#each rows as entry (entry?.itemId ?? 'clear')}
+      <li out:leave={{ row: entry !== null }} animate:closeGap={{ duration }}>
+        {#if entry}
+          <button
+            type="button"
+            class="row tinted"
+            style={tint(itemColors(entry.item))}
+            aria-label="Add {entry.item.title} back to the list"
+            onclick={() => actions.addToList(entry.itemId)}
+          >
+            <span class="tick" aria-hidden="true">✓</span>
+            <span class="text">
+              <span class="title">{entry.item.title}</span>
+              {#if entry.item.hint}<span class="hint">{entry.item.hint}</span>{/if}
+            </span>
+            <ItemIcon icon={itemIcon(entry.item)} />
+          </button>
+        {:else}
+          <button class="btn danger clear" type="button" onclick={() => (confirmingClear = true)}>
+            Clear history
+          </button>
+        {/if}
       </li>
     {/each}
   </ul>
-  {#if entries.length > 0}
-    <button class="btn danger clear" type="button" onclick={() => (confirmingClear = true)}>
-      Clear history
-    </button>
+  {#if entries.length === 0}
+    <p class="empty" in:fade={{ delay: duration, duration }}>Nothing checked off yet.</p>
   {/if}
 </main>
 
@@ -145,6 +152,6 @@
 
   .clear {
     width: 100%;
-    margin-top: 24px;
+    margin-top: 16px;
   }
 </style>
