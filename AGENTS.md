@@ -18,7 +18,7 @@ An offline-first, multi-user grocery list PWA. Clients keep an event log in Inde
 
 1. **Events are immutable** and carry `{ id, type, listId, itemId, payload, ts, clientId }`. List-level events such as `list.history_cleared` have no `itemId`; emit them with `SyncClient.emitListEvent`. Never edit or delete stored events. Model changes as new event types.
 2. **The reducer is deterministic.** Its output depends only on the set of events and the seed: it orders by `(ts, id)`, dedupes by `id` and resolves fields by last writer wins. Don't make it depend on arrival order, wall clock or randomness.
-3. **Every event has a `listId`** (`"default"` for now), so multiple lists need no migration.
+3. **Every event has a `listId`** (always `"default"`). Multiple lists are not planned, but the field stays because stored events use it.
 4. **Seed item IDs never change or get reused.** Events reference them. Seed items are not events. Edits and deletions are events that override them.
 5. **Changing the event schema** must stay backwards compatible with events already stored in clients and servers. Add optional fields or new event types; never rename existing ones.
 6. **No built-in auth.** The app runs behind the owner's reverse proxy.

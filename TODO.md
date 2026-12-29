@@ -8,7 +8,7 @@
 
 ## Phase 2 (deferred in spec)
 
-- [ ] GRCY-25 Multiple lists (`list.created`, `list.renamed`; events already carry `listId`).
+- ~~GRCY-25 Multiple lists~~: dropped, to keep the app simple and grocery-focused.
 - [ ] GRCY-26 Suggestions based on add and check history in the event log. Every check-off is already kept with its time; see "Completion history" in [DESIGN.md](DESIGN.md).
 - [x] GRCY-27 Search and quick add: search box on the add screen, plus "Create …" from a search.
 - [ ] GRCY-28 Quantities and notes per list entry. The `list.*` payloads are empty and strict today, so this needs a schema change.

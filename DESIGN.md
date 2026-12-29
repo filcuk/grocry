@@ -24,7 +24,7 @@ Item events are `item.created`, `item.updated`, `item.deleted`, `item.restored`,
 - **Re-adding:** adding an item that is already on the list keeps its original `addedAt`.
 - **Unknown items:** updates to unknown items are ignored, and deleted items are hidden from the list.
 
-Every event carries `listId` (only `"default"` for now) so multiple lists (GRCY-25) need no migration (GRCY-06).
+Every event carries `listId`, which is always `"default"` (GRCY-06). It was meant for multiple lists (GRCY-25), which were dropped to keep the app simple and grocery-focused. The field stays because stored events use it.
 
 ## Clock: hybrid logical clock
 
