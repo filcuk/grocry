@@ -47,18 +47,43 @@ Configuration (environment variables):
 | `DATA_DIR`  | `/data`   | SQLite location                             |
 | `LOG_LEVEL` | `info`    | `fatal`, `error`, `warn`, `info` or `debug` |
 
+### Storing data in a folder
+
+To use a folder instead of the `grocry-data` volume, change the service's volume and remove the `volumes:` section at the end of `docker-compose.yml`:
+
+```yaml
+volumes:
+  - ${DOCKERDIR}/appdata/grocry:/data
+```
+
+Set `DOCKERDIR` in your shell or in a `.env` file next to `docker-compose.yml`. Create the folder before the first start, as the container runs as UID 1000 and can't write to a folder Docker creates as root:
+
+```sh
+mkdir -p "$DOCKERDIR/appdata/grocry"
+sudo chown -R 1000:1000 "$DOCKERDIR/appdata/grocry"
+```
+
+- **Another owner:** set `user: '<uid>:<gid>'` on the service to match the folder's owner.
+- **Network drives:** use a local disk. SQLite's WAL mode isn't reliable over NFS or SMB.
+- **Moving existing data:** stop the container, find the volume's full name with `docker volume ls`, then copy everything across:
+
+  ```sh
+  docker run --rm -v <volume>:/from -v "$DOCKERDIR/appdata/grocry":/to alpine cp -a /from/. /to/
+  ```
+
 ### Installing on your phone
 
 Open the site in your browser and choose **Add to home screen** (Firefox Android 126+ and Chrome are supported). It then launches full screen and works offline.
 
 ## Troubleshooting
 
+- **The container keeps restarting**: if you store data in a folder, check that UID 1000 can write to it. See [Storing data in a folder](#storing-data-in-a-folder).
 - **Stuck on "Connecting…"**: the reverse proxy is probably not forwarding WebSockets on `/ws`. Check `https://<your-host>/healthz` returns `{"ok":true,…}`.
 - **No "Add to home screen" option**: the site is not served over HTTPS.
 - **No "Screen on" button**: your browser doesn't support the Screen Wake Lock API (Firefox needs version 126+).
 - **"A new version is available"**: tap **Reload** to update. Nothing is lost; unsent changes stay on the device.
 - **Start a device from scratch**: clear the site's data in the browser. Anything not yet synced on that device is lost.
-- **Back up**: copy `grocry.sqlite` from the data volume while the container is stopped.
+- **Back up**: copy `grocry.sqlite` from the data volume or folder while the container is stopped.
 
 ## Credits
 
