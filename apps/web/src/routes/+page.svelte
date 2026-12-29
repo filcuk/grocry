@@ -1,10 +1,10 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
-  import { flip } from 'svelte/animate';
   import { prefersReducedMotion } from 'svelte/motion';
   import { fade, fly } from 'svelte/transition';
   import { itemColors } from '@grocry/shared';
   import { resolve } from '$app/paths';
+  import { closeGap } from '#lib/closeGap.ts';
   import { getGrocry } from '#lib/data/index.ts';
   import { itemIcon } from '#lib/itemIcons.ts';
   import { RecentChecks, UNDO_MS } from '#lib/recentChecks.ts';
@@ -18,7 +18,7 @@
   const { held } = recent;
   onDestroy(() => recent.destroy());
 
-  // Rows leave to the right, then the others close the gap.
+  // Rows leave to the right, then the others close the gap (see `closeGap`).
   const duration = $derived(prefersReducedMotion.current ? 0 : 300);
   const slide = $derived({ x: '100%', duration });
 
@@ -37,11 +37,11 @@
   {/if}
   <!-- Not in an else block: the last item would then vanish without its transition. -->
   {#each groups as group (group.category?.id ?? 'other')}
-    <section out:fly={slide} animate:flip={{ duration }}>
+    <section out:fly={slide} animate:closeGap={{ duration }}>
       <h2>{group.category?.title ?? 'Other'}</h2>
       <ul>
         {#each group.rows as row (row.itemId)}
-          <li out:fly={slide} animate:flip={{ duration }}>
+          <li out:fly={slide} animate:closeGap={{ duration }}>
             <button
               type="button"
               class={['row', 'tinted', { checked: row.checked }]}

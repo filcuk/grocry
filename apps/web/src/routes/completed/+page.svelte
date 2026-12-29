@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { flip } from 'svelte/animate';
   import { prefersReducedMotion } from 'svelte/motion';
   import { fade, fly } from 'svelte/transition';
   import { DEFAULT_LIST_ID, completedItems, itemColors } from '@grocry/shared';
   import { resolve } from '$app/paths';
+  import { closeGap } from '#lib/closeGap.ts';
   import { getGrocry } from '#lib/data/index.ts';
   import BottomBar from '#lib/ui/BottomBar.svelte';
   import Breadcrumb from '#lib/ui/Breadcrumb.svelte';
@@ -35,7 +35,7 @@
   <!-- Not in the else block: the last item would then vanish without its transition. -->
   <ul>
     {#each entries as entry (entry.itemId)}
-      <li out:fly={slide} animate:flip={{ duration }}>
+      <li out:fly={slide} animate:closeGap={{ duration }}>
         <button
           type="button"
           class="row tinted"
