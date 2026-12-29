@@ -6,11 +6,13 @@ describe('stageMove', () => {
     expect(stageMove('/add', '/')).toBe('left');
     expect(stageMove('/', '/completed')).toBe('left');
     expect(stageMove('/completed', '/add')).toBe('left');
+    expect(stageMove('/', '/shares')).toBe('left');
   });
 
   it('moves screens right the other way round', () => {
     expect(stageMove('/', '/add')).toBe('right');
     expect(stageMove('/completed', '/')).toBe('right');
+    expect(stageMove('/shares', '/')).toBe('right');
     expect(stageMove('/add', '/completed')).toBe('right');
   });
 

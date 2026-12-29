@@ -3,7 +3,7 @@ import type { RouteId } from '$app/types';
 /**
  * Where each screen is, from left to right, as if they were all parts of one
  * stage. The shopping list is the front. Checked-off items leave it to the right,
- * where the completed screen is. The catalogue is on the left, and the item form
+ * where the completed screen is, and shared lists are beyond it. The catalogue is on the left, and the item form
  * further out. The catalogue levels are in order, but only their contents move.
  */
 const positions: Readonly<Record<RouteId, number>> = {
@@ -14,6 +14,7 @@ const positions: Readonly<Record<RouteId, number>> = {
   '/add': -1,
   '/': 0,
   '/completed': 1,
+  '/shares': 2,
 };
 
 /** Which way things move on the screen. */

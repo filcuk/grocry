@@ -65,6 +65,12 @@ sudo chown -R 1000:1000 data
 
 Open the site on your phone over HTTPS. The first time, Grocry offers to install itself, or tells you how if your browser has no install button (Firefox and iOS). Once dismissed, the offer doesn't come back, but **Install app** stays available whenever the list is empty. The installed app launches full screen and works offline.
 
+## Sharing a temporary list
+
+Tap **Shared lists** below your list to create a separate, empty list and send its link to anyone. They can add and tick off items without a login or an install, and can't see your own list. It is deleted for good on the date you choose, or whenever you delete it.
+
+If Grocry is behind a login, let `/share/*` through; see [Behind Traefik](#behind-traefik). Anyone who has the link can use the list and pass the link on.
+
 ## Troubleshooting
 
 - **The container keeps restarting**: if you use a bind mount, check that UID 1000 can write to the folder. See [Using a bind mount](#using-a-bind-mount).

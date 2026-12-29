@@ -9,6 +9,7 @@
   import { installPrompt } from '#lib/installPrompt.svelte.ts';
   import { itemIcon } from '#lib/itemIcons.ts';
   import { RecentChecks, UNDO_MS } from '#lib/recentChecks.ts';
+  import { shareId } from '#lib/share.ts';
   import { tint } from '#lib/tint.ts';
   import BottomBar from '#lib/ui/BottomBar.svelte';
   import ItemIcon from '#lib/ui/ItemIcon.svelte';
@@ -24,12 +25,18 @@
   const slide = $derived({ x: '100%', duration });
 
   const groups = $derived(groupedList($appState, $held));
+  // The link to shared lists (null) comes last, and moves up along with the groups.
+  const sections = $derived(groups.length > 0 ? [...groups, null] : []);
 
   const install = () =>
     installPrompt.install().catch((err: unknown) => console.warn('Failed to install', err));
 </script>
 
 <svelte:head><title>Shopping list · Grocry</title></svelte:head>
+
+{#snippet sharesLink()}
+  {#if !shareId}<a class="shares" href={resolve('/shares')}>Shared lists</a>{/if}
+{/snippet}
 
 <main class="page" style="--undo-time: {UNDO_MS}ms">
   <h1 class="visually-hidden">Shopping list</h1>
@@ -40,35 +47,40 @@
       {#if installPrompt.available && !installPrompt.bannerOpen}
         <button class="btn" type="button" onclick={install}>Install app</button>
       {/if}
+      {@render sharesLink()}
     </div>
   {/if}
   <!-- Not in an else block: the last item would then vanish without its transition. -->
-  {#each groups as group (group.id)}
+  {#each sections as group (group?.id ?? 'shares')}
     <section out:fly={slide} animate:closeGap={{ duration }}>
-      <h2>{group.title}</h2>
-      <ul>
-        {#each group.rows as row (row.itemId)}
-          <li out:fly={slide} animate:closeGap={{ duration }}>
-            <button
-              type="button"
-              class={['row', 'tinted', { checked: row.checked }]}
-              style={tint(itemColors(row.item))}
-              aria-label={row.checked
-                ? `Undo: put ${row.item.title} back`
-                : `Check off ${row.item.title}`}
-              onclick={() => (row.checked ? recent.undo(row.itemId) : recent.check(row))}
-            >
-              <span class="tick" aria-hidden="true"><span class="mark">✓</span></span>
-              <span class="text">
-                <span class="title"><span class="strike">{row.item.title}</span></span>
-                {#if row.item.hint}<span class="hint">{row.item.hint}</span>{/if}
-              </span>
-              <span class="undo" aria-hidden="true">Undo</span>
-              <ItemIcon icon={itemIcon(row.item)} />
-            </button>
-          </li>
-        {/each}
-      </ul>
+      {#if group}
+        <h2>{group.title}</h2>
+        <ul>
+          {#each group.rows as row (row.itemId)}
+            <li out:fly={slide} animate:closeGap={{ duration }}>
+              <button
+                type="button"
+                class={['row', 'tinted', { checked: row.checked }]}
+                style={tint(itemColors(row.item))}
+                aria-label={row.checked
+                  ? `Undo: put ${row.item.title} back`
+                  : `Check off ${row.item.title}`}
+                onclick={() => (row.checked ? recent.undo(row.itemId) : recent.check(row))}
+              >
+                <span class="tick" aria-hidden="true"><span class="mark">✓</span></span>
+                <span class="text">
+                  <span class="title"><span class="strike">{row.item.title}</span></span>
+                  {#if row.item.hint}<span class="hint">{row.item.hint}</span>{/if}
+                </span>
+                <span class="undo" aria-hidden="true">Undo</span>
+                <ItemIcon icon={itemIcon(row.item)} />
+              </button>
+            </li>
+          {/each}
+        </ul>
+      {:else}
+        {@render sharesLink()}
+      {/if}
     </section>
   {/each}
 </main>
@@ -89,6 +101,17 @@
     gap: 12px;
     margin-top: 25vh;
     color: var(--muted);
+  }
+
+  .shares {
+    display: grid;
+    place-content: center;
+    min-height: 48px;
+    margin-top: 12px;
+    padding: 0 18px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 600;
   }
 
   h2 {

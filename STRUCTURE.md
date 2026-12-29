@@ -38,12 +38,14 @@ grocry/
 │           │   ├── itemIcons.ts # Default icons for seed items
 │           │   ├── palette.ts  # Colours offered by the picker
 │           │   ├── share.ts    # Whether this is a share, from the base path
+│           │   ├── shares.ts   # Creates, lists and deletes shares
 │           │   ├── stage.ts    # Where screens are, for the slide between them
 │           │   ├── recentChecks.ts # Keeps checked-off rows visible for undo
 │           │   ├── view.ts     # Pure helpers deriving UI data from state
 │           │   └── wakeLock.svelte.ts
 │           └── routes/
 │               ├── +page.svelte                 # Shopping list
+│               ├── shares/                      # Create and manage shared lists
 │               ├── add/…/[category]/[sub]/      # Drill-down add screens
 │               └── items/new, items/[id]/       # Create and edit items
 ├── .github/workflows/          # CI checks, and publishing a release from a version tag
