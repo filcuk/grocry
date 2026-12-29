@@ -22,7 +22,7 @@ An offline-first, multi-user grocery list PWA. Clients keep an event log in Inde
 4. **Seed item IDs never change or get reused.** Events reference them. Seed items are not events. Edits and deletions are events that override them.
 5. **Changing the event schema** must stay backwards compatible with events already stored in clients and servers. Add optional fields or new event types; never rename existing ones.
 6. **No built-in auth.** The app runs behind the owner's reverse proxy.
-7. **No generated or third-party artwork.** Never create icons or images. Ask the owner to supply them.
+7. **No generated or third-party artwork.** Never create icons or images. Ask the owner to supply them. The one approved exception is unmodified OpenMoji black SVGs (CC BY-SA 4.0) as item icons in `apps/web/static/item-icons/`, mapped in `apps/web/src/lib/itemIcons.ts`. Keep the `LICENSE.txt` there.
 8. **Keyboardless first.** Adding items must never require typing. Touch targets are at least 44px.
 
 ## Conventions

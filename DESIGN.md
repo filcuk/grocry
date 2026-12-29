@@ -55,7 +55,7 @@ There is no authentication or user model. Grocry trusts whoever can reach it and
 - **Updates:** the service worker uses **prompt** mode. A new version waits for the user to tap Reload, so the app never reloads itself while you are mid-shop.
 - **Touch-first:** large rows and tiles, touch targets of at least 44px, and adding items without typing. Typing is only needed in the item form.
 - **List order:** items are grouped by category in catalogue order, oldest first within each group. Ordering to match a shop's aisles is GRCY-31.
-- **No generated artwork:** labels are text, and icons are supplied by the owner.
+- **No generated artwork:** app icons are supplied by the owner. Item icons are unmodified OpenMoji outlines (CC BY-SA 4.0), bundled so they work offline. Similar items share an icon, and items without a good match have none, because a misleading icon is worse than text alone. The mapping lives in the web app, not in the seed or events.
 - **Colour as a memory aid:** every tile is lightly tinted. Seed items carry one or two `colors` (two make a gradient, e.g. eggs are white to yellow), and categories carry a `color` that custom items fall back to. Tiles in a grid are all the same size, so positions can be learned.
 - **Keep screen on:** uses the Screen Wake Lock API, re-acquired on `visibilitychange`. The preference is remembered per device in `localStorage`.
 

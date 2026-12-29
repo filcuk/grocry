@@ -23,12 +23,13 @@ grocry/
 │   │   └── test/               # Integration tests
 │   └── web/                    # SvelteKit PWA
 │       ├── vite.config.ts      # SvelteKit, PWA and dev proxy config
-│       ├── static/             # Copied as-is (owner-supplied icons go in icons/)
+│       ├── static/             # Copied as-is (owner-supplied app icons in icons/, OpenMoji item icons in item-icons/)
 │       └── src/
 │           ├── app.html, app.css, app.d.ts
 │           ├── lib/
 │           │   ├── data/       # Dexie DB, sync client, stores, actions, app singleton
 │           │   ├── ui/         # Shared components (Breadcrumb, ItemForm, UpdateBanner)
+│           │   ├── itemIcons.ts # Seed item → OpenMoji icon mapping
 │           │   ├── view.ts     # Pure helpers deriving UI data from state
 │           │   └── wakeLock.svelte.ts
 │           └── routes/
