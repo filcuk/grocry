@@ -132,9 +132,10 @@ GitHub Actions, in `.github/workflows/`:
 ### Publishing a release
 
 1. Do the [manual checks](#manual-checks-before-a-release).
-2. Tag the commit and push the tag:
+2. Merge the PR first, then tag `main` and push the tag. The workflow refuses tags made on a branch, because the release notes would miss the PR.
 
    ```sh
+   git checkout main && git pull
    git tag v0.2.0
    git push origin v0.2.0
    ```

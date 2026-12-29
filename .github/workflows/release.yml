@@ -22,7 +22,28 @@ env:
   TAG: ${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
 
 jobs:
+  # GitHub lists a PR in the notes of the first tag after its merge, so a tag on the branch
+  # itself, even once merged, would leave the PR out.
+  tagged-on-main:
+    if: github.event_name != 'release'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0 # All history and tags.
+      - name: Check that the tag was made on main
+        if: github.event_name == 'push' # Existing tags can always be built again by hand.
+        run: |
+          commit=$(git rev-parse "refs/tags/$TAG^{commit}")
+          if ! git rev-list --first-parent origin/main | grep -x "$commit" > /dev/null; then
+            echo "::error::$TAG is not on main. Merge the PR, delete the tag, and tag main instead."
+            exit 1
+          fi
+
   check:
+    needs: tagged-on-main
     if: github.event_name != 'release'
     uses: ./.github/workflows/ci.yml
     with:
