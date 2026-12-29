@@ -108,7 +108,7 @@
   .status {
     position: relative;
     flex: none;
-    margin-right: auto;
+    margin-left: auto;
     color: var(--muted);
   }
 
