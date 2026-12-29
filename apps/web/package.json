@@ -3,8 +3,29 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  },
   "scripts": {
-    "build": "tsc -p tsconfig.json --noEmit",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "prepare": "svelte-kit sync || echo \"\"",
+    "typecheck": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
+  },
+  "dependencies": {
+    "@grocry/shared": "workspace:*",
+    "dexie": "^4.4.7"
+  },
+  "devDependencies": {
+    "@grocry/server": "workspace:*",
+    "@sveltejs/adapter-static": "^4.0.2",
+    "@sveltejs/kit": "^3.7.0",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@types/node": "^26.6.12",
+    "fake-indexeddb": "^6.2.9",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
+    "vite": "^8.4.6"
   }
 }

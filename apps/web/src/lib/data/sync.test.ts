@@ -1,0 +1,183 @@
+import { buildApp } from '@grocry/server/app';
+import { openEventStore, type EventStore } from '@grocry/server/db';
+import { DEFAULT_LIST_ID, listItems, reduce, seedItems, type State } from '@grocry/shared';
+import { get } from 'svelte/store';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { createActions } from './actions.js';
+import { GrocryDB } from './db.js';
+import { pendingStore, stateStore } from './store.js';
+import { SyncClient, type SyncStatus } from './sync.js';
+
+type App = Awaited<ReturnType<typeof buildApp>>;
+
+let store: EventStore;
+let app: App;
+let baseUrl: string;
+let port: number;
+const clients: SyncClient[] = [];
+
+async function startServer(listenPort = 0) {
+  app = await buildApp({ store, pingIntervalMs: 60_000 });
+  baseUrl = await app.listen({ host: '127.0.0.1', port: listenPort });
+  port = Number(new URL(baseUrl).port);
+}
+
+beforeEach(async () => {
+  store = openEventStore(':memory:');
+  await startServer();
+});
+
+afterEach(async () => {
+  for (const c of clients.splice(0)) c.stop();
+  await app.close();
+  store.close();
+});
+
+function newDb() {
+  return new GrocryDB(`test-${crypto.randomUUID()}`);
+}
+
+async function newClient(db = newDb(), start = true) {
+  const statuses: SyncStatus[] = [];
+  const sync = await SyncClient.create({
+    db,
+    baseUrl,
+    initialBackoffMs: 10,
+    maxBackoffMs: 50,
+    onStatus: (s) => statuses.push(s),
+  });
+  clients.push(sync);
+  if (start) sync.start();
+  return { db, sync, actions: createActions(sync), statuses };
+}
+
+async function until(check: () => boolean | Promise<boolean>, timeoutMs = 3000) {
+  const deadline = Date.now() + timeoutMs;
+  while (!(await check())) {
+    if (Date.now() > deadline) throw new Error('Timed out waiting for condition');
+    await new Promise((r) => setTimeout(r, 10));
+  }
+}
+
+const localState = async (db: GrocryDB): Promise<State> =>
+  reduce(await db.events.toArray(), seedItems);
+const listIds = (s: State) => listItems(s, DEFAULT_LIST_ID).map((e) => e.itemId);
+
+describe('SyncClient', () => {
+  it('keeps a stable client id per database', async () => {
+    const db = newDb();
+    const first = await newClient(db, false);
+    const second = await newClient(db, false);
+    expect(second.sync.clientId).toBe(first.sync.clientId);
+  });
+
+  it('syncs changes between two clients', async () => {
+    const a = await newClient();
+    const b = await newClient();
+    await until(() => a.sync.status === 'online' && b.sync.status === 'online');
+
+    await a.actions.addToList('bakery.pastry.danish');
+    await b.actions.addToList('tins-jars.tinned-veg.baked-beans');
+    await a.actions.updateItem('bakery.pastry.danish', { hint: 'Apricot' });
+
+    await until(async () => (await b.db.events.count()) === 3 && (await a.db.events.count()) === 3);
+    const [stateA, stateB] = await Promise.all([localState(a.db), localState(b.db)]);
+    expect(stateA).toEqual(stateB);
+    expect(listIds(stateA)).toEqual(['bakery.pastry.danish', 'tins-jars.tinned-veg.baked-beans']);
+    await until(async () => (await a.sync.pendingCount()) === 0);
+    expect(await a.db.getMeta('lastSeq')).toBe(3);
+  });
+
+  it('queues changes offline and sends them on start', async () => {
+    const a = await newClient(undefined, false);
+    await a.actions.addToList('bakery.pastry.danish');
+    const created = await a.actions.createItem({ title: 'Oat milk', path: ['dairy-eggs', 'milk'] });
+    expect(await a.sync.pendingCount()).toBe(2);
+    expect(store.lastSeq()).toBe(0);
+
+    a.sync.start();
+    await until(async () => (await a.sync.pendingCount()) === 0);
+    expect(store.since(0, 10).map((s) => s.event.id)).toContain(created.id);
+  });
+
+  it('survives a reload with a pending outbox', async () => {
+    const db = newDb();
+    const first = await newClient(db, false);
+    await first.actions.addToList('bakery.pastry.danish');
+    first.sync.stop();
+
+    const reloaded = await newClient(db);
+    await until(async () => (await reloaded.sync.pendingCount()) === 0);
+    expect(store.lastSeq()).toBe(1);
+  });
+
+  it('catches up on events made before it connected', async () => {
+    const a = await newClient();
+    for (let i = 0; i < 3; i++) await a.actions.addToList(seedItems[i]!.id);
+    await until(() => store.lastSeq() === 3);
+
+    const late = await newClient();
+    await until(async () => (await late.db.getMeta('lastSeq')) === 3);
+    expect(await localState(late.db)).toEqual(await localState(a.db));
+  });
+
+  it('reconnects with backoff after the server restarts', async () => {
+    const a = await newClient();
+    const b = await newClient();
+    await until(() => a.sync.status === 'online' && b.sync.status === 'online');
+
+    await app.close();
+    await until(() => a.sync.status !== 'online');
+    await a.actions.addToList('bakery.pastry.danish');
+
+    await startServer(port);
+    await until(async () => (await b.db.events.count()) === 1, 5000);
+    expect(a.statuses).toContain('connecting');
+    expect(await a.sync.pendingCount()).toBe(0);
+  });
+
+  it('drops events the server rejects', async () => {
+    const a = await newClient(undefined, false);
+    const bad = await a.actions.addToList('bakery.pastry.danish');
+    // Corrupt the stored copy so the server will reject it.
+    const corrupt = { ...bad, ts: 'not-a-clock' };
+    await a.db.events.put(corrupt);
+    await a.db.outbox.put(corrupt);
+
+    a.sync.start();
+    await until(async () => (await a.sync.pendingCount()) === 0);
+    expect(await a.db.events.get(bad.id)).toBeUndefined();
+    expect(store.lastSeq()).toBe(0);
+  });
+
+  it('rejects unknown catalogue paths locally', async () => {
+    const a = await newClient(undefined, false);
+    await expect(
+      a.actions.createItem({ title: 'X', path: ['nope', 'nope'] }),
+    ).rejects.toThrow(/Unknown catalogue path/);
+    await expect(a.actions.updateItem('bakery.pastry.danish', { title: '' })).rejects.toThrow();
+    expect(await a.db.events.count()).toBe(0);
+  });
+});
+
+describe('stores', () => {
+  it('derive list state and pending count from the local log', async () => {
+    const a = await newClient(undefined, false);
+    const state = stateStore(a.db);
+    const pending = pendingStore(a.db);
+    const stopState = state.subscribe(() => {});
+    const stopPending = pending.subscribe(() => {});
+
+    await a.actions.addToList('bakery.pastry.danish');
+    await a.actions.addToList('tins-jars.tinned-veg.baked-beans');
+    await a.actions.checkOff('bakery.pastry.danish');
+    await until(() => get(pending) === 3);
+    await until(() => listIds(get(state)).length === 1);
+    expect(listIds(get(state))).toEqual(['tins-jars.tinned-veg.baked-beans']);
+
+    a.sync.start();
+    await until(() => get(pending) === 0);
+    stopState();
+    stopPending();
+  });
+});

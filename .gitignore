@@ -6,6 +6,7 @@ coverage/
 *.log
 .env
 .env.*
-data/
+/data/
+apps/server/data/
 *.sqlite
 *.sqlite-*
