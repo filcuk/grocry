@@ -2,7 +2,7 @@
 
 ## Waiting on the owner
 
-- [x] Supply app icons and favicon (GRCY-18); see the list in [README.md](README.md#app-icons).
+- [x] Supply app icons and favicon (GRCY-18).
 - [ ] Run the manual checks in [DEVELOPMENT.md](DEVELOPMENT.md#manual-checks-before-a-release): live sync (GRCY-22), offline boot and resync (GRCY-23), Firefox Android install and wake lock (GRCY-24).
 - [ ] Review the seed catalogue (`packages/shared/src/seed.json`) before real use. IDs are frozen once events reference them.
 
