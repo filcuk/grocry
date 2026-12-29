@@ -18,9 +18,9 @@ Grocry is a self-hosted web app (PWA) you install to your phone's home screen. I
 - **Duplicate an item**: on its edit screen, tap **Duplicate item**. This opens a new item with the same details; change what you need and create it. Save any edits first, as only saved details are copied.
 - **Colours**: the item form has a palette. Pick one colour, add a second for a gradient, or use the category's colour. Built-in items can be reset to their original colours.
 - **Icons**: when you create an item, a matching icon is picked from its name if there's a clear one (_Red apples_ gets the apple). Tap a suggestion, browse all icons, or choose **No icon**.
-- **Keep screen on**: the header button stops the screen turning off while you shop. It is highlighted when active.
+- **Screen on**: the header button stops the screen turning off while you shop. It is highlighted when active.
 - **Completed**: tap **Completed** (the trolley) on the list or add screens to see what you've checked off, most recent first. Tap an item to put it back on the list. **Clear history** at the bottom empties this view for everyone sharing the list; items stay in the catalogue.
-- **Status**: the header shows _Synced_, _Connecting…_ or _Offline · N unsent_. If the connection dies silently, it can take up to 20 seconds to notice.
+- **Status**: the header icon is a green Wi-Fi symbol when synced, circling arrows while connecting, or a red plug when offline. If the connection dies silently, it can take up to 20 seconds to notice.
 
 ## Running it
 
@@ -65,7 +65,7 @@ Open the site in your browser and choose **Add to home screen** (Firefox Android
 
 - **Stuck on "Connecting…"**: the reverse proxy is probably not forwarding WebSockets on `/ws`. Check `https://<your-host>/healthz` returns `{"ok":true,…}`.
 - **No "Add to home screen" option**: the site is not served over HTTPS, or the app icons are missing.
-- **No "Keep screen on" button**: your browser doesn't support the Screen Wake Lock API (Firefox needs version 126+).
+- **No "Screen on" button**: your browser doesn't support the Screen Wake Lock API (Firefox needs version 126+).
 - **"A new version is available"**: tap **Reload** to update. Nothing is lost; unsent changes stay on the device.
 - **Start a device from scratch**: clear the site's data in the browser. Anything not yet synced on that device is lost.
 - **Back up**: copy `grocry.sqlite` from the data volume while the container is stopped.

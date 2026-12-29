@@ -13,7 +13,7 @@ import { get } from 'svelte/store';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createActions } from './actions.js';
 import { GrocryDB } from './db.js';
-import { loadedStore, pendingStore, stateStore } from './store.js';
+import { loadedStore, stateStore } from './store.js';
 import { SyncClient, type SyncOptions, type SyncStatus } from './sync.js';
 
 type App = Awaited<ReturnType<typeof buildApp>>;
@@ -297,24 +297,17 @@ describe('connection loss', () => {
 });
 
 describe('stores', () => {
-  it('derive list state and pending count from the local log', async () => {
+  it('derive list state from the local log', async () => {
     const a = await newClient(undefined, false);
     const state = stateStore(a.db);
-    const pending = pendingStore(a.db);
     const stopState = state.subscribe(() => {});
-    const stopPending = pending.subscribe(() => {});
 
     await a.actions.addToList('bakery.pastry.danish');
     await a.actions.addToList('tins-jars.tinned-veg.baked-beans');
     await a.actions.checkOff('bakery.pastry.danish');
-    await until(() => get(pending) === 3);
     await until(() => listIds(get(state)).length === 1);
     expect(listIds(get(state))).toEqual(['tins-jars.tinned-veg.baked-beans']);
-
-    a.sync.start();
-    await until(() => get(pending) === 0);
     stopState();
-    stopPending();
   });
 
   it('report loaded only once saved edits are in the state', async () => {

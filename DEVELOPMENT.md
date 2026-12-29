@@ -58,7 +58,7 @@ Run one package's tests with `pnpm exec vitest run --project @grocry/web` (or `@
 
 1. **Live sync (GRCY-22):** `docker compose up --build`, open two browsers, and check a change in one appears in the other within about 1 s.
 2. **Offline (GRCY-23):** in DevTools go offline, make changes and reload; the app must still start. Go back online and confirm the changes sync.
-3. **Android (GRCY-24):** in Firefox Android, choose "Add to home screen", launch it offline, and check the Keep screen on toggle keeps the screen awake.
+3. **Android (GRCY-24):** in Firefox Android, choose "Add to home screen", launch it offline, and check the Screen on toggle keeps the screen awake.
 
 ## Server configuration
 

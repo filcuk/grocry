@@ -2,24 +2,24 @@
   import '../app.css';
   import { resolve } from '$app/paths';
   import { getGrocry } from '#lib/data/index.ts';
+  import connectingIcon from '#lib/ui/status-icons/1F504.svg?inline';
+  import offlineIcon from '#lib/ui/status-icons/1F50C.svg?inline';
+  import onlineIcon from '#lib/ui/status-icons/E254.svg?inline';
   import UpdateBanner from '#lib/ui/UpdateBanner.svelte';
   import { KeepScreenOn } from '#lib/wakeLock.svelte.ts';
 
   let { children } = $props();
 
-  const { status, pending } = getGrocry();
+  const { status } = getGrocry();
   const keepScreenOn = new KeepScreenOn();
 
-  const statusLabel = $derived(
-    $status === 'online'
-      ? $pending > 0
-        ? 'Syncing…'
-        : 'Synced'
-      : $status === 'connecting'
-        ? 'Connecting…'
-        : $pending > 0
-          ? `Offline · ${$pending} unsent`
-          : 'Offline',
+  // Inlined in the bundle: the offline icon can't be fetched once it is needed.
+  const connection = $derived(
+    {
+      online: { label: 'Synced', icon: onlineIcon },
+      connecting: { label: 'Connecting…', icon: connectingIcon },
+      offline: { label: 'Offline', icon: offlineIcon },
+    }[$status],
   );
 </script>
 
@@ -28,7 +28,10 @@
     <img src="/icons/logo.svg" alt="" width="32" height="32" />
     <span class="name">Grocry</span>
   </a>
-  <span class={['status', { online: $status === 'online' }]} role="status">{statusLabel}</span>
+  <span class={['status', $status]} role="status" title={connection.label}>
+    <span class="icon" style:--icon={`url("${connection.icon}")`} aria-hidden="true"></span>
+    <span class="visually-hidden">{connection.label}</span>
+  </span>
   {#if keepScreenOn.supported}
     <button
       class="wake"
@@ -37,7 +40,7 @@
       title={keepScreenOn.error ?? undefined}
       onclick={() => keepScreenOn.toggle()}
     >
-      Keep screen on
+      Screen on
     </button>
   {/if}
 </header>
@@ -81,13 +84,28 @@
   }
 
   .status {
-    flex: 1 1 auto;
-    font-size: 0.85rem;
+    position: relative;
+    flex: none;
+    margin-right: auto;
     color: var(--muted);
   }
 
   .status.online {
     color: var(--accent);
+  }
+
+  .status.offline {
+    color: var(--danger);
+  }
+
+  /* As in `ItemIcon`: the outline is a mask, so it takes the status colour. */
+  .icon {
+    display: block;
+    width: 36px;
+    height: 36px;
+    background: currentColor;
+    mask: var(--icon) center / contain no-repeat;
+    forced-color-adjust: none;
   }
 
   .wake {

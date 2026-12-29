@@ -27,14 +27,3 @@ export function stateStore(db: GrocryDB): Readable<State> {
 export function loadedStore(state: Readable<State>): Readable<boolean> {
   return derived(state, (s) => s !== seedState);
 }
-
-/** Number of local changes not yet acknowledged by the server. */
-export function pendingStore(db: GrocryDB): Readable<number> {
-  return readable(0, (set) => {
-    const subscription = liveQuery(() => db.outbox.count()).subscribe({
-      next: set,
-      error: (err: unknown) => console.error('Failed to read outbox', err),
-    });
-    return () => subscription.unsubscribe();
-  });
-}

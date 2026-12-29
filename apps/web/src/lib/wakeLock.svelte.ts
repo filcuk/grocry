@@ -1,7 +1,7 @@
 const STORAGE_KEY = 'grocry.keepScreenOn';
 
 /**
- * "Keep screen on" toggle (GRCY-14) using the Screen Wake Lock API.
+ * "Screen on" toggle (GRCY-14) using the Screen Wake Lock API.
  * The browser releases the lock when the page is hidden, so it is
  * re-acquired on `visibilitychange` while the toggle is on.
  */
