@@ -6,6 +6,8 @@ Finally, a shopping list that doesn't suck.
 - **Live editing**: everyone sharing the list sees changes within about a second.
 - **Keyboardless**: add items by tapping through categories, no typing needed.
 
+![Two phones sharing a list: adding items by tapping, creating an item, adding a one-off, checking off with undo, working offline and bringing back a past item](docs/demo.avif)
+
 Grocry is a self-hosted web app (PWA) you install to your phone's home screen. It ships as a single Docker container.
 
 ## Using it

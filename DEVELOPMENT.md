@@ -39,6 +39,7 @@ cd apps/server && pnpm start   # serves ../web/build on :3000
 | `pnpm dev`          | Server and web dev servers in parallel                                              |
 | `pnpm build`        | Build all packages (web → `apps/web/build`, server → `apps/server/dist`)            |
 | `pnpm export`       | Save the newest release as a container archive (see [Docker](#exporting-a-release)) |
+| `pnpm demo`         | Record the README demo (see [Demo recording](#demo-recording))                      |
 | `pnpm test`         | All Vitest projects once                                                            |
 | `pnpm test:watch`   | Vitest in watch mode                                                                |
 | `pnpm lint`         | ESLint                                                                              |
@@ -59,6 +60,20 @@ Run one package's tests with `pnpm exec vitest run --project @grocry/web` (or `@
 1. **Live sync (GRCY-22):** `docker compose up --build`, open two browsers, and check a change in one appears in the other within about 1 s.
 2. **Offline (GRCY-23):** in DevTools go offline, make changes and reload; the app must still start. Go back online and confirm the changes sync.
 3. **Android (GRCY-24):** in Firefox Android, choose "Add to home screen", launch it offline, and check the Screen on toggle keeps the screen awake.
+4. **Demo:** if the UI has changed, re-record it with `pnpm demo` and watch the result.
+
+## Demo recording
+
+```sh
+pnpm exec playwright install chromium   # once, and after Playwright updates
+pnpm demo                               # → docs/demo.avif
+```
+
+This builds the app and plays a fixed storyboard on two phones that sync through the real server, using temporary data. It needs [ffmpeg](https://ffmpeg.org/download.html) with `libsvtav1` on the PATH. Add `--no-build` to reuse the last build.
+
+- **Change what happens:** edit `scripts/demo/scenes.mjs`. Elements are found by their accessible names, so a renamed button stops the recording with an error and the old file is kept.
+- **Change the look:** edit `scripts/demo/stage.html` (backdrop, phone size, captions).
+- **Change quality or file size:** adjust `CRF` in `scripts/demo/record.mjs`.
 
 ## Server configuration
 

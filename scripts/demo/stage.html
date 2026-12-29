@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <title>Grocry demo</title>
+    <style>
+      /* Phones have a fixed CSS size and are scaled up, so text stays sharp. */
+      :root {
+        --w: 360px;
+        --h: 740px;
+        --scale: 1.15;
+      }
+
+      body {
+        display: grid;
+        grid-template-rows: 84px auto;
+        width: 1000px;
+        height: 980px;
+        margin: 0;
+        overflow: hidden;
+        background: #dfe7dc;
+        color: #1c1c1a;
+        font-family: system-ui, sans-serif;
+      }
+
+      #caption {
+        margin: 0;
+        align-self: center;
+        text-align: center;
+        font-size: 34px;
+        font-weight: 700;
+        transition: opacity 150ms;
+      }
+
+      main {
+        display: flex;
+        justify-content: center;
+        gap: 56px;
+      }
+
+      .phone {
+        width: calc(var(--w) * var(--scale));
+        height: calc(var(--h) * var(--scale));
+        overflow: hidden;
+        border: 8px solid #2b2b29;
+        border-radius: 34px;
+      }
+
+      iframe {
+        width: var(--w);
+        height: var(--h);
+        border: 0;
+        transform: scale(var(--scale));
+        transform-origin: 0 0;
+      }
+
+      #tap {
+        position: fixed;
+        width: 52px;
+        height: 52px;
+        margin: -26px 0 0 -26px;
+        border: 3px solid #fff;
+        border-radius: 50%;
+        background: rgb(60 60 60 / 0.45);
+        box-shadow: 0 0 6px rgb(0 0 0 / 0.5);
+        opacity: 0;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <p id="caption"></p>
+    <main>
+      <div class="phone">
+        <iframe id="a" name="a" title="Phone A" allow="screen-wake-lock"></iframe>
+      </div>
+      <div class="phone">
+        <iframe id="b" name="b" title="Phone B" allow="screen-wake-lock"></iframe>
+      </div>
+    </main>
+    <div id="tap"></div>
+  </body>
+</html>

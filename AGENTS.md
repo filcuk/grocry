@@ -49,7 +49,7 @@ pnpm lint && pnpm typecheck && pnpm test && pnpm format:check
 
 Run `pnpm build` too if you changed config, the PWA or the server. `pnpm test` covers unit tests in `shared`, server integration tests, and web data-layer tests against the real server.
 
-Add or update tests with every behaviour change: reducer, protocol and sync changes need tests in the relevant package. Update `TODO.md` when you postpone something, and `README.md` when user-facing behaviour changes.
+Add or update tests with every behaviour change: reducer, protocol and sync changes need tests in the relevant package. Update `TODO.md` when you postpone something, and `README.md` when user-facing behaviour changes. If you change labels or flows used in the demo, update `scripts/demo/scenes.mjs` and check that `pnpm demo` still runs.
 
 ## Gotchas
 

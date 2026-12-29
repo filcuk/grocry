@@ -42,6 +42,8 @@ grocry/
 │               ├── add/…/[category]/[sub]/      # Drill-down add screens
 │               └── items/new, items/[id]/       # Create and edit items
 ├── design/icon-concepts.html    # App icon concepts and the source of the exported icons
+├── docs/demo.avif              # Demo shown in the README, made by `pnpm demo`
+├── scripts/demo/               # `pnpm demo`: storyboard (scenes.mjs), recorder and backdrop
 ├── scripts/export-image.mjs    # `pnpm export`: release image → deployments/ (git-ignored)
 ├── Dockerfile, docker-compose.yml, .dockerignore
 ├── eslint.config.js, .prettierrc.json, tsconfig.base.json, vitest.config.ts
