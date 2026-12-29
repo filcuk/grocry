@@ -1,2 +1,3 @@
 export * from './events.js';
 export * from './hlc.js';
+export * from './reducer.js';
