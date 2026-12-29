@@ -47,9 +47,6 @@ importers:
       '@fastify/websocket':
         specifier: ^11.3.8
         version: 11.3.8
-      '@grocry/shared':
-        specifier: workspace:*
-        version: link:../../packages/shared
       better-sqlite3:
         specifier: ^13.2.0
         version: 13.2.0
@@ -60,6 +57,9 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
+      '@grocry/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
       '@types/better-sqlite3':
         specifier: ^9.6.0
         version: 9.6.0

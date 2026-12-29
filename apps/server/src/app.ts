@@ -56,7 +56,7 @@ export async function buildApp({
     for (const socket of clients) socket.terminate();
   });
 
-  app.get('/healthz', async () => ({ ok: true, lastSeq: store.lastSeq() }));
+  app.get('/healthz', { logLevel: 'silent' }, async () => ({ ok: true, lastSeq: store.lastSeq() }));
 
   app.get('/api/events', async (request, reply): Promise<EventsPage | undefined> => {
     const query = eventsQuery.safeParse(request.query);
