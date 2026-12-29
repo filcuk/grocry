@@ -1,6 +1,6 @@
 /**
  * Inline style for the `.tinted` class: one colour, or two for a gradient.
- * Colours come from trusted seed data (hex), never from user input.
+ * Colours are hex values from the seed or from validated events.
  */
 export function tint(colors: readonly string[]): string | undefined {
   const [first, second] = colors;

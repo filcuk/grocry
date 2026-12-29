@@ -47,6 +47,14 @@ describe('event schema', () => {
     expect(e.type === 'item.created' && e.payload.title).toBe('Danish');
   });
 
+  it('accepts up to two colours, or none to use the category colour', () => {
+    for (const colors of [[], ['#d93a2b'], ['#d93a2b', '#f2c230']]) {
+      expect(safeParseEvent({ ...base, type: 'item.updated', payload: { colors } }).success).toBe(
+        true,
+      );
+    }
+  });
+
   it.each([
     ['unknown type', { ...base, type: 'item.exploded', payload: {} }],
     ['bad uuid', { ...base, id: 'x', type: 'item.deleted', payload: {} }],
@@ -55,6 +63,18 @@ describe('event schema', () => {
     ['empty update', { ...base, type: 'item.updated', payload: {} }],
     ['blank title', { ...base, type: 'item.created', payload: { title: ' ', path: ['a', 'b'] } }],
     ['short path', { ...base, type: 'item.created', payload: { title: 'X', path: ['a'] } }],
+    [
+      'three colours',
+      {
+        ...base,
+        type: 'item.updated',
+        payload: { colors: ['#000000', '#111111', '#222222'] },
+      },
+    ],
+    [
+      'a colour that is not hex',
+      { ...base, type: 'item.updated', payload: { colors: ['red; --x: 1'] } },
+    ],
     ['extra payload', { ...base, type: 'list.item_added', payload: { qty: 2 } }],
   ])('rejects %s', (_, input) => {
     expect(safeParseEvent(input).success).toBe(false);

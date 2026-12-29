@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { findCategory, findSubcategory } from '@grocry/shared';
+  import { findCategory, findSubcategory, seedItems } from '@grocry/shared';
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
@@ -7,8 +7,10 @@
   import Breadcrumb from '#lib/ui/Breadcrumb.svelte';
   import ItemForm, { type ItemFormValue } from '#lib/ui/ItemForm.svelte';
 
-  const { state: appState, actions } = getGrocry();
+  const { state: appState, loaded, actions } = getGrocry();
   const item = $derived($appState.items.get(page.params.id ?? ''));
+
+  const originalColors = $derived(seedItems.find((s) => s.id === item?.id)?.colors ?? []);
 
   // Return to the subcategory in edit mode, where the user came from.
   const backTo = (path: readonly [string, string]) =>
@@ -19,10 +21,11 @@
 
   async function save(value: ItemFormValue) {
     if (!item) return;
-    const patch: { title?: string; hint?: string; path?: [string, string] } = {};
+    const patch: { title?: string; hint?: string; path?: [string, string]; colors?: string[] } = {};
     if (value.title !== item.title) patch.title = value.title;
     if (value.hint !== item.hint) patch.hint = value.hint;
     if (value.path[0] !== item.path[0] || value.path[1] !== item.path[1]) patch.path = value.path;
+    if (value.colors.join() !== item.colors.join()) patch.colors = value.colors;
     if (Object.keys(patch).length > 0) await actions.updateItem(item.id, patch);
     await back(value.path);
   }
@@ -39,7 +42,9 @@
 <svelte:head><title>Edit {item?.title ?? 'item'} · Grocry</title></svelte:head>
 
 <main class="page">
-  {#if item && !item.deleted}
+  {#if !$loaded}
+    <p class="meta">Loading…</p>
+  {:else if item && !item.deleted}
     {const category = $derived(findCategory(item.path[0]))}
     {const sub = $derived(findSubcategory(item.path[0], item.path[1]))}
     <Breadcrumb
@@ -52,7 +57,13 @@
     />
     {#key item.id}
       <ItemForm
-        initial={{ title: item.title, hint: item.hint, path: [item.path[0], item.path[1]] }}
+        initial={{
+          title: item.title,
+          hint: item.hint,
+          path: [item.path[0], item.path[1]],
+          colors: [...item.colors],
+        }}
+        {originalColors}
         submitLabel="Save"
         onsubmit={save}
       />

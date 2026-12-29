@@ -28,8 +28,9 @@ grocry/
 │           ├── app.html, app.css, app.d.ts
 │           ├── lib/
 │           │   ├── data/       # Dexie DB, sync client, stores, actions, app singleton
-│           │   ├── ui/         # Shared components (Breadcrumb, ItemForm, UpdateBanner)
+│           │   ├── ui/         # Shared components (ItemForm, ColorPicker, ItemTile, …)
 │           │   ├── itemIcons.ts # Seed item → OpenMoji icon mapping
+│           │   ├── palette.ts  # Colours offered by the picker
 │           │   ├── recentChecks.ts # Keeps checked-off rows visible for undo
 │           │   ├── view.ts     # Pure helpers deriving UI data from state
 │           │   └── wakeLock.svelte.ts

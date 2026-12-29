@@ -1,18 +1,24 @@
 <script lang="ts">
   import { categories } from '@grocry/shared';
+  import ColorPicker from './ColorPicker.svelte';
 
   export interface ItemFormValue {
     title: string;
     hint: string;
     path: [string, string];
+    /** Empty to use the category colour. */
+    colors: string[];
   }
 
   let {
     initial,
+    originalColors = [],
     submitLabel,
     onsubmit,
   }: {
     initial: ItemFormValue;
+    /** Built-in colours, for seed items. */
+    originalColors?: readonly string[];
     submitLabel: string;
     onsubmit: (value: ItemFormValue) => Promise<void>;
   } = $props();
@@ -26,10 +32,13 @@
   let categoryId = $state(initial.path[0]);
   // svelte-ignore state_referenced_locally
   let subcategoryId = $state(initial.path[1]);
+  // svelte-ignore state_referenced_locally
+  let colors = $state.raw(initial.colors);
   let error = $state<string | null>(null);
   let busy = $state(false);
 
-  const subcategories = $derived(categories.find((c) => c.id === categoryId)?.subcategories ?? []);
+  const category = $derived(categories.find((c) => c.id === categoryId) ?? categories[0]!);
+  const subcategories = $derived(category.subcategories);
 
   function onCategoryChange() {
     if (!subcategories.some((s) => s.id === subcategoryId)) {
@@ -46,7 +55,12 @@
     }
     busy = true;
     try {
-      await onsubmit({ title: title.trim(), hint: hint.trim(), path: [categoryId, subcategoryId] });
+      await onsubmit({
+        title: title.trim(),
+        hint: hint.trim(),
+        path: [categoryId, subcategoryId],
+        colors,
+      });
     } catch (err) {
       error = err instanceof Error ? err.message : String(err);
     } finally {
@@ -85,6 +99,12 @@
       {/each}
     </select>
   </label>
+  <ColorPicker
+    bind:colors
+    fallback={category.color}
+    original={originalColors}
+    title={title.trim()}
+  />
   {#if error}
     <p class="error" role="alert">{error}</p>
   {/if}

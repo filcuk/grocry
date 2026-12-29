@@ -148,6 +148,36 @@ describe('reduce', () => {
   });
 });
 
+describe('item colours', () => {
+  const colored: SeedItem[] = [{ ...seed[0]!, colors: ['#d8a531'] }];
+  const danish = 'bakery.pastry.danish';
+  const setColors = (wall: number, colors: string[]) =>
+    ev(wall, { type: 'item.updated', itemId: danish, payload: { colors } });
+  const colorsOf = (events: GrocryEvent[], id = danish) =>
+    reduce(events, colored).items.get(id)?.colors;
+
+  it('overrides seed colours, last writer wins', () => {
+    const events = [setColors(2, ['#3f9a3f', '#f2c230']), setColors(1, ['#d93a2b'])];
+    expect(colorsOf(events)).toEqual(['#3f9a3f', '#f2c230']);
+    expect(colorsOf([...events].reverse())).toEqual(['#3f9a3f', '#f2c230']);
+  });
+
+  it('clears colours with an empty list and leaves them alone on other edits', () => {
+    expect(colorsOf([setColors(1, [])])).toEqual([]);
+    expect(
+      colorsOf([ev(1, { type: 'item.updated', itemId: danish, payload: { title: 'X' } })]),
+    ).toEqual(['#d8a531']);
+  });
+
+  it('takes colours when an item is created', () => {
+    const payload = { title: 'Oatly', path: ['dairy', 'milk'] };
+    const create = (extra: object) =>
+      ev(1, { type: 'item.created', itemId: 'custom.1', payload: { ...payload, ...extra } });
+    expect(colorsOf([create({ colors: ['#8cc4ea'] })], 'custom.1')).toEqual(['#8cc4ea']);
+    expect(colorsOf([create({})], 'custom.1')).toEqual([]);
+  });
+});
+
 describe('shopping list', () => {
   it('removes checked items from the list but keeps them in the catalogue', () => {
     const s = reduce([add(1, 'bakery.pastry.danish'), check(2, 'bakery.pastry.danish')], seed);

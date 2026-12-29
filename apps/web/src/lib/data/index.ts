@@ -2,11 +2,13 @@ import type { State } from '@grocry/shared';
 import { writable, type Readable } from 'svelte/store';
 import { createActions, type Actions } from './actions.js';
 import { GrocryDB } from './db.js';
-import { pendingStore, stateStore } from './store.js';
+import { loadedStore, pendingStore, stateStore } from './store.js';
 import { SyncClient, type SyncStatus } from './sync.js';
 
 export interface Grocry {
   state: Readable<State>;
+  /** False until `state` includes the local event log. */
+  loaded: Readable<boolean>;
   status: Readable<SyncStatus>;
   pending: Readable<number>;
   actions: Actions;
@@ -31,8 +33,10 @@ export function getGrocry(): Grocry {
     client.start();
     return client;
   });
+  const state = stateStore(db);
   instance = {
-    state: stateStore(db),
+    state,
+    loaded: loadedStore(state),
     status: { subscribe: status.subscribe },
     pending: pendingStore(db),
     actions: createActions(sync),

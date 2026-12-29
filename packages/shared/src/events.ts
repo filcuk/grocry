@@ -20,16 +20,27 @@ const empty = z.object({}).strict();
 /** Catalogue path, e.g. `["bakery", "pastry"]` (category id, subcategory id). */
 export const itemPath = z.tuple([z.string().min(1), z.string().min(1)]);
 
+/** Lower-case hex colour, e.g. `#d93a2b`. */
+export const itemColor = z.string().regex(/^#[0-9a-f]{6}$/, 'Invalid colour');
+
 const itemFields = {
   title: z.string().trim().min(1).max(100),
   hint: z.string().trim().max(200),
   path: itemPath,
+  /** One colour, two for a gradient, or none to use the category colour. */
+  colors: z.array(itemColor).max(2),
 };
 
 export const itemCreated = z.object({
   ...base,
   type: z.literal('item.created'),
-  payload: z.object({ ...itemFields, hint: itemFields.hint.optional() }).strict(),
+  payload: z
+    .object({
+      ...itemFields,
+      hint: itemFields.hint.optional(),
+      colors: itemFields.colors.optional(),
+    })
+    .strict(),
 });
 
 export const itemUpdated = z.object({
@@ -40,6 +51,7 @@ export const itemUpdated = z.object({
       title: itemFields.title.optional(),
       hint: itemFields.hint.optional(),
       path: itemFields.path.optional(),
+      colors: itemFields.colors.optional(),
     })
     .strict()
     .refine((p) => Object.keys(p).length > 0, 'item.updated needs at least one field'),

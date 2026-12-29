@@ -16,7 +16,7 @@ export interface CatalogueItem {
   title: string;
   hint: string;
   path: readonly [string, string];
-  /** Seed colours; empty for custom items (the UI falls back to the category colour). */
+  /** One colour or two for a gradient; when empty the UI uses the category colour. */
   colors: readonly string[];
   source: 'seed' | 'custom';
   deleted: boolean;
@@ -89,7 +89,7 @@ function apply(state: State, e: GrocryEvent): void {
         title: e.payload.title,
         hint: e.payload.hint ?? '',
         path: e.payload.path,
-        colors: existing?.colors ?? [],
+        colors: e.payload.colors ?? existing?.colors ?? [],
         source: existing?.source ?? 'custom',
         deleted: false,
       });
@@ -98,10 +98,11 @@ function apply(state: State, e: GrocryEvent): void {
     case 'item.updated': {
       const item = state.items.get(e.itemId);
       if (!item) return;
-      const { title, hint, path } = e.payload;
+      const { title, hint, path, colors } = e.payload;
       if (title !== undefined) item.title = title;
       if (hint !== undefined) item.hint = hint;
       if (path !== undefined) item.path = path;
+      if (colors !== undefined) item.colors = colors;
       return;
     }
     case 'item.deleted': {

@@ -12,7 +12,7 @@ import { get } from 'svelte/store';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createActions } from './actions.js';
 import { GrocryDB } from './db.js';
-import { pendingStore, stateStore } from './store.js';
+import { loadedStore, pendingStore, stateStore } from './store.js';
 import { SyncClient, type SyncStatus } from './sync.js';
 
 type App = Awaited<ReturnType<typeof buildApp>>;
@@ -205,5 +205,19 @@ describe('stores', () => {
     await until(() => get(pending) === 0);
     stopState();
     stopPending();
+  });
+
+  it('report loaded only once saved edits are in the state', async () => {
+    const a = await newClient(undefined, false);
+    await a.actions.updateItem('bakery.pastry.danish', { colors: ['#3f9a3f'] });
+    const state = stateStore(a.db);
+    const seen: [boolean, string | undefined][] = [];
+    const stop = loadedStore(state).subscribe((loaded) => {
+      seen.push([loaded, get(state).items.get('bakery.pastry.danish')?.colors[0]]);
+    });
+    await until(() => seen.length === 2);
+    stop();
+    expect(seen[0]![0]).toBe(false);
+    expect(seen[1]).toEqual([true, '#3f9a3f']);
   });
 });
