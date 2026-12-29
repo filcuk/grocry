@@ -29,7 +29,7 @@
             class="tile"
             href={resolve('/add/[category]/[sub]', { category: category.id, sub: sub.id })}
           >
-            {sub.title}
+            <span class="title">{sub.title}</span>
             {#if count > 0}<span class="badge" aria-label="{count} on list">{count}</span>{/if}
           </a>
         </li>

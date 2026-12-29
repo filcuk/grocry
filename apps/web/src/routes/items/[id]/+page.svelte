@@ -10,11 +10,12 @@
   const { state: appState, actions } = getGrocry();
   const item = $derived($appState.items.get(page.params.id ?? ''));
 
+  // Return to the subcategory in edit mode, where the user came from.
   const backTo = (path: readonly [string, string]) =>
-    resolve('/add/[category]/[sub]', { category: path[0], sub: path[1] });
+    resolve('/add/[category]/[sub]?edit', { category: path[0], sub: path[1] });
 
   const back = (path: readonly [string, string]) =>
-    goto(resolve('/add/[category]/[sub]', { category: path[0], sub: path[1] }));
+    goto(resolve('/add/[category]/[sub]?edit', { category: path[0], sub: path[1] }));
 
   async function save(value: ItemFormValue) {
     if (!item) return;

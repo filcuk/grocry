@@ -17,7 +17,7 @@
       {const count = $derived(countOnList($appState, category.id))}
       <li>
         <a class="tile" href={resolve('/add/[category]', { category: category.id })}>
-          {category.title}
+          <span class="title">{category.title}</span>
           {#if count > 0}<span class="badge" aria-label="{count} on list">{count}</span>{/if}
         </a>
       </li>

@@ -104,19 +104,37 @@ button {
   border-color: currentColor;
 }
 
-.fab {
+.fab,
+.fab-bar {
   position: fixed;
   right: max(16px, env(safe-area-inset-right));
   bottom: max(16px, env(safe-area-inset-bottom));
+}
+
+.fab-bar {
+  display: flex;
+  gap: 10px;
+}
+
+.fab,
+.fab-bar .btn {
   min-height: 64px;
   padding: 0 28px;
   font-size: 1.1rem;
   box-shadow: 0 6px 18px rgb(0 0 0 / 0.25);
 }
 
+.fab-bar .btn[aria-pressed='true'] {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+
+/* Every tile in a grid has the same size, so positions can be learned. */
 .tiles {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-auto-rows: 96px;
   gap: 10px;
   margin: 0;
   padding: 0;
@@ -128,9 +146,11 @@ button {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  gap: 2px;
   width: 100%;
-  min-height: 88px;
-  padding: 14px;
+  height: 100%;
+  overflow: hidden;
+  padding: 10px 38px 10px 14px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
@@ -139,7 +159,19 @@ button {
   font-weight: 600;
 }
 
+.tile .title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+
 .tile .hint {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   font-weight: 400;
   font-size: 0.85rem;
   color: var(--muted);
