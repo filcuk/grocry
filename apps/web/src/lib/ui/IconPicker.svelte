@@ -63,6 +63,16 @@
         </div>
       </div>
     {/each}
+    <p class="credit">
+      Icons: <a href="https://openmoji.org" target="_blank" rel="noreferrer">OpenMoji</a>,
+      <a
+        href="https://creativecommons.org/licenses/by-sa/4.0/"
+        target="_blank"
+        rel="license noreferrer"
+      >
+        CC BY-SA 4.0
+      </a>
+    </p>
   {/if}
 </fieldset>
 
@@ -112,6 +122,16 @@
   .choice[aria-pressed='true'] {
     border-color: var(--accent);
     box-shadow: inset 0 0 0 2px var(--accent);
+  }
+
+  .credit {
+    margin: 0;
+  }
+
+  .credit a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 
   .buttons {
