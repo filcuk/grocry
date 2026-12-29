@@ -3,6 +3,7 @@
   import { resolve } from '$app/paths';
   import { getGrocry } from '#lib/data/index.ts';
   import Breadcrumb from '#lib/ui/Breadcrumb.svelte';
+  import ItemIcon from '#lib/ui/ItemIcon.svelte';
   import { tint } from '#lib/tint.ts';
 
   const { state: appState, actions } = getGrocry();
@@ -38,6 +39,7 @@
               <span class="title">{entry.item.title}</span>
               {#if entry.item.hint}<span class="hint">{entry.item.hint}</span>{/if}
             </span>
+            <ItemIcon itemId={entry.itemId} />
           </button>
         </li>
       {/each}
@@ -94,12 +96,14 @@
 
   .text {
     display: grid;
+    flex: 1;
     min-width: 0;
   }
 
   .title {
     font-weight: 600;
     font-size: 1.1rem;
+    overflow-wrap: anywhere;
     text-decoration: line-through;
     text-decoration-color: var(--muted);
   }

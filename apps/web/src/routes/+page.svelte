@@ -3,6 +3,7 @@
   import { resolve } from '$app/paths';
   import { getGrocry } from '#lib/data/index.ts';
   import { tint } from '#lib/tint.ts';
+  import ItemIcon from '#lib/ui/ItemIcon.svelte';
   import { groupedList } from '#lib/view.ts';
 
   const { state: appState, actions } = getGrocry();
@@ -38,6 +39,7 @@
                   <span class="title">{row.item.title}</span>
                   {#if row.item.hint}<span class="hint">{row.item.hint}</span>{/if}
                 </span>
+                <ItemIcon itemId={row.itemId} />
               </button>
             </li>
           {/each}
@@ -111,11 +113,14 @@
 
   .text {
     display: grid;
+    flex: 1;
+    min-width: 0;
   }
 
   .title {
     font-weight: 600;
     font-size: 1.1rem;
+    overflow-wrap: anywhere;
   }
 
   .hint {

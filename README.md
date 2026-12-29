@@ -42,7 +42,7 @@ Configuration (environment variables):
 
 ### App icons
 
-Icons are not included. Add these to `apps/web/static/` before building:
+The app's own icons are not included. Add these to `apps/web/static/` before building:
 
 | File                          | Size                                              |
 | ----------------------------- | ------------------------------------------------- |
@@ -64,5 +64,9 @@ Open the site in your browser and choose **Add to home screen** (Firefox Android
 - **"A new version is available"**: tap **Reload** to update. Nothing is lost; unsent changes stay on the device.
 - **Start a device from scratch**: clear the site's data in the browser. Anything not yet synced on that device is lost.
 - **Back up**: copy `grocry.sqlite` from the data volume while the container is stopped.
+
+## Credits
+
+Item icons are from [OpenMoji](https://openmoji.org), the open-source emoji and icon project, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Developers: see [DEVELOPMENT.md](DEVELOPMENT.md).

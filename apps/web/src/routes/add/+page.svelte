@@ -90,6 +90,16 @@
         </li>
       {/each}
     </ul>
+    <p class="credit">
+      Item icons: <a href="https://openmoji.org" target="_blank" rel="noreferrer">OpenMoji</a>,
+      <a
+        href="https://creativecommons.org/licenses/by-sa/4.0/"
+        target="_blank"
+        rel="license noreferrer"
+      >
+        CC BY-SA 4.0
+      </a>
+    </p>
   {/if}
 </main>
 
@@ -124,6 +134,18 @@
   .new {
     border-style: dashed;
     color: var(--muted);
+  }
+
+  .credit {
+    margin: 20px 4px 0;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .credit a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 
   .none {
