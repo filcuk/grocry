@@ -1,0 +1,18 @@
+# Example deployment. Grocry has no authentication of its own (GRCY-15):
+# put it behind a reverse proxy that authenticates users, and make sure the
+# proxy forwards WebSocket upgrades on /ws.
+services:
+  grocry:
+    build: .
+    image: ghcr.io/filcuk/grocry:latest
+    restart: unless-stopped
+    ports:
+      # Bind to localhost so only the reverse proxy can reach it.
+      - '127.0.0.1:3000:3000'
+    volumes:
+      - grocry-data:/data
+    environment:
+      LOG_LEVEL: info
+
+volumes:
+  grocry-data:

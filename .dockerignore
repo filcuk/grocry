@@ -1,0 +1,15 @@
+.git
+**/node_modules
+**/dist
+**/build
+**/.svelte-kit
+**/coverage
+data
+deployments
+**/*.sqlite
+**/*.sqlite-*
+**/*.log
+.env
+.env.*
+Dockerfile
+docker-compose.yml
