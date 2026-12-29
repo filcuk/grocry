@@ -1,10 +1,12 @@
 <script lang="ts">
   import '../app.css';
   import { onMount } from 'svelte';
-  import { preloadCode } from '$app/navigation';
+  import { prefersReducedMotion } from 'svelte/motion';
+  import { onNavigate, preloadCode } from '$app/navigation';
   import { resolve } from '$app/paths';
   import type { RouteId } from '$app/types';
   import { getGrocry } from '#lib/data/index.ts';
+  import { slideScreens, stageDirection } from '#lib/stage.ts';
   import connectingIcon from '#lib/ui/status-icons/1F504.svg?inline';
   import offlineIcon from '#lib/ui/status-icons/1F50C.svg?inline';
   import onlineIcon from '#lib/ui/status-icons/E254.svg?inline';
@@ -23,6 +25,14 @@
       const route = (file.slice(1).replace('/+page.svelte', '') || '/') as RouteId;
       preloadCode(route).catch((err: unknown) => console.warn('Failed to preload', route, err));
     }
+  });
+
+  // Slide to where the next screen is, unless the browser animates the back gesture itself.
+  onNavigate((navigation) => {
+    const direction = stageDirection(navigation.from?.route.id, navigation.to?.route.id);
+    if (!direction || prefersReducedMotion.current) return;
+    if (navigation.type === 'popstate' && navigation.event.hasUAVisualTransition) return;
+    return slideScreens(direction);
   });
 
   // Inlined in the bundle: the offline icon can't be fetched once it is needed.

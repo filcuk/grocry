@@ -33,6 +33,7 @@ grocry/
 │           │   ├── iconCatalogue.ts, iconSuggest.ts # Bundled icons and name matching
 │           │   ├── itemIcons.ts # Default icons for seed items
 │           │   ├── palette.ts  # Colours offered by the picker
+│           │   ├── stage.ts    # Where screens are, for the slide between them
 │           │   ├── recentChecks.ts # Keeps checked-off rows visible for undo
 │           │   ├── view.ts     # Pure helpers deriving UI data from state
 │           │   └── wakeLock.svelte.ts
