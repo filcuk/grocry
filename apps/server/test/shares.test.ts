@@ -197,8 +197,9 @@ describe('limits for guests', () => {
 
 describe('the guest page', () => {
   it('serves the app from below the share only', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'grocry-static-'));
-    mkdirSync(join(dir, '_app'));
+    const root = mkdtempSync(join(tmpdir(), 'grocry-static-'));
+    const dir = join(root, 'build');
+    mkdirSync(join(dir, '_app'), { recursive: true });
     writeFileSync(join(dir, '_app/start.js'), 'start');
     writeFileSync(join(dir, 'sw.js'), 'worker');
     writeFileSync(
@@ -206,6 +207,7 @@ describe('the guest page', () => {
       '<link rel="manifest" href="/manifest.webmanifest" /><link href="/_app/a.css" />' +
         '<script>k = { base: "" }; import("/_app/start.js")</script>',
     );
+    writeFileSync(join(root, 'secret'), 'secret');
     const pages = await buildApp({ store, staticDir: dir });
     try {
       const { id } = store.shares.create(Date.now() + DAY);
@@ -221,6 +223,25 @@ describe('the guest page', () => {
       }
       expect((await pages.inject(`${base}/_app/start.js`)).body).toBe('start');
 
+      // A new build while the server runs, as in development.
+      rmSync(join(dir, '_app/start.js'));
+      writeFileSync(join(dir, '_app/new.js'), 'new');
+      writeFileSync(
+        join(dir, 'index.html'),
+        '<script>k = { base: "" }; import("/_app/new.js")</script>',
+      );
+      expect((await pages.inject(base)).body).toContain(`import("${base}/_app/new.js")`);
+      expect((await pages.inject(`${base}/_app/new.js`)).body).toBe('new');
+      expect((await pages.inject(`${base}/_app/start.js`)).statusCode).toBe(404);
+      for (const path of [
+        '/..%2fsecret',
+        '/%2e%2e/secret',
+        '/_app/..%5c..%5csecret',
+        '/_app/%00',
+      ]) {
+        expect((await pages.inject(base + path)).body).not.toBe('secret');
+      }
+
       const gone = await pages.inject(`/share/${randomUUID()}`);
       expect(gone.statusCode).toBe(404);
       expect(gone.body).toContain('<script>');
@@ -232,7 +253,7 @@ describe('the guest page', () => {
       }
     } finally {
       await pages.close();
-      rmSync(dir, { recursive: true, force: true });
+      rmSync(root, { recursive: true, force: true });
     }
   });
 });

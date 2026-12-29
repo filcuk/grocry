@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import type { FastifyInstance } from 'fastify';
 
@@ -22,34 +22,38 @@ export function registerSharePages(
   staticDir: string,
   status: (id: string) => 'open' | 'gone' | 'invalid',
 ) {
-  const html = readFileSync(join(staticDir, 'index.html'), 'utf8');
-  if (!/\bbase: ""/.test(html)) {
+  // Looked up on every request, because a new build replaces the files while the server
+  // runs, as in development.
+  const hasFile = (path: string): boolean => {
+    if (path === '' || /(^|[\\/])\.\.([\\/]|$)/.test(path) || NOT_FOR_GUESTS.test(path))
+      return false;
+    try {
+      return statSync(join(staticDir, path)).isFile();
+    } catch {
+      return false;
+    }
+  };
+  const readShell = () => readFileSync(join(staticDir, 'index.html'), 'utf8');
+  if (!/\bbase: ""/.test(readShell())) {
     app.log.error('No base path found in index.html; shared lists will not open');
   }
-  const files = new Set(
-    readdirSync(staticDir, { recursive: true, withFileTypes: true })
-      .filter((entry) => entry.isFile())
-      .map((entry) => join(entry.parentPath, entry.name).slice(staticDir.length + 1))
-      .map((file) => file.replaceAll('\\', '/'))
-      .filter((file) => !NOT_FOR_GUESTS.test(file)),
-  );
 
   for (const url of ['/share/:id', '/share/:id/*']) {
     app.get<{ Params: { id: string; '*'?: string } }>(url, async (request, reply) => {
       const { id, '*': path = '' } = request.params;
       const state = status(id);
       if (state === 'invalid' || /^(api|ws|_app)(\/|$)/.test(path)) {
-        if (state === 'invalid' || !files.has(path)) {
+        if (state === 'invalid' || !hasFile(path)) {
           return reply.code(404).send({ error: 'Not found' });
         }
       }
-      if (files.has(path)) return reply.sendFile(path);
+      if (hasFile(path)) return reply.sendFile(path);
       // A share that is gone gets the app too, which then says so.
       return reply
         .code(state === 'open' ? 200 : 404)
         .header('Cache-Control', 'no-cache')
         .type('text/html; charset=utf-8')
-        .send(shellFor(html, `/share/${id}`));
+        .send(shellFor(readShell(), `/share/${id}`));
     });
   }
 }

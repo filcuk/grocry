@@ -20,6 +20,8 @@ pnpm only runs install scripts for packages listed under `allowBuilds` in `pnpm-
 pnpm dev
 ```
 
+Shared lists (`/share/<id>`) show the last web build, not your live edits, because only the server can set their base path. Run `pnpm build` first, and again to see changes there.
+
 This starts:
 
 - **server** on http://localhost:3000 (`tsx watch`, SQLite in `apps/server/data/`), and
