@@ -5,6 +5,7 @@
 **/.svelte-kit
 **/coverage
 data
+deployments
 **/*.sqlite
 **/*.sqlite-*
 **/*.log

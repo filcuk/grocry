@@ -40,6 +40,7 @@ grocry/
 │               ├── +page.svelte                 # Shopping list
 │               ├── add/…/[category]/[sub]/      # Drill-down add screens
 │               └── items/new, items/[id]/       # Create and edit items
+├── scripts/export-image.mjs    # `pnpm export`: release image → deployments/ (git-ignored)
 ├── Dockerfile, docker-compose.yml, .dockerignore
 ├── eslint.config.js, .prettierrc.json, tsconfig.base.json, vitest.config.ts
 └── AGENTS.md, README.md, DESIGN.md, DEVELOPMENT.md, STRUCTURE.md, TODO.md

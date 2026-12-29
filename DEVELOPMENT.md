@@ -34,16 +34,17 @@ cd apps/server && pnpm start   # serves ../web/build on :3000
 
 ## Scripts (root)
 
-| Command             | What it does                                                             |
-| ------------------- | ------------------------------------------------------------------------ |
-| `pnpm dev`          | Server and web dev servers in parallel                                   |
-| `pnpm build`        | Build all packages (web → `apps/web/build`, server → `apps/server/dist`) |
-| `pnpm test`         | All Vitest projects once                                                 |
-| `pnpm test:watch`   | Vitest in watch mode                                                     |
-| `pnpm lint`         | ESLint                                                                   |
-| `pnpm typecheck`    | `tsc` (shared, server) and `svelte-check` (web)                          |
-| `pnpm format`       | Prettier write                                                           |
-| `pnpm format:check` | Prettier check                                                           |
+| Command             | What it does                                                                        |
+| ------------------- | ----------------------------------------------------------------------------------- |
+| `pnpm dev`          | Server and web dev servers in parallel                                              |
+| `pnpm build`        | Build all packages (web → `apps/web/build`, server → `apps/server/dist`)            |
+| `pnpm export`       | Save the newest release as a container archive (see [Docker](#exporting-a-release)) |
+| `pnpm test`         | All Vitest projects once                                                            |
+| `pnpm test:watch`   | Vitest in watch mode                                                                |
+| `pnpm lint`         | ESLint                                                                              |
+| `pnpm typecheck`    | `tsc` (shared, server) and `svelte-check` (web)                                     |
+| `pnpm format`       | Prettier write                                                                      |
+| `pnpm format:check` | Prettier check                                                                      |
 
 Run one package's tests with `pnpm exec vitest run --project @grocry/web` (or `@grocry/server`, `@grocry/shared`).
 
@@ -80,6 +81,22 @@ Or use `docker compose up -d --build` with the example `docker-compose.yml`.
 
 - **Image:** multi-stage, based on `node:26-slim`. It runs as `node`, keeps its data in the `/data` volume and has a healthcheck on `/healthz`.
 - **Packaging:** the server is copied out with production dependencies only, using `pnpm deploy --prod --legacy`.
+
+### Exporting a release
+
+```sh
+git tag v0.1.0   # once per release
+pnpm export      # → deployments/grocry-v0.1.0.tar.gz
+```
+
+`pnpm export` finds the highest `vX.Y.Z` git tag, builds the image from that tag's source (uncommitted and newer changes are left out) and saves it tagged as both `grocry:vX.Y.Z` and `grocry:latest`. Docker must be running. For a server with another architecture, set `DOCKER_DEFAULT_PLATFORM`, e.g. `linux/arm64`.
+
+On the server, next to `docker-compose.yml`:
+
+```sh
+docker load -i grocry-v0.1.0.tar.gz
+docker compose up -d --no-build
+```
 
 ## CI/CD
 

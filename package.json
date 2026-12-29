@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "pnpm --parallel --filter @grocry/server --filter @grocry/web dev",
     "build": "pnpm -r build",
+    "export": "node scripts/export-image.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "eslint .",
