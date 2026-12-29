@@ -6,6 +6,11 @@ on:
     branches: [main]
   # The release workflow runs the same checks.
   workflow_call:
+    inputs:
+      ref:
+        description: What to check
+        type: string
+        required: true
 
 permissions:
   contents: read
@@ -20,6 +25,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }} # Empty, so the default, unless called by a release.
       # Uses the version in `packageManager`.
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
@@ -35,7 +42,7 @@ jobs:
 
   docker:
     # A release builds and publishes its own images.
-    if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+    if: ${{ !inputs.ref }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

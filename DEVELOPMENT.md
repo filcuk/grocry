@@ -139,4 +139,6 @@ GitHub Actions, in `.github/workflows/`:
 3. Wait for the **Release** workflow. It pushes `ghcr.io/filcuk/grocry:v0.2.0` for amd64 and arm64, and drafts a GitHub release with generated notes.
 4. Edit the draft and publish it. This also moves the image's `latest` tag, unless it is a pre-release or not the latest release.
 
+To build the image of an existing tag again, run `gh workflow run release.yml -f tag=v0.1.1`, or use **Run workflow** on the Actions page. An existing release is left as it is.
+
 The versioned image can be pulled before the draft is published. GitHub creates the package as private the first time; make it public in its settings so that servers can pull it without logging in.
