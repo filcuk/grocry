@@ -29,7 +29,11 @@ const FPS = 30;
 const CRF = 34;
 const TIMEOUT = 10_000;
 /** Time between the end of one tap and the start of the next. */
-const TAP_GAP = 330;
+const TAP_GAP = 480;
+/** Time to read a new caption before anything happens. */
+const CAPTION_GAP = 450;
+/** Seconds to fade from the end back to the first frame, so the loop has no jump. */
+const LOOP_FADE = 0.9;
 
 const root = join(import.meta.dirname, '..', '..');
 const outFile = join(root, 'docs', 'demo.avif');
@@ -256,6 +260,7 @@ function encode({ frames, end }, dir, output) {
   });
   // The concat demuxer ignores the last duration unless another entry follows.
   list.push(`file '${frames.at(-1).file}'`);
+  const length = end - frames[0].time;
   const listFile = join(dir, 'frames.txt');
   writeFileSync(listFile, list.join('\n'));
   execFileSync(
@@ -263,11 +268,18 @@ function encode({ frames, end }, dir, output) {
     [
       ...['-hide_banner', '-loglevel', 'error', '-y'],
       ...['-f', 'concat', '-i', listFile],
-      ...['-vf', `fps=${FPS},scale=out_color_matrix=bt709:out_range=tv,format=yuv420p`],
+      ...['-loop', '1', '-framerate', String(FPS), '-t', String(LOOP_FADE)],
+      ...['-i', join(dir, frames[0].file)],
+      '-filter_complex',
+      [
+        // The repeated last entry would otherwise be held twice.
+        `[0:v]fps=${FPS},trim=duration=${length.toFixed(3)},settb=AVTB,format=gbrp[demo]`,
+        `[1:v]fps=${FPS},settb=AVTB,format=gbrp[start]`,
+        `[demo][start]xfade=duration=${LOOP_FADE}:offset=${(length - LOOP_FADE).toFixed(3)}[loop]`,
+        '[loop]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
+      ].join(';'),
       ...['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'iec61966-2-1'],
       ...['-c:v', 'libsvtav1', '-preset', '4', '-crf', String(CRF), '-g', '300'],
-      // The repeated last entry would otherwise be held twice.
-      ...['-t', (end - frames[0].time).toFixed(3)],
       ...['-loop', '0', '-f', 'avif', output],
     ],
     { stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, SVT_LOG: '1' } },
@@ -324,7 +336,10 @@ async function record(dir, cleanups) {
   for (const { caption, run } of scenes) {
     console.log(`  ${caption}`);
     try {
-      if (caption !== scenes[0].caption) await setCaption(caption);
+      if (caption !== scenes[0].caption) {
+        await setCaption(caption);
+        await sleep(CAPTION_GAP);
+      }
       await run(stage);
     } catch (err) {
       throw new Error(`Scene "${caption}" failed: ${err.message}`, { cause: err });

@@ -86,7 +86,7 @@ export const scenes = [
       await pause(300);
       await a.tap('link', 'Done');
       await b.see('button', 'Check off Bananas');
-      await pause(1500);
+      await pause(2200); // The last part fades back to the start.
     },
   },
 ];
