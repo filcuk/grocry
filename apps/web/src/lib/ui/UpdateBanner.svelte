@@ -3,7 +3,7 @@
 
   // Registers the service worker; a new version waits until the user reloads,
   // so the app never refreshes itself mid-shop.
-  const { needRefresh, offlineReady, updateServiceWorker } = useRegisterSW({
+  const { needRefresh, updateServiceWorker } = useRegisterSW({
     onRegisterError: (error: unknown) => console.error('Service worker registration failed', error),
   });
 </script>
@@ -13,11 +13,6 @@
     <span>A new version is available.</span>
     <button class="btn primary" type="button" onclick={() => updateServiceWorker()}>Reload</button>
     <button class="btn" type="button" onclick={() => needRefresh.set(false)}>Later</button>
-  </div>
-{:else if $offlineReady}
-  <div class="banner" role="status">
-    <span>Ready to work offline.</span>
-    <button class="btn" type="button" onclick={() => offlineReady.set(false)}>OK</button>
   </div>
 {/if}
 
