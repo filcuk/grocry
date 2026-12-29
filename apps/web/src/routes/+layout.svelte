@@ -34,7 +34,7 @@
       title={keepScreenOn.error ?? undefined}
       onclick={() => keepScreenOn.toggle()}
     >
-      Screen {keepScreenOn.enabled ? 'on' : 'auto'}
+      Keep screen on
     </button>
   {/if}
 </header>

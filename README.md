@@ -13,7 +13,7 @@ Grocry is a self-hosted web app (PWA) you install to your phone's home screen. I
 - **List**: tap an item to check it off. It leaves the list but stays in the catalogue for next time.
 - **Add**: tap **Add**, then a category, a subcategory and the items you want. Tap an item again to take it back off. **Done** returns to the list.
 - **Your own items**: use **New item…** at the end of any subcategory, or **Edit** on an item to rename, move or delete it. Built-in items can be edited too.
-- **Screen on**: the header toggle keeps the screen awake while you shop.
+- **Keep screen on**: the header button stops the screen turning off while you shop. It is highlighted when active.
 - **Status**: the header shows _Synced_, _Connecting…_ or _Offline · N unsent_.
 
 ## Running it
@@ -58,7 +58,7 @@ Open the site in your browser and choose **Add to home screen** (Firefox Android
 
 - **Stuck on "Connecting…"**: the reverse proxy is probably not forwarding WebSockets on `/ws`. Check `https://<your-host>/healthz` returns `{"ok":true,…}`.
 - **No "Add to home screen" option**: the app icons are missing, or the site is not served over HTTPS.
-- **No "Screen on" toggle**: your browser doesn't support the Screen Wake Lock API (Firefox needs version 126+).
+- **No "Keep screen on" button**: your browser doesn't support the Screen Wake Lock API (Firefox needs version 126+).
 - **"A new version is available"**: tap **Reload** to update. Nothing is lost; unsent changes stay on the device.
 - **Start a device from scratch**: clear the site's data in the browser. Anything not yet synced on that device is lost.
 - **Back up**: copy `grocry.sqlite` from the data volume while the container is stopped.
