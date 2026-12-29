@@ -80,6 +80,7 @@ Open the site in your browser and choose **Add to home screen** (Firefox Android
 - **The container keeps restarting**: if you store data in a folder, check that UID 1000 can write to it. See [Storing data in a folder](#storing-data-in-a-folder).
 - **Stuck on "Connecting…"**: the reverse proxy is probably not forwarding WebSockets on `/ws`. Check `https://<your-host>/healthz` returns `{"ok":true,…}`.
 - **No "Add to home screen" option**: the site is not served over HTTPS.
+- **The home screen icon is square or blurry**: the browser couldn't load the app manifest. Check that `/manifest.webmanifest` opens in the browser while you are logged in to the proxy, then remove the icon and add it again.
 - **No "Screen on" button**: your browser doesn't support the Screen Wake Lock API (Firefox needs version 126+).
 - **"A new version is available"**: tap **Reload** to update. Nothing is lost; unsent changes stay on the device.
 - **Start a device from scratch**: clear the site's data in the browser. Anything not yet synced on that device is lost.

@@ -345,7 +345,9 @@
         const bg = grounds[ground].bg;
         const inner = c.art(small, ground, bg, 'g' + uid++);
         const k = small ? 1.12 : 0.95;
-        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">${small ? '' : `<rect width="512" height="512" fill="${bg}"/>`}<g transform="translate(256 256) scale(${k}) translate(-246 -256)">${inner}</g></svg>`;
+        // Centre of the drawn artwork, which is not the centre of the ring.
+        const centre = small ? '-229 -264' : '-230 -257';
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">${small ? '' : `<rect width="512" height="512" fill="${bg}"/>`}<g transform="translate(256 256) scale(${k}) translate(${centre})">${inner}</g></svg>`;
       }
 
       function layered(opts, h, paint, stroke, sw) {
