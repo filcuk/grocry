@@ -1,7 +1,7 @@
 import { buildApp } from '@grocry/server/app';
 import { openEventStore, type EventStore } from '@grocry/server/db';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ShareApi, dateRange, endOfDay, expiryAfter } from './shares.js';
+import { ShareApi, countActive, dateRange, endOfDay, expiryAfter } from './shares.js';
 
 let store: EventStore;
 let app: Awaited<ReturnType<typeof buildApp>>;
@@ -44,6 +44,15 @@ describe('ShareApi', () => {
       vi.stubGlobal('fetch', async () => page);
       await expect(api.list()).rejects.toThrow('log in again');
     }
+  });
+});
+
+describe('countActive', () => {
+  it('leaves out shares that expired since they were loaded', async () => {
+    const shares = [await api.create(expiryAfter(1)), await api.create(expiryAfter(7))];
+    expect(countActive(shares)).toBe(2);
+    expect(countActive(shares, expiryAfter(2).getTime())).toBe(1);
+    expect(countActive(null)).toBe(0);
   });
 });
 

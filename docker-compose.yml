@@ -6,11 +6,10 @@ services:
       - '3000:3000'
     volumes:
       - grocry-data:/data
-    # All optional, shown with their defaults.
     environment:
-      PORT: 3000 # HTTP port in the container; also change it in `ports`
-      DATA_DIR: /data # SQLite location; also change it in `volumes`
-      LOG_LEVEL: info # fatal, error, warn, info or debug
+      PORT: 3000 # (optional) HTTP port in the container; also change it in `ports`
+      DATA_DIR: /data # (optional) SQLite location; also change it in `volumes`
+      LOG_LEVEL: info # (optional) fatal, error, warn, info or debug
 
 volumes:
   grocry-data:

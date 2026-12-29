@@ -1,6 +1,15 @@
 import { MAX_SHARE_DAYS, type CreateShareBody, type Share } from '@grocry/shared';
+import { writable } from 'svelte/store';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** The shares last heard of, or null if the server hasn't been reached yet. */
+export const knownShares = writable<Share[] | null>(null);
+
+/** How many haven't expired since. */
+export function countActive(shares: readonly Share[] | null, now = Date.now()): number {
+  return shares?.filter((share) => Date.parse(share.expiresAt) > now).length ?? 0;
+}
 
 /** How long a share can last, besides until a chosen date. */
 export const DURATIONS = [

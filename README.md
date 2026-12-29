@@ -5,7 +5,7 @@
 Finally, a mobile shopping list that doesn't suck.
 
 - **Offline first**: changes sync when you're back online.
-- **Live editing**: everyone sharing the list sees changes within a second.
+- **Live editing**: everyone sharing the list sees changes instantly.
 - **Keyboardless**: add items by tapping through categories.
 
 Grocry is a self-hosted web app (PWA) you install to your phone's home screen. It ships as a single Docker container.
@@ -47,10 +47,10 @@ All environment variables are listed with their defaults in `docker-compose.yml`
 
 ### Behind reverse proxy
 
-[`docker-compose.traefik.yml`](docker-compose.traefik.yml) is an example that asks for a login everywhere except on `/share/*`, which is reserved for temporary lists shared by link. Adjust the host, network and middleware names, then start it with both files:
+[`docker-compose.traefik.yml`](docker-compose.traefik.yml) is an example for Traefik that asks for a login everywhere except on `/share/*`, which holds temporary lists shared by link. Adjust the host, network and middleware names, then use it instead of the main file:
 
 ```sh
-docker compose -f docker-compose.yml -f docker-compose.traefik.yml up -d
+docker compose -f docker-compose.traefik.yml up -d
 ```
 
 ### Using a bind mount
@@ -69,7 +69,7 @@ Open the site on your phone over HTTPS. The first time, Grocry offers to install
 
 Tap **Shared lists** below your list to create a separate, empty list and send its link to anyone. They can add and tick off items without a login or an install, and can't see your own list. It is deleted for good on the date you choose, or whenever you delete it.
 
-If Grocry is behind a login, let `/share/*` through; see [Behind Traefik](#behind-traefik). Anyone who has the link can use the list and pass the link on.
+If Grocry is behind a login, let `/share/*` through; see [Behind a reverse proxy](#behind-reverse-proxy). Anyone who has the link can use the list and pass the link on.
 
 ## Troubleshooting
 

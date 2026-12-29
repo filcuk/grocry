@@ -2,7 +2,14 @@
   import { onMount } from 'svelte';
   import type { Share } from '@grocry/shared';
   import { resolve } from '$app/paths';
-  import { DURATIONS, ShareApi, dateRange, endOfDay, expiryAfter } from '#lib/shares.ts';
+  import {
+    DURATIONS,
+    ShareApi,
+    dateRange,
+    endOfDay,
+    expiryAfter,
+    knownShares,
+  } from '#lib/shares.ts';
   import BottomBar from '#lib/ui/BottomBar.svelte';
   import Breadcrumb from '#lib/ui/Breadcrumb.svelte';
   import Dialog from '#lib/ui/Dialog.svelte';
@@ -33,6 +40,11 @@
     }
   }
   onMount(load);
+
+  // For the count on the list screen.
+  $effect(() => {
+    if (shares) knownShares.set(shares);
+  });
 
   async function create(event: SubmitEvent) {
     event.preventDefault();

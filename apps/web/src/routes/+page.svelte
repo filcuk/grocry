@@ -10,12 +10,13 @@
   import { itemIcon } from '#lib/itemIcons.ts';
   import { RecentChecks, UNDO_MS } from '#lib/recentChecks.ts';
   import { shareId } from '#lib/share.ts';
+  import { ShareApi, countActive, knownShares } from '#lib/shares.ts';
   import { tint } from '#lib/tint.ts';
   import BottomBar from '#lib/ui/BottomBar.svelte';
   import ItemIcon from '#lib/ui/ItemIcon.svelte';
   import { groupedList } from '#lib/view.ts';
 
-  const { state: appState, actions } = getGrocry();
+  const { state: appState, status, actions } = getGrocry();
   const recent = new RecentChecks(actions);
   const { held } = recent;
   onDestroy(() => recent.destroy());
@@ -28,6 +29,13 @@
   // The link to shared lists (null) comes last, and moves up along with the groups.
   const sections = $derived(groups.length > 0 ? [...groups, null] : []);
 
+  const shareCount = $derived(countActive($knownShares));
+  $effect(() => {
+    if (shareId || $status !== 'online') return;
+    // Only a hint, so it stays as it was when this fails.
+    new ShareApi(location.origin).list().then(knownShares.set, () => {});
+  });
+
   const install = () =>
     installPrompt.install().catch((err: unknown) => console.warn('Failed to install', err));
 </script>
@@ -35,7 +43,16 @@
 <svelte:head><title>Shopping list · Grocry</title></svelte:head>
 
 {#snippet sharesLink()}
-  {#if !shareId}<a class="shares" href={resolve('/shares')}>Shared lists</a>{/if}
+  {#if !shareId}
+    <a
+      class="shares"
+      href={resolve('/shares')}
+      aria-label={shareCount > 0 ? `Shared lists (${shareCount} active)` : undefined}
+    >
+      <span class="label">Shared lists</span>
+      {#if shareCount > 0}<span class="count">{shareCount}</span>{/if}
+    </a>
+  {/if}
 {/snippet}
 
 <main class="page" style="--undo-time: {UNDO_MS}ms">
@@ -104,14 +121,32 @@
   }
 
   .shares {
-    display: grid;
-    place-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     min-height: 48px;
     margin-top: 12px;
     padding: 0 18px;
     color: var(--muted);
     font-size: 0.9rem;
     font-weight: 600;
+    text-decoration: none;
+  }
+
+  .label {
+    text-decoration: underline;
+  }
+
+  .count {
+    min-width: 24px;
+    padding: 0 7px;
+    border-radius: 12px;
+    background: var(--accent);
+    color: var(--accent-text);
+    font-size: 0.8rem;
+    line-height: 24px;
+    text-align: center;
   }
 
   h2 {
