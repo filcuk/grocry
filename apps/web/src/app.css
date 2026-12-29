@@ -177,6 +177,9 @@ button {
 
 /* Subtle per-item colour (seed `colors`, or the category colour), set via `tint()`. */
 .tinted {
+  /* Without a colour of its own, e.g. one-off items. */
+  --c1: var(--surface);
+  --c2: var(--surface);
   --tint: 26%;
   background: linear-gradient(
     135deg,

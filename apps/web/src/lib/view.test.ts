@@ -1,4 +1,11 @@
-import { DEFAULT_LIST_ID, encodeHlc, reduce, seedItems, type GrocryEvent } from '@grocry/shared';
+import {
+  DEFAULT_LIST_ID,
+  ONE_OFF_PATH,
+  encodeHlc,
+  reduce,
+  seedItems,
+  type GrocryEvent,
+} from '@grocry/shared';
 import { describe, expect, it } from 'vitest';
 import {
   countOnList,
@@ -48,6 +55,25 @@ describe('view helpers', () => {
     const titles = itemsAt(state, 'tins-jars', 'tinned-veg').map((i) => i.title);
     expect(titles).toEqual([...titles].sort((a, b) => a.localeCompare(b, 'en-GB')));
     expect(titles).toContain('Baked beans');
+  });
+});
+
+describe('one-off items', () => {
+  const id = 'custom.candles';
+  const created = {
+    ...add(id),
+    type: 'item.created',
+    payload: { title: 'Birthday candles', path: [...ONE_OFF_PATH] },
+  } as GrocryEvent;
+  const state = reduce([created, add(id), add('fruit-veg.fruit.bananas')], seedItems);
+
+  it('are listed last, in their own group', () => {
+    expect(groupedList(state).map((g) => g.title)).toEqual(['Fruit & Veg', 'One off']);
+    expect(countOnList(state, ONE_OFF_PATH[0])).toBe(1);
+  });
+
+  it('are not offered in search', () => {
+    expect(searchItems(state, 'birthday candles').map((r) => r.item.id)).not.toContain(id);
   });
 });
 

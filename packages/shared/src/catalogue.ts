@@ -77,6 +77,17 @@ export function isValidPath(path: readonly [string, string]): boolean {
 }
 
 /**
+ * Reserved path of one-off items: typed in for a single shop and never offered
+ * in the catalogue. It is not a category, so `isValidPath` rejects it. Stored in
+ * events, so it must never change.
+ */
+export const ONE_OFF_PATH: readonly [string, string] = ['one-off', 'one-off'];
+
+export function isOneOff(item: { path: readonly [string, string] }): boolean {
+  return item.path[0] === ONE_OFF_PATH[0];
+}
+
+/**
  * Tile colours for an item: its own (one colour or a two-stop gradient),
  * falling back to its category colour, e.g. for custom items.
  */

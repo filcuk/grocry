@@ -1,9 +1,10 @@
 <script lang="ts">
-  import { categories } from '@grocry/shared';
+  import { ONE_OFF_PATH, categories } from '@grocry/shared';
   import { resolve } from '$app/paths';
   import { getGrocry } from '#lib/data/index.ts';
   import BottomBar from '#lib/ui/BottomBar.svelte';
   import Breadcrumb from '#lib/ui/Breadcrumb.svelte';
+  import Dialog from '#lib/ui/Dialog.svelte';
   import ItemTile from '#lib/ui/ItemTile.svelte';
   import { tint } from '#lib/tint.ts';
   import { countOnList, onListIds, searchItems } from '#lib/view.ts';
@@ -15,6 +16,10 @@
   const trimmed = $derived(query.trim());
   const results = $derived(searchItems($appState, query));
   const onList = $derived(onListIds($appState));
+
+  /** Name typed in the "One off" dialog, which is open unless this is null. */
+  let oneOff = $state<string | null>(null);
+  const oneOffCount = $derived(countOnList($appState, ONE_OFF_PATH[0]));
 
   function toggle(itemId: string) {
     return onList.has(itemId) ? actions.removeFromList(itemId) : actions.addToList(itemId);
@@ -90,6 +95,15 @@
           </a>
         </li>
       {/each}
+      <li>
+        <button class="tile" type="button" onclick={() => (oneOff = '')}>
+          <span class="title">One off</span>
+          <span class="hint">Type an item</span>
+          {#if oneOffCount > 0}
+            <span class="badge" aria-label="{oneOffCount} on list">{oneOffCount}</span>
+          {/if}
+        </button>
+      </li>
     </ul>
     <p class="credit">
       Icons: <a href="https://openmoji.org" target="_blank" rel="noreferrer">OpenMoji</a>,
@@ -103,6 +117,26 @@
     </p>
   {/if}
 </main>
+
+{#if oneOff !== null}
+  {const title = $derived(oneOff.trim())}
+  <Dialog
+    title="Add a one-off item"
+    message="It goes on the list, but not in the catalogue."
+    actions={[{ label: 'Add', disabled: !title, run: () => actions.addOneOff(title) }]}
+    onclose={() => (oneOff = null)}
+  >
+    <input
+      class="one-off"
+      type="text"
+      aria-label="Item name"
+      enterkeyhint="done"
+      autocomplete="off"
+      maxlength="100"
+      bind:value={oneOff}
+    />
+  </Dialog>
+{/if}
 
 <BottomBar links={['completed', 'done']} />
 
@@ -121,6 +155,11 @@
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background: var(--surface);
+  }
+
+  .one-off {
+    width: 100%;
+    margin-top: 16px;
   }
 
   .clear {

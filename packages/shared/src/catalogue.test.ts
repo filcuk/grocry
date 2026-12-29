@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { categories, isValidPath, itemColors, seedItems } from './catalogue.js';
+import {
+  ONE_OFF_PATH,
+  categories,
+  findCategory,
+  isValidPath,
+  itemColors,
+  seedItems,
+} from './catalogue.js';
 import { DEFAULT_LIST_ID, grocryEvent } from './events.js';
 import { encodeHlc } from './hlc.js';
 
@@ -88,5 +95,8 @@ describe('seed catalogue', () => {
   it('rejects unknown paths', () => {
     expect(isValidPath(['bakery', 'nope'])).toBe(false);
     expect(isValidPath(['nope', 'bread'])).toBe(false);
+    // Reserved for one-off items, so no category may use it.
+    expect(findCategory(ONE_OFF_PATH[0])).toBeUndefined();
+    expect(isValidPath(ONE_OFF_PATH)).toBe(false);
   });
 });

@@ -35,6 +35,8 @@ The catalogue has three fixed levels: Category > Subcategory > Item. The UK seed
 
 Seed items are not events, which keeps the log small. Edits and deletions are ordinary events that override them. Custom items get `custom.<uuid>` IDs.
 
+**One-off items** are typed in for a single shop. They are ordinary `item.created` events with the reserved path `["one-off", "one-off"]`, so older clients and servers accept them. That path is not a category, which keeps them out of the category screens; search skips them explicitly. They can be put back on the list from the completed view.
+
 ## Sync (GRCY-02, 05)
 
 - **Client writes:** every local change is written to `events` and `outbox` in one IndexedDB transaction, then pushed over `/ws`. It stays in the outbox until the server acks it, so offline changes survive reloads (GRCY-01).
@@ -55,7 +57,7 @@ There is no authentication or user model. Grocry trusts whoever can reach it and
 
 - **Rendering:** a client-only SPA (`ssr = false`) that boots entirely from IndexedDB. The service worker precaches the app shell, and every page the browser loads falls back to it, except `/api`, `/ws` and `/healthz`. The worker takes over on the first visit, and the root layout loads the code of every screen at startup, so no screen depends on the network later.
 - **Updates:** the service worker uses **prompt** mode. A new version waits for the user to tap Reload, so the app never reloads itself while you are mid-shop.
-- **Touch-first:** large rows and tiles, touch targets of at least 44px, and adding items without typing. Typing is only needed in the item form.
+- **Touch-first:** large rows and tiles, touch targets of at least 44px, and adding items without typing. Typing is only needed in the item form and for one-off items.
 - **Button bar:** every list and add screen has the same bar at the bottom (`BottomBar.svelte`), so you can move between List, Add and Completed directly. Buttons are icon-only below 480px and always have an accessible name. The item form has no bar, so a stray tap can't discard edits.
 - **Confirmations:** destructive actions ask first in the app's own `Dialog.svelte` (a native modal `<dialog>`), never with the browser's `confirm()`. Cancel is always offered and gets the initial focus.
 - **Undo check-off (GRCY-30):** the check-off event is saved and synced at once, but the list screen keeps the ticked row in place for 5 seconds, with a bar filling up to show the time left. Undo is a normal `list.item_added` event. The delay is local to that screen, so other devices see the item leave straight away. Rows leaving the list slide out to the right, and rows restored from Completed slide out to the left, unless the device asks for reduced motion. An undone item keeps its position until the screen is reopened, then sorts as newly added.

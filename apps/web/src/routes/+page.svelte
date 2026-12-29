@@ -36,9 +36,9 @@
     </div>
   {/if}
   <!-- Not in an else block: the last item would then vanish without its transition. -->
-  {#each groups as group (group.category?.id ?? 'other')}
+  {#each groups as group (group.id)}
     <section out:fly={slide} animate:closeGap={{ duration }}>
-      <h2>{group.category?.title ?? 'Other'}</h2>
+      <h2>{group.title}</h2>
       <ul>
         {#each group.rows as row (row.itemId)}
           <li out:fly={slide} animate:closeGap={{ duration }}>

@@ -2,22 +2,28 @@
   export interface DialogAction {
     label: string;
     danger?: boolean;
+    disabled?: boolean;
     /** The dialog closes when this resolves, and shows the message if it rejects. */
     run: () => Promise<unknown>;
   }
 </script>
 
 <script lang="ts">
+  import type { Snippet } from 'svelte';
+
   let {
     title,
     message,
     actions,
+    children,
     onclose,
   }: {
     title: string;
     message?: string;
     /** Offered next to Cancel, which is always there. */
     actions: readonly DialogAction[];
+    /** A form field. It gets the initial focus, and Enter runs the first action. */
+    children?: Snippet;
     /** Called however the dialog closes; the parent should then remove it. */
     onclose: () => void;
   } = $props();
@@ -29,6 +35,12 @@
 
   // Open as soon as it is rendered. `showModal` traps focus and handles Escape.
   $effect(() => dialog.showModal());
+
+  function onsubmit(event: SubmitEvent) {
+    event.preventDefault();
+    const [action] = actions;
+    if (action && !action.disabled && !busy) void run(action);
+  }
 
   async function run(action: DialogAction) {
     error = null;
@@ -53,15 +65,16 @@
 >
   <h2 id="{id}-title">{title}</h2>
   {#if message}<p id="{id}-message">{message}</p>{/if}
+  {#if children}<form {onsubmit}>{@render children()}</form>{/if}
   {#if error}<p class="error" role="alert">{error}</p>{/if}
   <div class="buttons">
-    <!-- First, so it gets the initial focus. -->
+    <!-- First, so it gets the initial focus unless there is a field. -->
     <button class="btn" type="button" onclick={() => dialog.close()}>Cancel</button>
     {#each actions as action (action.label)}
       <button
         class={['btn', action.danger ? 'danger' : 'primary']}
         type="button"
-        disabled={busy}
+        disabled={busy || action.disabled}
         onclick={() => run(action)}
       >
         {action.label}

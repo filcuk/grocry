@@ -4,6 +4,7 @@ import { openEventStore, type EventStore } from '@grocry/server/db';
 import {
   DEFAULT_LIST_ID,
   completedItems,
+  isOneOff,
   listItems,
   reduce,
   seedItems,
@@ -192,6 +193,24 @@ describe('SyncClient', () => {
     await until(async () => (await a.sync.pendingCount()) === 0);
     expect(await a.db.events.get(bad.id)).toBeUndefined();
     expect(store.lastSeq()).toBe(0);
+  });
+
+  it('takes a one-off item through the list and the completed items', async () => {
+    const a = await newClient();
+    const b = await newClient();
+    const { itemId } = await a.actions.addOneOff('  Birthday candles ');
+    await until(async () => listIds(await localState(b.db)).includes(itemId));
+    const item = (await localState(b.db)).items.get(itemId)!;
+    expect(item.title).toBe('Birthday candles');
+    expect(isOneOff(item)).toBe(true);
+
+    await b.actions.checkOff(itemId);
+    const done = completedItems(await localState(b.db), DEFAULT_LIST_ID);
+    expect(done.map((e) => e.itemId)).toEqual([itemId]);
+    await b.actions.addToList(itemId);
+    expect(listIds(await localState(b.db))).toEqual([itemId]);
+
+    await expect(a.actions.addOneOff('  ')).rejects.toThrow();
   });
 
   it('rejects unknown catalogue paths locally', async () => {

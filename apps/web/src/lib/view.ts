@@ -1,8 +1,10 @@
 import {
   DEFAULT_LIST_ID,
+  ONE_OFF_PATH,
   activeItems,
   categories,
   deletedItems,
+  isOneOff,
   listItems,
   type CatalogueItem,
   type Category,
@@ -18,6 +20,9 @@ export interface GroupedRow extends ListRow {
 }
 
 export interface ListGroup {
+  /** Category id, also for groups without a known category. */
+  id: string;
+  title: string;
   category: Category | undefined;
   rows: GroupedRow[];
 }
@@ -60,7 +65,11 @@ export function groupedList(
   }
   return [...groups.entries()]
     .sort(([a], [b]) => (categoryOrder.get(a) ?? Infinity) - (categoryOrder.get(b) ?? Infinity))
-    .map(([id, rows]) => ({ category: categories.find((c) => c.id === id), rows }));
+    .map(([id, rows]) => {
+      const category = categories.find((c) => c.id === id);
+      const title = category?.title ?? (id === ONE_OFF_PATH[0] ? 'One off' : 'Other');
+      return { id, title, category, rows };
+    });
 }
 
 /** Ids of items currently on the list. */
@@ -114,7 +123,7 @@ export interface SearchResult {
 /**
  * Catalogue search: every word of the query must appear in the item's title,
  * hint, subcategory or category (case- and accent-insensitive). Title matches
- * rank first, then alphabetical.
+ * rank first, then alphabetical. One-off items are never offered again.
  */
 export function searchItems(state: State, query: string, limit = 50): SearchResult[] {
   const q = normalise(query).trim();
@@ -123,6 +132,7 @@ export function searchItems(state: State, query: string, limit = 50): SearchResu
 
   const scored: { result: SearchResult; score: number }[] = [];
   for (const item of activeItems(state)) {
+    if (isOneOff(item)) continue;
     const category = categories.find((c) => c.id === item.path[0]);
     const sub = category?.subcategories.find((s) => s.id === item.path[1]);
     const title = normalise(item.title);

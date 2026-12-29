@@ -1,4 +1,4 @@
-import { isValidPath, type EventOf, type ItemEventType } from '@grocry/shared';
+import { ONE_OFF_PATH, isValidPath, type EventOf, type ItemEventType } from '@grocry/shared';
 import type { SyncClient } from './sync.js';
 
 type ItemCreatedPayload = EventOf<'item.created'>['payload'];
@@ -9,6 +9,8 @@ export interface Actions {
   checkOff(itemId: string): Promise<EventOf<'list.item_checked'>>;
   removeFromList(itemId: string): Promise<EventOf<'list.item_removed'>>;
   createItem(item: ItemCreatedPayload): Promise<EventOf<'item.created'>>;
+  /** Put a typed item on the list without offering it in the catalogue. */
+  addOneOff(title: string): Promise<EventOf<'list.item_added'>>;
   updateItem(itemId: string, patch: ItemUpdatedPayload): Promise<EventOf<'item.updated'>>;
   deleteItem(itemId: string): Promise<EventOf<'item.deleted'>>;
   /** Undo a deletion. */
@@ -31,13 +33,20 @@ export function createActions(client: SyncClient | Promise<SyncClient>): Actions
     if (path && !isValidPath(path)) throw new Error(`Unknown catalogue path: ${path.join(' > ')}`);
   };
 
+  const create = (item: ItemCreatedPayload) =>
+    emit('item.created', `custom.${crypto.randomUUID()}`, item);
+
   return {
     addToList: (itemId) => emit('list.item_added', itemId, {}),
     checkOff: (itemId) => emit('list.item_checked', itemId, {}),
     removeFromList: (itemId) => emit('list.item_removed', itemId, {}),
     createItem: async (item) => {
       checkPath(item.path);
-      return emit('item.created', `custom.${crypto.randomUUID()}`, item);
+      return create(item);
+    },
+    addOneOff: async (title) => {
+      const { itemId } = await create({ title, path: [...ONE_OFF_PATH] });
+      return emit('list.item_added', itemId, {});
     },
     updateItem: async (itemId, patch) => {
       checkPath(patch.path);
