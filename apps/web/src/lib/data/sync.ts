@@ -2,6 +2,7 @@ import {
   DEFAULT_LIST_ID,
   HlcClock,
   MAX_PUSH_BATCH,
+  SHARE_GONE_CODE,
   grocryEvent,
   type ClientMessage,
   type EventOf,
@@ -10,6 +11,7 @@ import {
   type ItemEventType,
   type ListEventType,
   type ServerMessage,
+  type ShareGone,
   type StoredEvent,
 } from '@grocry/shared';
 import type { GrocryDB } from './db.js';
@@ -22,7 +24,7 @@ export type SyncStatus = 'offline' | 'connecting' | 'online';
 
 export interface SyncOptions {
   db: GrocryDB;
-  /** Origin of the server, e.g. `https://grocry.example`. */
+  /** Where the server's API is, e.g. `https://grocry.example` or a share's address there. */
   baseUrl: string;
   WebSocket?: typeof WebSocket;
   fetch?: typeof fetch;
@@ -35,6 +37,8 @@ export interface SyncOptions {
   /** How long a connection attempt may take. */
   connectTimeoutMs?: number;
   onStatus?: (status: SyncStatus) => void;
+  /** For shares: called once the server says it no longer exists. The client has stopped. */
+  onGone?: () => void;
 }
 
 /**
@@ -63,6 +67,7 @@ export class SyncClient {
   private readonly heartbeatTimeoutMs: number;
   private readonly connectTimeoutMs: number;
   private readonly onStatus: ((status: SyncStatus) => void) | undefined;
+  private readonly onGone: (() => void) | undefined;
   private readonly clock: HlcClock;
 
   private socket: WebSocket | null = null;
@@ -91,6 +96,7 @@ export class SyncClient {
     this.heartbeatTimeoutMs = options.heartbeatTimeoutMs ?? 5000;
     this.connectTimeoutMs = options.connectTimeoutMs ?? 10_000;
     this.onStatus = options.onStatus;
+    this.onGone = options.onGone;
     this.clientId = clientId;
     this.clock = new HlcClock(clientId, Date.now, lastHlc);
   }
@@ -192,8 +198,10 @@ export class SyncClient {
     this.connectionAbort = new AbortController();
     this.setDeadline(this.connectTimeoutMs);
 
+    let opened = false;
     socket.onopen = () => {
       if (this.socket !== socket) return;
+      opened = true;
       this.clearDeadline();
       this.heartbeatTimer = setInterval(() => this.checkConnection(), this.heartbeatMs);
       this.attempt = 0;
@@ -213,11 +221,31 @@ export class SyncClient {
       }
       void this.handle(message).catch((err: unknown) => console.error('Sync error', err));
     };
-    socket.onclose = () => {
-      if (this.socket === socket) this.dropConnection();
+    socket.onclose = (e: CloseEvent) => {
+      if (this.socket !== socket) return;
+      this.dropConnection();
+      if (e.code === SHARE_GONE_CODE) this.gone();
+      else if (!opened) void this.checkGone();
     };
     // An error is always followed by close.
     socket.onerror = () => {};
+  }
+
+  /** Browsers don't tell why a connection was refused, so ask over HTTP. */
+  private async checkGone(): Promise<void> {
+    if (!this.onGone) return;
+    try {
+      const res = await this.fetchFn(`${this.baseUrl}/api/info`);
+      if (res.status === 404 && ((await res.json()) as ShareGone).gone === true) this.gone();
+    } catch {
+      // No network, or an answer from something else, such as the proxy.
+    }
+  }
+
+  private gone(): void {
+    if (this.stopped || !this.onGone) return;
+    this.stop();
+    this.onGone();
   }
 
   /**

@@ -106,6 +106,23 @@ button {
   border-color: currentColor;
 }
 
+/* Messages above the button bar, stacked in `.banners` in the root layout. */
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.2);
+}
+
+.banner > span {
+  flex: 1 1 160px;
+}
+
 /* Every tile in a grid has the same size, so positions can be learned. */
 .tiles {
   display: grid;

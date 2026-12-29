@@ -54,6 +54,19 @@ Phase 1 trades efficiency for simplicity. The client re-reduces the whole log on
 
 There is no authentication or user model. Grocry trusts whoever can reach it and must sit behind an authenticating reverse proxy. `clientId` identifies a device, not a person. The server validates every event's shape but not intent.
 
+### Temporary shares
+
+A share is an empty list with the base seed, for people without a login. Whoever has the link can use it fully, until it expires or is deleted.
+
+- **Separate event logs:** each share has its own log in `share_events`, with seqs counting from 1. The main log goes to every client and accepts any write, so a share can't be a `listId` in it without exposing everything. Shares speak the same sync protocol under `/share/<id>/`, and the main log never contains their events.
+- **Paths decide access:** the proxy lets `/share/*` through without a login. Managing shares is under `/api/shares`, which stays protected.
+- **Same app:** guests get the normal web build. SvelteKit reads its base path from the page, so the server sends `index.html` with the base set to `/share/<id>` (`sharePages.ts`), and everything loads from below it. There is no service worker or install offer, so opening a share needs a connection, but an open one keeps working without.
+- **Managing them:** the screen is behind a plain link below the list, out of the way while shopping, with the number of active ones. It talks to the server directly and needs a connection, because a link only works once the server knows it. The link goes to the device's share sheet, or to the clipboard where there is none.
+- **On the guest's device:** each share has its own IndexedDB database. It is deleted when the app learns that the share is gone, so a copy stays behind if the link is never opened again.
+- **The link is the secret:** a random UUID. Unknown, expired and deleted shares all answer 404.
+- **Permanent removal:** a share stops working the moment it expires, and is deleted within a minute (`secure_delete`, then the write-ahead log is truncated). Backups are up to the owner.
+- **Limits:** guests are untrusted, so shares have caps on their number, events, event size, connections and message rate (`SHARE_LIMITS`). Limiting requests per address is left to the proxy, which knows the real one.
+
 ## Frontend (GRCY-12, 13, 14, 18)
 
 - **Rendering:** a client-only SPA (`ssr = false`) that boots entirely from IndexedDB. The service worker precaches the app shell, and every page the browser loads falls back to it, except `/api`, `/ws` and `/healthz`. The worker takes over on the first visit, and the root layout loads the code of every screen at startup, so no screen depends on the network later.
@@ -67,6 +80,7 @@ There is no authentication or user model. Grocry trusts whoever can reach it and
 - **No generated artwork:** artwork is supplied or approved by the owner. The app icon is a croissant shaped like a G with a price tag as its crossbar, drawn at the owner's request; it is concept I on cream in [design/icon-concepts.html](design/icon-concepts.html), which also keeps the rejected concepts. The favicon uses the simplified drawing with a transparent background and no string, because the string blurs the G at 32px and below. Item and button icons are unmodified OpenMoji outlines (CC BY-SA 4.0), bundled so they work offline. Similar items share an icon, and items without a good match have none, because a misleading icon is worse than text alone. Seed defaults live in the web app (`itemIcons.ts`), not in the seed.
 - **Choosing icons:** `item.created` and `item.updated` take an optional `icon` (an OpenMoji code, or empty for none). An icon the client doesn't have is simply not shown. Suggestions (`iconSuggest.ts`) match the item's name against icon names, keywords and seed titles. The last words of a name say what it is, so only a match there is applied automatically: "Apple juice" gets the carton, while "Tomato ketchup" only suggests the tomato.
 - **Colour as a memory aid:** every tile is lightly tinted. Seed items carry one or two `colors` (two make a gradient, e.g. eggs are white to yellow), and categories carry a `color` that items without their own fall back to. Users can change an item's colours: `item.created` and `item.updated` take an optional `colors` list (0 to 2 hex values, empty meaning the category colour). The picker offers a fixed palette (`apps/web/src/lib/palette.ts`) that includes every seed colour. Tiles in a grid are all the same size, so positions can be learned.
+- **Install offer:** a banner on the list screen, on mobile only, until it is used or dismissed (remembered per device in `localStorage`). Chromium opens its own dialog from `beforeinstallprompt`; Firefox and iOS have no install API, so the banner gives directions. Afterwards the empty list keeps an **Install app** button, so the offer never takes up space mid-shop. It needs HTTPS, because without a service worker the installed app wouldn't work offline.
 - **Screen on:** uses the Screen Wake Lock API, re-acquired on `visibilitychange`. The preference is remembered per device in `localStorage`.
 
 ## Deployment (GRCY-16)

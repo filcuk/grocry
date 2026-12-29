@@ -1,10 +1,17 @@
 <script lang="ts">
+  import { asset } from '$app/paths';
+  import type { AssetPath } from '$app/types';
+
   /** Icon code from the bundled set; renders nothing without one. */
   let { icon }: { icon: string | undefined } = $props();
 </script>
 
 {#if icon}
-  <span class="item-icon" style="--icon: url('/item-icons/{icon}.svg')" aria-hidden="true"></span>
+  <span
+    class="item-icon"
+    style="--icon: url('{asset(`item-icons/${icon}.svg` as AssetPath)}')"
+    aria-hidden="true"
+  ></span>
 {/if}
 
 <style>

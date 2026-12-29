@@ -405,3 +405,47 @@ describe('stores', () => {
     expect(seen[1]).toEqual([true, '#3f9a3f']);
   });
 });
+
+describe('temporary shares', () => {
+  const newShare = () => store.shares.create(Date.now() + 60_000).id;
+  const guest = async (id: string, onGone: () => void) =>
+    newClient(undefined, true, { baseUrl: `${baseUrl}/share/${id}/`, onGone });
+
+  it('syncs guests without touching the main list', async () => {
+    const id = newShare();
+    const main = await newClient();
+    const [a, b] = [await guest(id, () => {}), await guest(id, () => {})];
+    await a.actions.addOneOff('Candles');
+    await until(async () => (await b.db.events.count()) === 2);
+    expect(await b.db.getMeta('lastSeq')).toBe(2);
+    expect(await main.db.events.count()).toBe(0);
+    expect(store.lastSeq()).toBe(0);
+  });
+
+  it('stops when the share is deleted, or was gone already', async () => {
+    const id = newShare();
+    const onGone = vi.fn();
+    const open = await guest(id, onGone);
+    await until(() => open.sync.status === 'online');
+    await app.inject({ method: 'DELETE', url: `/api/shares/${id}` });
+    await until(() => onGone.mock.calls.length === 1);
+    expect(open.sync.status).toBe('offline');
+
+    const late = vi.fn();
+    await guest(id, late);
+    await until(() => late.mock.calls.length === 1);
+  });
+
+  it('keeps trying when only the server is away', async () => {
+    const id = newShare();
+    const onGone = vi.fn();
+    const a = await guest(id, onGone);
+    await until(() => a.sync.status === 'online');
+    await app.close();
+    await until(() => a.sync.status === 'offline');
+    await a.actions.addToList('bakery.pastry.danish');
+    await startServer(port);
+    await until(async () => (await a.sync.pendingCount()) === 0);
+    expect(onGone).not.toHaveBeenCalled();
+  });
+});

@@ -3,19 +3,23 @@
   import { onMount } from 'svelte';
   import { prefersReducedMotion } from 'svelte/motion';
   import { onNavigate, preloadCode } from '$app/navigation';
-  import { resolve } from '$app/paths';
+  import { asset, resolve } from '$app/paths';
   import type { RouteId } from '$app/types';
   import { getGrocry } from '#lib/data/index.ts';
+  import { shareId } from '#lib/share.ts';
   import { slideScreens, stageMove } from '#lib/stage.ts';
   import connectingIcon from '#lib/ui/status-icons/1F504.svg?inline';
   import offlineIcon from '#lib/ui/status-icons/1F50C.svg?inline';
   import onlineIcon from '#lib/ui/status-icons/E254.svg?inline';
+  import InstallBanner from '#lib/ui/InstallBanner.svelte';
+  import ShareNotice from '#lib/ui/ShareNotice.svelte';
   import UpdateBanner from '#lib/ui/UpdateBanner.svelte';
   import { KeepScreenOn } from '#lib/wakeLock.svelte.ts';
 
   let { children } = $props();
 
-  const { status } = getGrocry();
+  const { status, share } = getGrocry();
+  const gone = share?.gone;
   const keepScreenOn = new KeepScreenOn();
 
   // Screens load on demand. Fetch them all now, so they open without a network even
@@ -47,7 +51,7 @@
 
 <header>
   <a class="brand" href={resolve('/')}>
-    <img src="/icons/logo.svg" alt="" width="32" height="32" />
+    <img src={asset('icons/logo.svg')} alt="" width="32" height="32" />
     <span class="name">Grocry</span>
   </a>
   <span class={['status', $status]} role="status" title={connection.label}>
@@ -67,9 +71,21 @@
   {/if}
 </header>
 
-{@render children()}
+{#if $gone}
+  <main class="page gone">
+    <h1>This list no longer exists</h1>
+    <p>It has expired, or the person who shared it deleted it.</p>
+  </main>
+{:else}
+  <ShareNotice />
+  {@render children()}
+{/if}
 
-<UpdateBanner />
+<div class="banners">
+  <InstallBanner />
+  <!-- Also registers the service worker, which guests don't have. -->
+  {#if !shareId}<UpdateBanner />{/if}
+</div>
 
 <style>
   header {
@@ -145,5 +161,31 @@
     background: var(--accent);
     border-color: var(--accent);
     color: var(--accent-text);
+  }
+
+  .gone {
+    margin-top: 20vh;
+    text-align: center;
+  }
+
+  .gone h1 {
+    margin: 0;
+    font-size: 1.3rem;
+  }
+
+  .gone p {
+    color: var(--muted);
+  }
+
+  .banners {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(96px + env(safe-area-inset-bottom));
+    z-index: 20;
+    display: grid;
+    gap: 8px;
+    max-width: 616px;
+    margin: 0 auto;
   }
 </style>

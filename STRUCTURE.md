@@ -16,7 +16,10 @@ grocry/
 │   ├── server/                 # Node sync server
 │   │   ├── src/
 │   │   │   ├── app.ts          # Fastify app: /healthz, /api/events, /ws, static files
-│   │   │   ├── db.ts           # SQLite event store
+│   │   │   ├── hub.ts          # WebSocket sync for the clients of one event log
+│   │   │   ├── shares.ts       # Temporary shares: /api/shares (private), /share/<id>/ (public)
+│   │   │   ├── sharePages.ts   # The web app for guests, below /share/<id>/
+│   │   │   ├── db.ts           # SQLite event and share stores
 │   │   │   ├── config.ts       # Environment config
 │   │   │   └── main.ts         # Entry point, graceful shutdown
 │   │   ├── scripts/build.mjs   # esbuild bundle → dist/main.js
@@ -31,14 +34,18 @@ grocry/
 │           │   ├── ui/         # Shared components (BottomBar, Dialog, ItemForm, ColorPicker, IconPicker, ItemTile, …) and status-icons/ (OpenMoji, inlined so they show offline)
 │           │   ├── duplicate.ts # Prefills a new item from an existing one
 │           │   ├── iconCatalogue.ts, iconSuggest.ts # Bundled icons and name matching
+│           │   ├── install.ts, installPrompt.svelte.ts # Offer to install the app on mobile
 │           │   ├── itemIcons.ts # Default icons for seed items
 │           │   ├── palette.ts  # Colours offered by the picker
+│           │   ├── share.ts    # Whether this is a share, from the base path
+│           │   ├── shares.ts   # Creates, lists and deletes shares
 │           │   ├── stage.ts    # Where screens are, for the slide between them
 │           │   ├── recentChecks.ts # Keeps checked-off rows visible for undo
 │           │   ├── view.ts     # Pure helpers deriving UI data from state
 │           │   └── wakeLock.svelte.ts
 │           └── routes/
 │               ├── +page.svelte                 # Shopping list
+│               ├── shares/                      # Create and manage shared lists
 │               ├── add/…/[category]/[sub]/      # Drill-down add screens
 │               └── items/new, items/[id]/       # Create and edit items
 ├── .github/workflows/          # CI checks, and publishing a release from a version tag
@@ -46,7 +53,7 @@ grocry/
 ├── docs/demo.avif              # Demo shown in the README, made by `pnpm demo`
 ├── scripts/demo/               # `pnpm demo`: storyboard (scenes.mjs), recorder and backdrop
 ├── scripts/export-image.mjs    # `pnpm export`: release image → deployments/ (git-ignored)
-├── Dockerfile, docker-compose.yml, docker-compose.build.yml (build from source), .dockerignore
+├── Dockerfile, docker-compose.yml, docker-compose.build.yml (build from source), docker-compose.traefik.yml (proxy example), .dockerignore
 ├── eslint.config.js, .prettierrc.json, tsconfig.base.json, vitest.config.ts
 └── AGENTS.md, README.md, DESIGN.md, DEVELOPMENT.md, STRUCTURE.md, TODO.md
 ```

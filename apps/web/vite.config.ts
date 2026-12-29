@@ -51,10 +51,10 @@ export default defineConfig({
           generateSW: {
             // Must match a precached URL (`kit.adapterFallback`), or the worker fails to start.
             navigateFallback: 'index.html',
-            // Never serve the app shell for sync endpoints.
-            navigateFallbackDenylist: [/^\/api\//, /^\/ws$/, /^\/healthz$/],
+            // Never serve the app shell for sync endpoints, or for shares, which have their own.
+            navigateFallbackDenylist: [/^\/api\//, /^\/ws$/, /^\/healthz$/, /^\/share\//],
             cleanupOutdatedCaches: true,
-            // Serve the first visit too, so "Ready to work offline" is true without a reload.
+            // Serve the first visit too, so the app works offline without a reload.
             clientsClaim: true,
             // The SvelteKit integration adds a `prerendered/**` pattern; nothing is prerendered.
             globStrict: false,
@@ -66,6 +66,8 @@ export default defineConfig({
     proxy: {
       '/api': server,
       '/healthz': server,
+      // Shares run the last build, because only the server can set their base path.
+      '/share': { target: server, ws: true },
       '/ws': { target: server.replace(/^http/, 'ws'), ws: true },
     },
   },

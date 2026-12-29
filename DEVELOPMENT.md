@@ -20,6 +20,8 @@ pnpm only runs install scripts for packages listed under `allowBuilds` in `pnpm-
 pnpm dev
 ```
 
+Shared lists (`/share/<id>`) show the last web build, not your live edits, because only the server can set their base path. Run `pnpm build` first, and again to see changes there.
+
 This starts:
 
 - **server** on http://localhost:3000 (`tsx watch`, SQLite in `apps/server/data/`), and
@@ -59,8 +61,9 @@ Run one package's tests with `pnpm exec vitest run --project @grocry/web` (or `@
 
 1. **Live sync (GRCY-22):** `docker compose -f docker-compose.yml -f docker-compose.build.yml up --build`, open two browsers, and check a change in one appears in the other within about 1 s.
 2. **Offline (GRCY-23):** in DevTools go offline, make changes and reload; the app must still start. Go back online and confirm the changes sync.
-3. **Android (GRCY-24):** in Firefox Android, choose "Add to home screen", launch it offline, and check the Screen on toggle keeps the screen awake.
-4. **Demo:** if the UI has changed, re-record it with `pnpm demo` and watch the result.
+3. **Android (GRCY-24):** in Firefox Android, follow the install banner, check it stays away once dismissed, launch the installed app offline, and check the Screen on toggle keeps the screen awake.
+4. **Shared lists:** create one from the phone, open its link without being logged in to the proxy, and check that changes sync and the rest of the site still asks for a login.
+5. **Demo:** if the UI has changed, re-record it with `pnpm demo` and watch the result.
 
 ## Demo recording
 

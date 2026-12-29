@@ -303,11 +303,11 @@ describe('event store', () => {
         clientId: 'a',
       } as GrocryEvent;
       const first = openEventStore(file);
-      expect(first.insert([e])).toEqual([{ seq: 1, event: e }]);
+      expect(first.insert([e]).stored).toEqual([{ seq: 1, event: e }]);
       first.close();
       const second = openEventStore(file);
       expect(second.since(0, 10)).toEqual([{ seq: 1, event: e }]);
-      expect(second.insert([e])).toEqual([]);
+      expect(second.insert([e]).stored).toEqual([]);
       second.close();
     } finally {
       rmSync(dir, { recursive: true, force: true });
