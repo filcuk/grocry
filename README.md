@@ -43,7 +43,7 @@ docker compose up -d
 All environment variables are listed with their defaults in `docker-compose.yml`.
 
 > [!IMPORTANT]
-> Grocry has no login: anyone who can reach it can edit the list. 
+> Grocry has no login: anyone who can reach it can edit the list.
 
 ### Using a bind mount
 
