@@ -119,20 +119,20 @@
     background: var(--border);
   }
 
-  /* Time left to undo: drains to the left, behind the row's content. */
+  /* Time left to undo: fills to the right, then the row leaves that way. Behind the row's content. */
   .checked::before {
     content: '';
     position: absolute;
     z-index: -1;
     inset: 0;
     background: var(--accent);
-    opacity: 0.3;
+    opacity: 0.15;
     transform-origin: left;
-    animation: drain var(--undo-time) linear forwards;
+    animation: fill var(--undo-time) linear forwards;
   }
 
-  @keyframes drain {
-    to {
+  @keyframes fill {
+    from {
       transform: scaleX(0);
     }
   }

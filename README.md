@@ -10,7 +10,7 @@ Grocry is a self-hosted web app (PWA) you install to your phone's home screen. I
 
 ## Using it
 
-- **List**: tap an item to check it off. It stays ticked for about 5 seconds, with a shrinking bar showing the time left, so you can tap it again to undo. Then it slides off the list but stays in the catalogue for next time.
+- **List**: tap an item to check it off. It stays ticked for about 5 seconds, with a bar filling up to show the time left, so you can tap it again to undo. Then it slides off the list but stays in the catalogue for next time.
 - **Add**: tap **Add**, then a category, a subcategory and the items you want. Tap an item again to take it back off. **Done** (the tick) returns to the list, and the house returns to all categories.
 - **Search**: on the add screen, tap the search box and type. Tap results to add them, or **Create …** to make a new item with that name. The keyboard only opens when you tap the box.
 - **Your own items**: open a subcategory and tap **Edit** (the pencil) at the bottom of the screen. Then use **New item…** at the end to create one, or tap an item to rename, move, recolour or delete it. Built-in items can be edited too.
