@@ -55,6 +55,14 @@ describe('event schema', () => {
     }
   });
 
+  it('accepts icon codes, or an empty string for no icon', () => {
+    for (const icon of ['', '1F34E', '1F34B-200D-1F7E9']) {
+      expect(safeParseEvent({ ...base, type: 'item.updated', payload: { icon } }).success).toBe(
+        true,
+      );
+    }
+  });
+
   it.each([
     ['unknown type', { ...base, type: 'item.exploded', payload: {} }],
     ['bad uuid', { ...base, id: 'x', type: 'item.deleted', payload: {} }],
@@ -75,6 +83,7 @@ describe('event schema', () => {
       'a colour that is not hex',
       { ...base, type: 'item.updated', payload: { colors: ['red; --x: 1'] } },
     ],
+    ['an icon path', { ...base, type: 'item.updated', payload: { icon: '../x' } }],
     ['extra payload', { ...base, type: 'list.item_added', payload: { qty: 2 } }],
   ])('rejects %s', (_, input) => {
     expect(safeParseEvent(input).success).toBe(false);

@@ -23,12 +23,16 @@ export const itemPath = z.tuple([z.string().min(1), z.string().min(1)]);
 /** Lower-case hex colour, e.g. `#d93a2b`. */
 export const itemColor = z.string().regex(/^#[0-9a-f]{6}$/, 'Invalid colour');
 
+/** OpenMoji hex code, e.g. `1F34E`, or an empty string for no icon. */
+export const itemIconCode = z.string().regex(/^([0-9A-F]{4,6}(-[0-9A-F]{4,6})*)?$/, 'Invalid icon');
+
 const itemFields = {
   title: z.string().trim().min(1).max(100),
   hint: z.string().trim().max(200),
   path: itemPath,
   /** One colour, two for a gradient, or none to use the category colour. */
   colors: z.array(itemColor).max(2),
+  icon: itemIconCode.max(60),
 };
 
 export const itemCreated = z.object({
@@ -39,6 +43,7 @@ export const itemCreated = z.object({
       ...itemFields,
       hint: itemFields.hint.optional(),
       colors: itemFields.colors.optional(),
+      icon: itemFields.icon.optional(),
     })
     .strict(),
 });
@@ -52,6 +57,7 @@ export const itemUpdated = z.object({
       hint: itemFields.hint.optional(),
       path: itemFields.path.optional(),
       colors: itemFields.colors.optional(),
+      icon: itemFields.icon.optional(),
     })
     .strict()
     .refine((p) => Object.keys(p).length > 0, 'item.updated needs at least one field'),

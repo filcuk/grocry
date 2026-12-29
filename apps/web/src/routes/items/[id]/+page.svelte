@@ -4,6 +4,7 @@
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
   import { getGrocry } from '#lib/data/index.ts';
+  import { itemIcon } from '#lib/itemIcons.ts';
   import Breadcrumb from '#lib/ui/Breadcrumb.svelte';
   import ItemForm, { type ItemFormValue } from '#lib/ui/ItemForm.svelte';
 
@@ -21,11 +22,13 @@
 
   async function save(value: ItemFormValue) {
     if (!item) return;
-    const patch: { title?: string; hint?: string; path?: [string, string]; colors?: string[] } = {};
+    const patch: Parameters<typeof actions.updateItem>[1] = {};
     if (value.title !== item.title) patch.title = value.title;
     if (value.hint !== item.hint) patch.hint = value.hint;
     if (value.path[0] !== item.path[0] || value.path[1] !== item.path[1]) patch.path = value.path;
     if (value.colors.join() !== item.colors.join()) patch.colors = value.colors;
+    if (value.icon !== undefined && value.icon !== (item.icon ?? itemIcon(item)))
+      patch.icon = value.icon;
     if (Object.keys(patch).length > 0) await actions.updateItem(item.id, patch);
     await back(value.path);
   }
@@ -62,6 +65,7 @@
           hint: item.hint,
           path: [item.path[0], item.path[1]],
           colors: [...item.colors],
+          icon: item.icon ?? itemIcon(item),
         }}
         {originalColors}
         submitLabel="Save"

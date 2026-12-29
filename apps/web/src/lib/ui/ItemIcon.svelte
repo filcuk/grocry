@@ -1,9 +1,6 @@
 <script lang="ts">
-  import { itemIcon } from '#lib/itemIcons.ts';
-
-  let { itemId }: { itemId: string } = $props();
-
-  const icon = $derived(itemIcon(itemId));
+  /** Icon code from the bundled set; renders nothing without one. */
+  let { icon }: { icon: string | undefined } = $props();
 </script>
 
 {#if icon}

@@ -1,6 +1,8 @@
 <script lang="ts">
   import { categories } from '@grocry/shared';
+  import { suggestIcons } from '#lib/iconSuggest.ts';
   import ColorPicker from './ColorPicker.svelte';
+  import IconPicker from './IconPicker.svelte';
 
   export interface ItemFormValue {
     title: string;
@@ -8,17 +10,22 @@
     path: [string, string];
     /** Empty to use the category colour. */
     colors: string[];
+    /** Icon code, empty for none; undefined leaves the default. */
+    icon?: string | undefined;
   }
 
   let {
     initial,
     originalColors = [],
+    autoIcon = false,
     submitLabel,
     onsubmit,
   }: {
     initial: ItemFormValue;
     /** Built-in colours, for seed items. */
     originalColors?: readonly string[];
+    /** Pick a clearly matching icon from the name until the user chooses one. */
+    autoIcon?: boolean;
     submitLabel: string;
     onsubmit: (value: ItemFormValue) => Promise<void>;
   } = $props();
@@ -34,6 +41,10 @@
   let subcategoryId = $state(initial.path[1]);
   // svelte-ignore state_referenced_locally
   let colors = $state.raw(initial.colors);
+  // svelte-ignore state_referenced_locally
+  let chosenIcon = $state(initial.icon);
+  const suggestions = $derived(suggestIcons(title));
+  const icon = $derived(chosenIcon ?? (autoIcon ? suggestions.best : undefined));
   let error = $state<string | null>(null);
   let busy = $state(false);
 
@@ -60,6 +71,7 @@
         hint: hint.trim(),
         path: [categoryId, subcategoryId],
         colors,
+        icon,
       });
     } catch (err) {
       error = err instanceof Error ? err.message : String(err);
@@ -99,11 +111,13 @@
       {/each}
     </select>
   </label>
+  <IconPicker {icon} suggested={suggestions.codes} onpick={(code) => (chosenIcon = code)} />
   <ColorPicker
     bind:colors
     fallback={category.color}
     original={originalColors}
     title={title.trim()}
+    {icon}
   />
   {#if error}
     <p class="error" role="alert">{error}</p>

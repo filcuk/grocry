@@ -23,6 +23,7 @@
       path: value.path,
       ...(value.hint ? { hint: value.hint } : {}),
       ...(value.colors.length > 0 ? { colors: value.colors } : {}),
+      ...(value.icon !== undefined ? { icon: value.icon } : {}),
     });
     await actions.addToList(event.itemId);
     await goto(resolve('/add/[category]/[sub]', { category: value.path[0], sub: value.path[1] }));
@@ -41,6 +42,7 @@
   />
   <ItemForm
     initial={{ title: initialTitle, hint: '', path: initialPath, colors: [] }}
+    autoIcon
     submitLabel="Create and add to list"
     onsubmit={create}
   />

@@ -1,5 +1,6 @@
 <script lang="ts">
   import { itemColors, type CatalogueItem } from '@grocry/shared';
+  import { itemIcon } from '#lib/itemIcons.ts';
   import { tint } from '#lib/tint.ts';
   import ItemIcon from '#lib/ui/ItemIcon.svelte';
 
@@ -31,7 +32,7 @@
 >
   <span class="title">{item.title}</span>
   {#if secondLine}<span class="hint">{secondLine}</span>{/if}
-  <ItemIcon itemId={item.id} />
+  <ItemIcon icon={itemIcon(item)} />
   {#if added}<span class="badge" aria-hidden="true">✓</span>{/if}
 </button>
 

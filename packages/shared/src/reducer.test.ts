@@ -178,6 +178,26 @@ describe('item colours', () => {
   });
 });
 
+describe('item icons', () => {
+  const danish = 'bakery.pastry.danish';
+  const setIcon = (wall: number, icon: string) =>
+    ev(wall, { type: 'item.updated', itemId: danish, payload: { icon } });
+  const iconOf = (events: GrocryEvent[], id = danish) => reduce(events, seed).items.get(id)?.icon;
+
+  it('is unset until chosen, then last writer wins', () => {
+    expect(iconOf([])).toBeUndefined();
+    expect(iconOf([setIcon(2, '1F36A'), setIcon(1, '1F950')])).toBe('1F36A');
+    expect(iconOf([setIcon(1, '1F950'), setIcon(2, '')])).toBe('');
+  });
+
+  it('takes an icon when an item is created', () => {
+    const payload = { title: 'Oatly', path: ['dairy', 'milk'], icon: '1F95B' };
+    expect(iconOf([ev(1, { type: 'item.created', itemId: 'custom.1', payload })], 'custom.1')).toBe(
+      '1F95B',
+    );
+  });
+});
+
 describe('shopping list', () => {
   it('removes checked items from the list but keeps them in the catalogue', () => {
     const s = reduce([add(1, 'bakery.pastry.danish'), check(2, 'bakery.pastry.danish')], seed);

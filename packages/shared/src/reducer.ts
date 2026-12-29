@@ -18,6 +18,8 @@ export interface CatalogueItem {
   path: readonly [string, string];
   /** One colour or two for a gradient; when empty the UI uses the category colour. */
   colors: readonly string[];
+  /** Chosen icon code; empty for none, undefined for the app's default. */
+  icon?: string;
   source: 'seed' | 'custom';
   deleted: boolean;
 }
@@ -84,12 +86,14 @@ function apply(state: State, e: GrocryEvent): void {
   switch (e.type) {
     case 'item.created': {
       const existing = state.items.get(e.itemId);
+      const icon = e.payload.icon ?? existing?.icon;
       state.items.set(e.itemId, {
         id: e.itemId,
         title: e.payload.title,
         hint: e.payload.hint ?? '',
         path: e.payload.path,
         colors: e.payload.colors ?? existing?.colors ?? [],
+        ...(icon !== undefined ? { icon } : {}),
         source: existing?.source ?? 'custom',
         deleted: false,
       });
@@ -98,11 +102,12 @@ function apply(state: State, e: GrocryEvent): void {
     case 'item.updated': {
       const item = state.items.get(e.itemId);
       if (!item) return;
-      const { title, hint, path, colors } = e.payload;
+      const { title, hint, path, colors, icon } = e.payload;
       if (title !== undefined) item.title = title;
       if (hint !== undefined) item.hint = hint;
       if (path !== undefined) item.path = path;
       if (colors !== undefined) item.colors = colors;
+      if (icon !== undefined) item.icon = icon;
       return;
     }
     case 'item.deleted': {

@@ -4,6 +4,7 @@
   import { getGrocry } from '#lib/data/index.ts';
   import Breadcrumb from '#lib/ui/Breadcrumb.svelte';
   import ItemIcon from '#lib/ui/ItemIcon.svelte';
+  import { itemIcon } from '#lib/itemIcons.ts';
   import { tint } from '#lib/tint.ts';
 
   const { state: appState, actions } = getGrocry();
@@ -39,7 +40,7 @@
               <span class="title">{entry.item.title}</span>
               {#if entry.item.hint}<span class="hint">{entry.item.hint}</span>{/if}
             </span>
-            <ItemIcon itemId={entry.itemId} />
+            <ItemIcon icon={itemIcon(entry.item)} />
           </button>
         </li>
       {/each}

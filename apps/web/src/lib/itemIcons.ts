@@ -1,9 +1,11 @@
+import { findIcon } from './iconCatalogue.js';
+
 /**
- * Outline icons for seed items, from OpenMoji (CC BY-SA 4.0).
+ * Default outline icons for seed items, from OpenMoji (CC BY-SA 4.0).
  *
  * Keys are OpenMoji hex codes, matching `static/item-icons/<code>.svg`; values
  * are the seed item IDs that share the icon. Items without a good match are
- * left out on purpose and stay text-only, as do custom items.
+ * left out on purpose and stay text-only. Users can override the default.
  */
 export const iconItems: Readonly<Record<string, readonly string[]>> = {
   // Fruit & veg
@@ -221,7 +223,16 @@ const iconByItem: ReadonlyMap<string, string> = new Map(
   Object.entries(iconItems).flatMap(([icon, ids]) => ids.map((id) => [id, icon] as const)),
 );
 
-/** OpenMoji code for an item, or undefined when it should stay text-only. */
-export function itemIcon(itemId: string): string | undefined {
+/** Default icon of a seed item. */
+export function defaultIcon(itemId: string): string | undefined {
   return iconByItem.get(itemId);
+}
+
+/**
+ * Icon to show for an item: the user's choice, else the default. Undefined when
+ * there is none, or when a newer version chose an icon this one doesn't have.
+ */
+export function itemIcon(item: { id: string; icon?: string }): string | undefined {
+  const code = item.icon ?? defaultIcon(item.id);
+  return code && findIcon(code) ? code : undefined;
 }

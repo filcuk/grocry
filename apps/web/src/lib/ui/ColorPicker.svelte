@@ -1,12 +1,14 @@
 <script lang="ts">
   import { colorName, palette } from '#lib/palette.ts';
   import { tint } from '#lib/tint.ts';
+  import ItemIcon from './ItemIcon.svelte';
 
   let {
     colors = $bindable(),
     fallback,
     original = [],
     title,
+    icon,
   }: {
     /** One colour, two for a gradient, or none to use the category colour. */
     colors: string[];
@@ -16,6 +18,8 @@
     original?: readonly string[];
     /** Item name for the preview. */
     title: string;
+    /** Icon for the preview. */
+    icon?: string | undefined;
   } = $props();
 
   /** Which colour the palette is editing; the palette is closed when null. */
@@ -48,8 +52,11 @@
 <fieldset>
   <legend>Colour</legend>
   <div class="preview tinted" style={tint(colors.length > 0 ? colors : [fallback])}>
-    {title || 'Preview'}
-    {#if colors.length === 0}<small>Category colour</small>{/if}
+    <span>
+      {title || 'Preview'}
+      {#if colors.length === 0}<small>Category colour</small>{/if}
+    </span>
+    <ItemIcon {icon} />
   </div>
 
   <div class="slots">
@@ -111,13 +118,16 @@
   }
 
   .preview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
     min-height: 64px;
     padding: 10px 14px;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     font-weight: 600;
     overflow-wrap: anywhere;
-    align-content: center;
   }
 
   .slots {

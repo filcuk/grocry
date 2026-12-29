@@ -3,6 +3,7 @@
   import { DEFAULT_LIST_ID, completedItems, itemColors } from '@grocry/shared';
   import { resolve } from '$app/paths';
   import { getGrocry } from '#lib/data/index.ts';
+  import { itemIcon } from '#lib/itemIcons.ts';
   import { RecentChecks } from '#lib/recentChecks.ts';
   import { tint } from '#lib/tint.ts';
   import ItemIcon from '#lib/ui/ItemIcon.svelte';
@@ -48,7 +49,7 @@
                   {#if row.item.hint}<span class="hint">{row.item.hint}</span>{/if}
                 </span>
                 {#if row.checked}<span class="undo" aria-hidden="true">Undo</span>{/if}
-                <ItemIcon itemId={row.itemId} />
+                <ItemIcon icon={itemIcon(row.item)} />
               </button>
             </li>
           {/each}
