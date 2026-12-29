@@ -1,5 +1,8 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
+  import { flip } from 'svelte/animate';
+  import { prefersReducedMotion } from 'svelte/motion';
+  import { fade, fly } from 'svelte/transition';
   import { itemColors } from '@grocry/shared';
   import { resolve } from '$app/paths';
   import { getGrocry } from '#lib/data/index.ts';
@@ -15,6 +18,10 @@
   const { held } = recent;
   onDestroy(() => recent.destroy());
 
+  // Rows leave to the right, then the others close the gap.
+  const duration = $derived(prefersReducedMotion.current ? 0 : 300);
+  const slide = $derived({ x: '100%', duration });
+
   const groups = $derived(groupedList($appState, $held));
 </script>
 
@@ -23,45 +30,52 @@
 <main class="page">
   <h1 class="visually-hidden">Shopping list</h1>
   {#if groups.length === 0}
-    <div class="empty">
+    <div class="empty" in:fade={{ delay: duration, duration }}>
       <p>Your list is empty.</p>
       <a class="btn primary" href={resolve('/add')}>Add items</a>
     </div>
-  {:else}
-    {#each groups as group (group.category?.id ?? 'other')}
-      <section>
-        <h2>{group.category?.title ?? 'Other'}</h2>
-        <ul>
-          {#each group.rows as row (row.itemId)}
-            <li>
-              <button
-                type="button"
-                class={['row', 'tinted', { checked: row.checked }]}
-                style={tint(itemColors(row.item))}
-                aria-label={row.checked
-                  ? `Undo: put ${row.item.title} back`
-                  : `Check off ${row.item.title}`}
-                onclick={() => (row.checked ? recent.undo(row.itemId) : recent.check(row))}
-              >
-                <span class="tick" aria-hidden="true">{row.checked ? '✓' : ''}</span>
-                <span class="text">
-                  <span class="title">{row.item.title}</span>
-                  {#if row.item.hint}<span class="hint">{row.item.hint}</span>{/if}
-                </span>
-                {#if row.checked}<span class="undo" aria-hidden="true">Undo</span>{/if}
-                <ItemIcon icon={itemIcon(row.item)} />
-              </button>
-            </li>
-          {/each}
-        </ul>
-      </section>
-    {/each}
   {/if}
+  <!-- Not in an else block: the last item would then vanish without its transition. -->
+  {#each groups as group (group.category?.id ?? 'other')}
+    <section out:fly={slide} animate:flip={{ duration }}>
+      <h2>{group.category?.title ?? 'Other'}</h2>
+      <ul>
+        {#each group.rows as row (row.itemId)}
+          <li out:fly={slide} animate:flip={{ duration }}>
+            <button
+              type="button"
+              class={['row', 'tinted', { checked: row.checked }]}
+              style={tint(itemColors(row.item))}
+              aria-label={row.checked
+                ? `Undo: put ${row.item.title} back`
+                : `Check off ${row.item.title}`}
+              onclick={() => (row.checked ? recent.undo(row.itemId) : recent.check(row))}
+            >
+              <span class="tick" aria-hidden="true">{row.checked ? '✓' : ''}</span>
+              <span class="text">
+                <span class="title">{row.item.title}</span>
+                {#if row.item.hint}<span class="hint">{row.item.hint}</span>{/if}
+              </span>
+              {#if row.checked}<span class="undo" aria-hidden="true">Undo</span>{/if}
+              <ItemIcon icon={itemIcon(row.item)} />
+            </button>
+          </li>
+        {/each}
+      </ul>
+    </section>
+  {/each}
 </main>
 
 <BottomBar links={['completed', 'add']} />
 
 <style>
+  /* Rows slide out past the edge. They are positioned absolutely while leaving, so
+     they are only clipped if the page is their containing block. */
+  .page {
+    position: relative;
+    overflow-x: clip;
+  }
+
   .empty {
     display: grid;
     justify-items: center;
