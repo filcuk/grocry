@@ -90,7 +90,6 @@
     padding: 10px 16px;
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    background: var(--surface);
     text-align: left;
   }
 
