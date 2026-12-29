@@ -45,6 +45,14 @@ All environment variables are listed with their defaults in `docker-compose.yml`
 > [!IMPORTANT]
 > Grocry has no login: anyone who can reach it can edit the list.
 
+### Behind Traefik
+
+[`docker-compose.traefik.yml`](docker-compose.traefik.yml) is an example that asks for a login everywhere except on `/share/*`, which is reserved for temporary lists shared by link. Adjust the host, network and middleware names, then start it with both files:
+
+```sh
+docker compose -f docker-compose.yml -f docker-compose.traefik.yml up -d
+```
+
 ### Using a bind mount
 
 If using bind mount, ensure the folder has permissions set for UID 1000:

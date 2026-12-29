@@ -54,6 +54,16 @@ Phase 1 trades efficiency for simplicity. The client re-reduces the whole log on
 
 There is no authentication or user model. Grocry trusts whoever can reach it and must sit behind an authenticating reverse proxy. `clientId` identifies a device, not a person. The server validates every event's shape but not intent.
 
+### Temporary shares
+
+A share is an empty list with the base seed, for people without a login. Whoever has the link can use it fully, until it expires or is deleted.
+
+- **Separate event logs:** each share has its own log in `share_events`, with seqs counting from 1. The main log goes to every client and accepts any write, so a share can't be a `listId` in it without exposing everything. Shares speak the same sync protocol under `/share/<id>/`, and the main log never contains their events.
+- **Paths decide access:** the proxy lets `/share/*` through without a login. Managing shares is under `/api/shares`, which stays protected.
+- **The link is the secret:** a random UUID. Unknown, expired and deleted shares all answer 404.
+- **Permanent removal:** a share stops working the moment it expires, and is deleted within a minute (`secure_delete`, then the write-ahead log is truncated). Backups are up to the owner.
+- **Limits:** guests are untrusted, so shares have caps on their number, events, event size, connections and message rate (`SHARE_LIMITS`). Limiting requests per address is left to the proxy, which knows the real one.
+
 ## Frontend (GRCY-12, 13, 14, 18)
 
 - **Rendering:** a client-only SPA (`ssr = false`) that boots entirely from IndexedDB. The service worker precaches the app shell, and every page the browser loads falls back to it, except `/api`, `/ws` and `/healthz`. The worker takes over on the first visit, and the root layout loads the code of every screen at startup, so no screen depends on the network later.

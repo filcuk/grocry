@@ -1,0 +1,40 @@
+# Example: Grocry behind Traefik, with a login everywhere except on shared lists.
+# Needs Docker Compose 2.24 or later:
+# docker compose -f docker-compose.yml -f docker-compose.traefik.yml up -d
+#
+# Change to match your setup:
+# - `grocry.example.com`: your host name
+# - `reverse_proxy`: the network Traefik is on
+# - `https`: your entry point (assumed to have TLS configured)
+# - `auth@file`: your login middleware, e.g. for Authelia or Authentik
+services:
+  grocry:
+    # Only reachable through Traefik; a published port would skip the login.
+    ports: !reset []
+    networks:
+      - reverse_proxy
+    labels:
+      - 'traefik.enable=true'
+      - 'traefik.docker.network=reverse_proxy'
+      - 'traefik.http.services.grocry.loadbalancer.server.port=3000'
+
+      # The app: login required.
+      - 'traefik.http.routers.grocry.entrypoints=https'
+      - 'traefik.http.routers.grocry.rule=Host(`grocry.example.com`)'
+      - 'traefik.http.routers.grocry.middlewares=auth@file'
+      - 'traefik.http.routers.grocry.service=grocry'
+
+      # Shared lists: no login. Wins over the router above because its rule is longer.
+      # Keep the slash at the end, and don't open any other path.
+      - 'traefik.http.routers.grocry-share.entrypoints=https'
+      - 'traefik.http.routers.grocry-share.rule=Host(`grocry.example.com`) && PathPrefix(`/share/`)'
+      - 'traefik.http.routers.grocry-share.middlewares=grocry-share-limit'
+      - 'traefik.http.routers.grocry-share.service=grocry'
+
+      # Requests per second from one address. The burst leaves room for loading the page.
+      - 'traefik.http.middlewares.grocry-share-limit.ratelimit.average=50'
+      - 'traefik.http.middlewares.grocry-share-limit.ratelimit.burst=500'
+
+networks:
+  reverse_proxy:
+    external: true

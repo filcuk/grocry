@@ -16,6 +16,12 @@
 - [x] GRCY-30 Undo check-off: tap the ticked item within 3 seconds, or tap the item in **Completed** to put it back on the list.
 - [ ] GRCY-31 Manual reordering and shop-aisle ordering. Today the list is grouped by category in catalogue order.
 
+## Temporary shares
+
+- [x] Server: separate event logs, expiry, limits and a Traefik example.
+- [ ] Guest page under `/share/<id>`, including its assets, so the proxy bypass covers everything.
+- [ ] Creating, sharing and deleting shares in the app.
+
 ## Postponed from phase 1
 
 - [x] CI pipeline (lint, typecheck, test, format check, build, Docker image), and a release workflow. See [DEVELOPMENT.md](DEVELOPMENT.md#cicd).
