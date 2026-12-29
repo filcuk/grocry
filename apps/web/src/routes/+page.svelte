@@ -7,7 +7,7 @@
   import { resolve } from '$app/paths';
   import { getGrocry } from '#lib/data/index.ts';
   import { itemIcon } from '#lib/itemIcons.ts';
-  import { RecentChecks } from '#lib/recentChecks.ts';
+  import { RecentChecks, UNDO_MS } from '#lib/recentChecks.ts';
   import { tint } from '#lib/tint.ts';
   import BottomBar from '#lib/ui/BottomBar.svelte';
   import ItemIcon from '#lib/ui/ItemIcon.svelte';
@@ -27,7 +27,7 @@
 
 <svelte:head><title>Shopping list · Grocry</title></svelte:head>
 
-<main class="page">
+<main class="page" style="--undo-time: {UNDO_MS}ms">
   <h1 class="visually-hidden">Shopping list</h1>
   {#if groups.length === 0}
     <div class="empty" in:fade={{ delay: duration, duration }}>
@@ -101,6 +101,9 @@
   }
 
   .row {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: flex;
     align-items: center;
     gap: 14px;
@@ -114,6 +117,24 @@
 
   .row:active {
     background: var(--border);
+  }
+
+  /* Time left to undo: drains to the left, behind the row's content. */
+  .checked::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: var(--accent);
+    opacity: 0.3;
+    transform-origin: left;
+    animation: drain var(--undo-time) linear forwards;
+  }
+
+  @keyframes drain {
+    to {
+      transform: scaleX(0);
+    }
   }
 
   .tick {
@@ -148,7 +169,7 @@
 
   .checked .title {
     text-decoration: line-through;
-    text-decoration-color: var(--muted);
+    text-decoration-thickness: 2px;
   }
 
   .undo {

@@ -1,4 +1,7 @@
 <script lang="ts">
+  import { flip } from 'svelte/animate';
+  import { prefersReducedMotion } from 'svelte/motion';
+  import { fade, fly } from 'svelte/transition';
   import { DEFAULT_LIST_ID, completedItems, itemColors } from '@grocry/shared';
   import { resolve } from '$app/paths';
   import { getGrocry } from '#lib/data/index.ts';
@@ -12,6 +15,10 @@
   const { state: appState, actions } = getGrocry();
   const entries = $derived(completedItems($appState, DEFAULT_LIST_ID));
 
+  // The mirror image of checking off: rows leave to the left, back to the list.
+  const duration = $derived(prefersReducedMotion.current ? 0 : 300);
+  const slide = $derived({ x: '-100%', duration });
+
   let confirmingClear = $state(false);
 </script>
 
@@ -21,29 +28,32 @@
   <Breadcrumb crumbs={[{ label: 'List', href: resolve('/') }, { label: 'Completed' }]} />
 
   {#if entries.length === 0}
-    <p class="empty">Nothing checked off yet.</p>
+    <p class="empty" in:fade={{ delay: duration, duration }}>Nothing checked off yet.</p>
   {:else}
     <p class="help">Tap an item to put it back on the list.</p>
-    <ul>
-      {#each entries as entry (entry.itemId)}
-        <li>
-          <button
-            type="button"
-            class="row tinted"
-            style={tint(itemColors(entry.item))}
-            aria-label="Add {entry.item.title} back to the list"
-            onclick={() => actions.addToList(entry.itemId)}
-          >
-            <span class="tick" aria-hidden="true">✓</span>
-            <span class="text">
-              <span class="title">{entry.item.title}</span>
-              {#if entry.item.hint}<span class="hint">{entry.item.hint}</span>{/if}
-            </span>
-            <ItemIcon icon={itemIcon(entry.item)} />
-          </button>
-        </li>
-      {/each}
-    </ul>
+  {/if}
+  <!-- Not in the else block: the last item would then vanish without its transition. -->
+  <ul>
+    {#each entries as entry (entry.itemId)}
+      <li out:fly={slide} animate:flip={{ duration }}>
+        <button
+          type="button"
+          class="row tinted"
+          style={tint(itemColors(entry.item))}
+          aria-label="Add {entry.item.title} back to the list"
+          onclick={() => actions.addToList(entry.itemId)}
+        >
+          <span class="tick" aria-hidden="true">✓</span>
+          <span class="text">
+            <span class="title">{entry.item.title}</span>
+            {#if entry.item.hint}<span class="hint">{entry.item.hint}</span>{/if}
+          </span>
+          <ItemIcon icon={itemIcon(entry.item)} />
+        </button>
+      </li>
+    {/each}
+  </ul>
+  {#if entries.length > 0}
     <button class="btn danger clear" type="button" onclick={() => (confirmingClear = true)}>
       Clear history
     </button>
@@ -62,6 +72,12 @@
 <BottomBar links={['add', 'done']} />
 
 <style>
+  /* Clips leaving rows, as on the list screen. */
+  .page {
+    position: relative;
+    overflow-x: clip;
+  }
+
   .empty {
     margin-top: 25vh;
     text-align: center;
@@ -116,7 +132,7 @@
     font-size: 1.1rem;
     overflow-wrap: anywhere;
     text-decoration: line-through;
-    text-decoration-color: var(--muted);
+    text-decoration-thickness: 2px;
   }
 
   .hint {
