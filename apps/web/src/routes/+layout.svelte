@@ -2,6 +2,7 @@
   import '../app.css';
   import { resolve } from '$app/paths';
   import { getGrocry } from '#lib/data/index.ts';
+  import UpdateBanner from '#lib/ui/UpdateBanner.svelte';
   import { KeepScreenOn } from '#lib/wakeLock.svelte.ts';
 
   let { children } = $props();
@@ -39,6 +40,8 @@
 </header>
 
 {@render children()}
+
+<UpdateBanner />
 
 <style>
   header {
