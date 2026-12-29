@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_LIST_ID, type GrocryEvent } from './events.js';
 import { encodeHlc } from './hlc.js';
-import { activeItems, listItems, mergeEvents, reduce, type SeedItem } from './reducer.js';
+import {
+  activeItems,
+  completedItems,
+  listItems,
+  mergeEvents,
+  reduce,
+  type SeedItem,
+} from './reducer.js';
 
 const seed: SeedItem[] = [
   { id: 'bakery.pastry.danish', title: 'Danish', path: ['bakery', 'pastry'] },
@@ -9,7 +16,7 @@ const seed: SeedItem[] = [
 ];
 
 let n = 0;
-type Body = Pick<GrocryEvent, 'type' | 'itemId' | 'payload'>;
+type Body = { type: GrocryEvent['type']; itemId?: string; payload: object };
 function ev(wall: number, body: Body, node = 'a'): GrocryEvent {
   n++;
   return {
@@ -25,6 +32,12 @@ const add = (wall: number, itemId: string, node?: string) =>
   ev(wall, { type: 'list.item_added', itemId, payload: {} }, node);
 const check = (wall: number, itemId: string, node?: string) =>
   ev(wall, { type: 'list.item_checked', itemId, payload: {} }, node);
+const remove = (wall: number, itemId: string, node?: string) =>
+  ev(wall, { type: 'list.item_removed', itemId, payload: {} }, node);
+const clearHistory = (wall: number, node?: string) =>
+  ev(wall, { type: 'list.history_cleared', payload: {} }, node);
+const completed = (events: GrocryEvent[]) =>
+  completedItems(reduce(events, seed), DEFAULT_LIST_ID).map((c) => c.itemId);
 
 function snapshot(events: GrocryEvent[]) {
   const s = reduce(events, seed);
@@ -187,5 +200,76 @@ describe('shopping list', () => {
       seed,
     );
     expect(listItems(s, DEFAULT_LIST_ID)).toEqual([]);
+  });
+});
+
+describe('completed items', () => {
+  const danish = 'bakery.pastry.danish';
+  const sardines = 'tins.fish.sardines';
+
+  it('lists checked-off items, most recent first', () => {
+    const events = [add(1, danish), add(2, sardines), check(3, danish), check(4, sardines)];
+    expect(completed(events)).toEqual([sardines, danish]);
+    const [first] = completedItems(reduce(events, seed), DEFAULT_LIST_ID);
+    expect(first).toMatchObject({ itemId: sardines, item: { title: 'Sardines' } });
+  });
+
+  it('drops an item once it is added back', () => {
+    expect(completed([add(1, danish), check(2, danish), add(3, danish)])).toEqual([]);
+  });
+
+  it('uses the latest check-off after re-adding', () => {
+    const events = [
+      add(1, danish),
+      check(2, danish),
+      add(3, sardines),
+      check(4, sardines),
+      add(5, danish),
+      check(6, danish),
+    ];
+    expect(completed(events)).toEqual([danish, sardines]);
+  });
+
+  it('ignores items removed without checking, and checks of items not on the list', () => {
+    expect(completed([add(1, danish), remove(2, danish), check(3, sardines)])).toEqual([]);
+  });
+
+  it('clears history up to the clear event only', () => {
+    const events = [
+      add(1, danish),
+      check(2, danish),
+      clearHistory(3),
+      add(4, sardines),
+      check(5, sardines),
+    ];
+    expect(completed(events)).toEqual([sardines]);
+  });
+
+  it('applies a later clear even if a check-off arrives late (offline device)', () => {
+    const offlineCheck = check(2, danish, 'b');
+    const events = [add(1, danish), clearHistory(3)];
+    expect(completed([...events, offlineCheck])).toEqual([]);
+    expect(completed([offlineCheck, ...events])).toEqual([]);
+  });
+
+  it('hides deleted items', () => {
+    const events = [
+      add(1, danish),
+      check(2, danish),
+      ev(3, { type: 'item.deleted', itemId: danish, payload: {} }),
+    ];
+    expect(completed(events)).toEqual([]);
+  });
+
+  it('is independent of input order', () => {
+    const events = [
+      add(1, danish),
+      add(2, sardines),
+      check(3, danish),
+      clearHistory(4),
+      check(5, sardines),
+    ];
+    const expected = completed(events);
+    for (const p of permutations(events)) expect(completed(p)).toEqual(expected);
   });
 });

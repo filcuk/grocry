@@ -13,7 +13,7 @@
 - [x] GRCY-27 Search and quick add: search box on the add screen, plus "Create …" from a search.
 - [ ] GRCY-28 Quantities and notes per list entry. The `list.*` payloads are empty and strict today, so this needs a schema change.
 - [ ] GRCY-29 Snapshots and compaction of the event log. This also fixes the full re-reduce on every change.
-- [ ] GRCY-30 Undo check-off.
+- [x] GRCY-30 Undo check-off: tap the item in **Completed** to put it back on the list.
 - [ ] GRCY-31 Manual reordering and shop-aisle ordering. Today the list is grouped by category in catalogue order.
 
 ## Postponed from phase 1

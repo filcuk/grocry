@@ -15,6 +15,7 @@ Grocry is a self-hosted web app (PWA) you install to your phone's home screen. I
 - **Search**: on the add screen, tap the search box and type. Tap results to add them, or **Create …** to make a new item with that name. The keyboard only opens when you tap the box.
 - **Your own items**: use **New item…** at the end of any subcategory. To rename, move or delete an item, tap **Edit** at the bottom of the screen, then tap the item. Built-in items can be edited too.
 - **Keep screen on**: the header button stops the screen turning off while you shop. It is highlighted when active.
+- **Completed**: from the list, tap **Completed** to see what you've checked off, most recent first. Tap an item to put it back on the list. **Clear history** at the bottom empties this view for everyone sharing the list; items stay in the catalogue.
 - **Status**: the header shows _Synced_, _Connecting…_ or _Offline · N unsent_.
 
 ## Running it

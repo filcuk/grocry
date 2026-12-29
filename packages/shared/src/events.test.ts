@@ -10,6 +10,8 @@ const base = {
   clientId: 'client-a',
 };
 
+const listOnly = { id: base.id, listId: base.listId, ts: base.ts, clientId: base.clientId };
+
 describe('event schema', () => {
   it('accepts every phase-1 event type', () => {
     const events = [
@@ -19,8 +21,21 @@ describe('event schema', () => {
       { ...base, type: 'list.item_added', payload: {} },
       { ...base, type: 'list.item_checked', payload: {} },
       { ...base, type: 'list.item_removed', payload: {} },
+      { ...base, type: 'list.history_cleared', payload: {} },
     ];
     for (const e of events) expect(parseEvent(e).type).toBe(e.type);
+  });
+
+  it('accepts list-level events without an itemId', () => {
+    expect(
+      parseEvent({ ...listOnly, type: 'list.history_cleared', payload: {} }),
+    ).not.toHaveProperty('itemId');
+  });
+
+  it('requires an itemId on item events', () => {
+    expect(safeParseEvent({ ...listOnly, type: 'list.item_added', payload: {} }).success).toBe(
+      false,
+    );
   });
 
   it('trims item titles', () => {

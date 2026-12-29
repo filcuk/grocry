@@ -4,13 +4,16 @@ import { HLC_PATTERN } from './hlc.js';
 /** The only list in phase 1 (GRCY-06). */
 export const DEFAULT_LIST_ID = 'default';
 
-const base = {
+/** Fields on every event. */
+const listBase = {
   id: z.uuid(),
   listId: z.string().min(1),
-  itemId: z.string().min(1),
   ts: z.string().regex(HLC_PATTERN, 'Invalid HLC timestamp'),
   clientId: z.string().min(1),
 };
+
+/** Fields on events about one item. List-level events have no `itemId`. */
+const base = { ...listBase, itemId: z.string().min(1) };
 
 const empty = z.object({}).strict();
 
@@ -62,6 +65,13 @@ export const listItemRemoved = z.object({
   payload: empty,
 });
 
+/** Hides earlier check-offs from the completed view; the log keeps them. */
+export const listHistoryCleared = z.object({
+  ...listBase,
+  type: z.literal('list.history_cleared'),
+  payload: empty,
+});
+
 export const grocryEvent = z.discriminatedUnion('type', [
   itemCreated,
   itemUpdated,
@@ -69,11 +79,16 @@ export const grocryEvent = z.discriminatedUnion('type', [
   listItemAdded,
   listItemChecked,
   listItemRemoved,
+  listHistoryCleared,
 ]);
 
 export type GrocryEvent = z.infer<typeof grocryEvent>;
 export type GrocryEventType = GrocryEvent['type'];
 export type EventOf<T extends GrocryEventType> = Extract<GrocryEvent, { type: T }>;
+/** Event types that target one item (and carry `itemId`). */
+export type ItemEventType = Extract<GrocryEvent, { itemId: string }>['type'];
+/** Event types that target a whole list (no `itemId`). */
+export type ListEventType = Exclude<GrocryEventType, ItemEventType>;
 
 export function parseEvent(input: unknown): GrocryEvent {
   return grocryEvent.parse(input);

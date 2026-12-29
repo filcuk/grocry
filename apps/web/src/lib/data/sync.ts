@@ -6,7 +6,8 @@ import {
   type EventOf,
   type EventsPage,
   type GrocryEvent,
-  type GrocryEventType,
+  type ItemEventType,
+  type ListEventType,
   type ServerMessage,
   type StoredEvent,
 } from '@grocry/shared';
@@ -79,19 +80,35 @@ export class SyncClient {
     return new SyncClient(options, clientId, await db.getMeta<string>('hlc'));
   }
 
-  /** Record a local change and push it when connected. */
-  async emit<T extends GrocryEventType>(
+  /** Record a change to one item and push it when connected. */
+  emit<T extends ItemEventType>(
     type: T,
     itemId: string,
     payload: EventOf<T>['payload'],
     listId: string = DEFAULT_LIST_ID,
-  ): Promise<GrocryEvent> {
+  ): Promise<EventOf<T>> {
+    // `record` validates with zod, so the event matches `type`.
+    return this.record({ type, listId, itemId, payload }) as Promise<EventOf<T>>;
+  }
+
+  /** Record a change to a whole list (no item) and push it when connected. */
+  emitListEvent<T extends ListEventType>(
+    type: T,
+    payload: EventOf<T>['payload'],
+    listId: string = DEFAULT_LIST_ID,
+  ): Promise<EventOf<T>> {
+    return this.record({ type, listId, payload }) as Promise<EventOf<T>>;
+  }
+
+  private async record(fields: {
+    type: string;
+    listId: string;
+    itemId?: string;
+    payload: unknown;
+  }): Promise<GrocryEvent> {
     const event = grocryEvent.parse({
       id: crypto.randomUUID(),
-      type,
-      listId,
-      itemId,
-      payload,
+      ...fields,
       ts: this.clock.now(),
       clientId: this.clientId,
     });

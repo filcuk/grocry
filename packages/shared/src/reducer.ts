@@ -32,6 +32,11 @@ export interface State {
   items: Map<string, CatalogueItem>;
   /** listId -> itemId -> entry. Only items currently on the list are present. */
   lists: Map<string, Map<string, ListEntry>>;
+  /**
+   * listId -> itemId -> HLC timestamp of the check-off. Holds items checked off
+   * and not re-added since, back to the last `list.history_cleared`.
+   */
+  checked: Map<string, Map<string, string>>;
 }
 
 /** Order used by the reducer: by HLC timestamp, then event id. */
@@ -61,7 +66,7 @@ export function initialState(seed: readonly SeedItem[] = []): State {
       deleted: false,
     });
   }
-  return { items, lists: new Map() };
+  return { items, lists: new Map(), checked: new Map() };
 }
 
 /**
@@ -105,24 +110,33 @@ function apply(state: State, e: GrocryEvent): void {
       return;
     }
     case 'list.item_added': {
-      const list = listOf(state, e.listId);
+      const list = mapOf(state.lists, e.listId);
       if (!list.has(e.itemId)) list.set(e.itemId, { itemId: e.itemId, addedAt: e.ts });
+      state.checked.get(e.listId)?.delete(e.itemId);
       return;
     }
     case 'list.item_checked':
+      // Only a check that takes an item off the list counts as completing it.
+      if (state.lists.get(e.listId)?.delete(e.itemId)) {
+        mapOf(state.checked, e.listId).set(e.itemId, e.ts);
+      }
+      return;
     case 'list.item_removed':
       state.lists.get(e.listId)?.delete(e.itemId);
+      return;
+    case 'list.history_cleared':
+      state.checked.get(e.listId)?.clear();
       return;
   }
 }
 
-function listOf(state: State, listId: string): Map<string, ListEntry> {
-  let list = state.lists.get(listId);
-  if (!list) {
-    list = new Map();
-    state.lists.set(listId, list);
+function mapOf<V>(maps: Map<string, Map<string, V>>, listId: string): Map<string, V> {
+  let map = maps.get(listId);
+  if (!map) {
+    map = new Map();
+    maps.set(listId, map);
   }
-  return list;
+  return map;
 }
 
 /** Items currently on a list, oldest first. Deleted or unknown items are hidden. */
@@ -136,6 +150,33 @@ export function listItems(state: State, listId: string): (ListEntry & { item: Ca
   }
   return out.sort((a, b) =>
     a.addedAt !== b.addedAt ? (a.addedAt < b.addedAt ? -1 : 1) : a.itemId < b.itemId ? -1 : 1,
+  );
+}
+
+export interface CompletedEntry {
+  itemId: string;
+  /** HLC timestamp of the check-off. */
+  checkedAt: string;
+  item: CatalogueItem;
+}
+
+/** Checked-off items not back on the list, most recent first. Deleted items are hidden. */
+export function completedItems(state: State, listId: string): CompletedEntry[] {
+  const checked = state.checked.get(listId);
+  if (!checked) return [];
+  const out: CompletedEntry[] = [];
+  for (const [itemId, checkedAt] of checked) {
+    const item = state.items.get(itemId);
+    if (item && !item.deleted) out.push({ itemId, checkedAt, item });
+  }
+  return out.sort((a, b) =>
+    a.checkedAt !== b.checkedAt
+      ? a.checkedAt > b.checkedAt
+        ? -1
+        : 1
+      : a.itemId < b.itemId
+        ? -1
+        : 1,
   );
 }
 

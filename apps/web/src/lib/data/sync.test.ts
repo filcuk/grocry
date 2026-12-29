@@ -1,6 +1,13 @@
 import { buildApp } from '@grocry/server/app';
 import { openEventStore, type EventStore } from '@grocry/server/db';
-import { DEFAULT_LIST_ID, listItems, reduce, seedItems, type State } from '@grocry/shared';
+import {
+  DEFAULT_LIST_ID,
+  completedItems,
+  listItems,
+  reduce,
+  seedItems,
+  type State,
+} from '@grocry/shared';
 import { get } from 'svelte/store';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createActions } from './actions.js';
@@ -134,6 +141,25 @@ describe('SyncClient', () => {
     await until(async () => (await b.db.events.count()) === 1, 5000);
     expect(a.statuses).toContain('connecting');
     expect(await a.sync.pendingCount()).toBe(0);
+  });
+
+  it('syncs check-offs and history clears to other devices', async () => {
+    const a = await newClient();
+    const b = await newClient();
+    await until(() => a.sync.status === 'online' && b.sync.status === 'online');
+    const completedOnB = async () =>
+      completedItems(await localState(b.db), DEFAULT_LIST_ID).map((c) => c.itemId);
+
+    await a.actions.addToList('bakery.pastry.danish');
+    await a.actions.checkOff('bakery.pastry.danish');
+    await until(async () => (await completedOnB()).length === 1);
+
+    const cleared = await b.actions.clearHistory();
+    expect(cleared).not.toHaveProperty('itemId');
+    await until(async () => (await a.db.events.get(cleared.id)) !== undefined);
+    expect(completedItems(await localState(a.db), DEFAULT_LIST_ID)).toEqual([]);
+    expect(await completedOnB()).toEqual([]);
+    expect(store.since(0, 10).at(-1)?.event.type).toBe('list.history_cleared');
   });
 
   it('drops events the server rejects', async () => {

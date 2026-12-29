@@ -1,21 +1,23 @@
-import { isValidPath, type EventOf, type GrocryEvent, type GrocryEventType } from '@grocry/shared';
+import { isValidPath, type EventOf, type ItemEventType } from '@grocry/shared';
 import type { SyncClient } from './sync.js';
 
 type ItemCreatedPayload = EventOf<'item.created'>['payload'];
 type ItemUpdatedPayload = EventOf<'item.updated'>['payload'];
 
 export interface Actions {
-  addToList(itemId: string): Promise<GrocryEvent>;
-  checkOff(itemId: string): Promise<GrocryEvent>;
-  removeFromList(itemId: string): Promise<GrocryEvent>;
-  createItem(item: ItemCreatedPayload): Promise<GrocryEvent>;
-  updateItem(itemId: string, patch: ItemUpdatedPayload): Promise<GrocryEvent>;
-  deleteItem(itemId: string): Promise<GrocryEvent>;
+  addToList(itemId: string): Promise<EventOf<'list.item_added'>>;
+  checkOff(itemId: string): Promise<EventOf<'list.item_checked'>>;
+  removeFromList(itemId: string): Promise<EventOf<'list.item_removed'>>;
+  createItem(item: ItemCreatedPayload): Promise<EventOf<'item.created'>>;
+  updateItem(itemId: string, patch: ItemUpdatedPayload): Promise<EventOf<'item.updated'>>;
+  deleteItem(itemId: string): Promise<EventOf<'item.deleted'>>;
+  /** Empty the completed view; the event log keeps the history. */
+  clearHistory(): Promise<EventOf<'list.history_cleared'>>;
 }
 
 /** User-level operations. All of them validate and fail with a rejected promise. */
 export function createActions(client: SyncClient | Promise<SyncClient>): Actions {
-  const emit = async <T extends GrocryEventType>(
+  const emit = async <T extends ItemEventType>(
     type: T,
     itemId: string,
     payload: EventOf<T>['payload'],
@@ -38,5 +40,6 @@ export function createActions(client: SyncClient | Promise<SyncClient>): Actions
       return emit('item.updated', itemId, patch);
     },
     deleteItem: (itemId) => emit('item.deleted', itemId, {}),
+    clearHistory: async () => (await client).emitListEvent('list.history_cleared', {}),
   };
 }
