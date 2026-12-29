@@ -190,6 +190,16 @@ describe('sync between two WebSocket clients', () => {
     a.close();
   });
 
+  it('answers pings from one client only to that client', async () => {
+    const [a, b] = [await TestClient.connect('a'), await TestClient.connect('b')];
+    a.send({ type: 'ping' });
+    await a.next((m) => m.type === 'pong');
+    expect(a.messages).toEqual([{ type: 'pong' }]);
+    expect(b.messages).toEqual([]);
+    a.close();
+    b.close();
+  });
+
   it('answers malformed messages with an error', async () => {
     const a = await TestClient.connect('alice');
     a.send('not json');

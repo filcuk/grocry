@@ -1,3 +1,4 @@
+import { connect, createServer, type Socket } from 'node:net';
 import { buildApp } from '@grocry/server/app';
 import { openEventStore, type EventStore } from '@grocry/server/db';
 import {
@@ -9,11 +10,11 @@ import {
   type State,
 } from '@grocry/shared';
 import { get } from 'svelte/store';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createActions } from './actions.js';
 import { GrocryDB } from './db.js';
 import { loadedStore, pendingStore, stateStore } from './store.js';
-import { SyncClient, type SyncStatus } from './sync.js';
+import { SyncClient, type SyncOptions, type SyncStatus } from './sync.js';
 
 type App = Awaited<ReturnType<typeof buildApp>>;
 
@@ -44,7 +45,7 @@ function newDb() {
   return new GrocryDB(`test-${crypto.randomUUID()}`);
 }
 
-async function newClient(db = newDb(), start = true) {
+async function newClient(db = newDb(), start = true, options: Partial<SyncOptions> = {}) {
   const statuses: SyncStatus[] = [];
   const sync = await SyncClient.create({
     db,
@@ -52,6 +53,7 @@ async function newClient(db = newDb(), start = true) {
     initialBackoffMs: 10,
     maxBackoffMs: 50,
     onStatus: (s) => statuses.push(s),
+    ...options,
   });
   clients.push(sync);
   if (start) sync.start();
@@ -183,6 +185,98 @@ describe('SyncClient', () => {
     );
     await expect(a.actions.updateItem('bakery.pastry.danish', { title: '' })).rejects.toThrow();
     expect(await a.db.events.count()).toBe(0);
+  });
+});
+
+describe('connection loss', () => {
+  /** Forwards to the server. While frozen, connections stay open but carry nothing. */
+  async function freezableProxy() {
+    const sockets = new Set<Socket>();
+    const proxy = { frozen: false, url: '', close: () => {} };
+    const track = (socket: Socket) => {
+      sockets.add(socket);
+      socket.on('error', () => {});
+    };
+    const server = createServer((inbound) => {
+      const outbound = connect(port, '127.0.0.1');
+      track(inbound);
+      track(outbound);
+      inbound.on('data', (chunk) => proxy.frozen || outbound.write(chunk));
+      outbound.on('data', (chunk) => proxy.frozen || inbound.write(chunk));
+      inbound.on('close', () => outbound.destroy());
+      outbound.on('close', () => inbound.destroy());
+    });
+    await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('No proxy port');
+    proxy.url = `http://127.0.0.1:${address.port}`;
+    proxy.close = () => {
+      for (const socket of sockets) socket.destroy();
+      server.close();
+    };
+    return proxy;
+  }
+
+  it('notices a connection that goes silent without closing, and recovers', async () => {
+    const proxy = await freezableProxy();
+    try {
+      const a = await newClient(undefined, true, {
+        baseUrl: proxy.url,
+        heartbeatMs: 30,
+        heartbeatTimeoutMs: 200,
+        connectTimeoutMs: 200,
+      });
+      await until(() => a.sync.status === 'online');
+
+      proxy.frozen = true;
+      await until(() => a.sync.status !== 'online');
+      await a.actions.addToList('bakery.pastry.danish');
+      // An attempt that never completes is given up as well.
+      const attempts = () => a.statuses.filter((s) => s === 'connecting').length;
+      const before = attempts();
+      await until(() => attempts() >= before + 2);
+      expect(await a.sync.pendingCount()).toBe(1);
+
+      proxy.frozen = false;
+      await until(async () => (await a.sync.pendingCount()) === 0);
+      expect(a.sync.status).toBe('online');
+      expect(store.lastSeq()).toBe(1);
+    } finally {
+      for (const c of clients) c.stop();
+      proxy.close();
+    }
+  });
+
+  it('stays connected while the server answers pings', async () => {
+    const a = await newClient(undefined, true, { heartbeatMs: 20, heartbeatTimeoutMs: 500 });
+    await until(() => a.sync.status === 'online');
+    await new Promise((r) => setTimeout(r, 800));
+    expect(a.statuses).toEqual(['connecting', 'online']);
+  });
+
+  it('goes offline on the browser event and syncs when back online', async () => {
+    const fakeWindow = new EventTarget();
+    vi.stubGlobal('window', fakeWindow);
+    vi.stubGlobal('document', new EventTarget());
+    try {
+      const a = await newClient(undefined, true, {
+        initialBackoffMs: 60_000,
+        maxBackoffMs: 60_000,
+      });
+      await until(() => a.sync.status === 'online');
+
+      fakeWindow.dispatchEvent(new Event('offline'));
+      expect(a.sync.status).toBe('offline');
+      await a.actions.addToList('bakery.pastry.danish');
+      expect(await a.sync.pendingCount()).toBe(1);
+
+      fakeWindow.dispatchEvent(new Event('online'));
+      await until(async () => (await a.sync.pendingCount()) === 0);
+      expect(store.lastSeq()).toBe(1);
+      a.sync.stop();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
 

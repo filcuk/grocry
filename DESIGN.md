@@ -42,6 +42,7 @@ Seed items are not events, which keeps the log small. Edits and deletions are or
 - **`lastSeq`:** only advances over contiguous seqs. A gap in broadcasts triggers a catch-up, so a dropped connection can never skip events.
 - **Rejected events:** dropped locally as well, so devices don't diverge.
 - **Reconnects:** jittered exponential backoff (1 s up to 30 s), plus an immediate retry when the browser comes back online or the tab becomes visible.
+- **Lost connections:** a dead network often leaves the socket open, so the client pings every 15 s and drops the connection if nothing comes back within 5 s. It also drops it at once on the browser's `offline` event. Retries continue while offline, because a server on the local network may still be reachable.
 
 Phase 1 trades efficiency for simplicity. The client re-reduces the whole log on every change, and the server keeps every event forever. Snapshots and compaction are deferred to GRCY-29.
 

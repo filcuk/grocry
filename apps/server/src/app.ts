@@ -91,6 +91,11 @@ export async function buildApp({
         return;
       }
 
+      if (message.data.type === 'ping') {
+        send(socket, { type: 'pong' });
+        return;
+      }
+
       const valid: GrocryEvent[] = [];
       const rejected: string[] = [];
       for (const candidate of message.data.events) {

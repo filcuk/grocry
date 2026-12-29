@@ -13,6 +13,8 @@ import type { GrocryEvent } from './events.js';
  *   every client (the sender included) as `events`.
  * - Events the server rejects come back in `reject` and should be dropped
  *   from the outbox.
+ * - Client sends `ping` to check the connection is alive and the server
+ *   replies `pong`. Browsers don't expose protocol-level WebSocket pings.
  */
 
 export const MAX_PUSH_BATCH = 500;
@@ -29,14 +31,16 @@ export const clientMessage = z.discriminatedUnion('type', [
     // Validated one by one on the server so a single bad event doesn't block the batch.
     events: z.array(z.unknown()).min(1).max(MAX_PUSH_BATCH),
   }),
+  z.object({ type: z.literal('ping') }),
 ]);
 
-export type ClientMessage = { type: 'push'; events: GrocryEvent[] };
+export type ClientMessage = { type: 'push'; events: GrocryEvent[] } | { type: 'ping' };
 
 export type ServerMessage =
   | { type: 'events'; events: StoredEvent[] }
   | { type: 'ack'; ids: string[] }
   | { type: 'reject'; ids: string[]; reason: string }
+  | { type: 'pong' }
   | { type: 'error'; reason: string };
 
 /** Response of `GET /api/events?since=`. */

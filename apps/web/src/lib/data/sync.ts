@@ -3,6 +3,7 @@ import {
   HlcClock,
   MAX_PUSH_BATCH,
   grocryEvent,
+  type ClientMessage,
   type EventOf,
   type EventsPage,
   type GrocryEvent,
@@ -23,6 +24,12 @@ export interface SyncOptions {
   fetch?: typeof fetch;
   initialBackoffMs?: number;
   maxBackoffMs?: number;
+  /** How often to check that an open connection is still alive. */
+  heartbeatMs?: number;
+  /** How long to wait for any reply to a check before dropping the connection. */
+  heartbeatTimeoutMs?: number;
+  /** How long a connection attempt may take. */
+  connectTimeoutMs?: number;
   onStatus?: (status: SyncStatus) => void;
 }
 
@@ -34,6 +41,9 @@ export interface SyncOptions {
  * changes made offline survive reloads and are sent on reconnect.
  * `lastSeq` only advances over contiguous server seqs, so a dropped
  * connection can never leave a gap.
+ *
+ * A lost network often leaves the socket open without an error, so the client
+ * also pings the server and drops the connection when nothing comes back.
  */
 export class SyncClient {
   readonly clientId: string;
@@ -45,6 +55,9 @@ export class SyncClient {
   private readonly fetchFn: typeof fetch;
   private readonly initialBackoffMs: number;
   private readonly maxBackoffMs: number;
+  private readonly heartbeatMs: number;
+  private readonly heartbeatTimeoutMs: number;
+  private readonly connectTimeoutMs: number;
   private readonly onStatus: ((status: SyncStatus) => void) | undefined;
   private readonly clock: HlcClock;
 
@@ -52,6 +65,11 @@ export class SyncClient {
   private stopped = true;
   private attempt = 0;
   private reconnectTimer: ReturnType<typeof setTimeout> | undefined;
+  private heartbeatTimer: ReturnType<typeof setInterval> | undefined;
+  /** Runs while connecting or waiting for a ping reply; drops the connection. */
+  private deadline: ReturnType<typeof setTimeout> | undefined;
+  /** Aborts HTTP requests that belong to the current connection. */
+  private connectionAbort = new AbortController();
   /** Outbox ids already sent on the current socket. */
   private inFlight = new Set<string>();
   private catchUpRunning: Promise<void> | null = null;
@@ -65,6 +83,9 @@ export class SyncClient {
     this.fetchFn = options.fetch ?? globalThis.fetch.bind(globalThis);
     this.initialBackoffMs = options.initialBackoffMs ?? 1000;
     this.maxBackoffMs = options.maxBackoffMs ?? 30_000;
+    this.heartbeatMs = options.heartbeatMs ?? 15_000;
+    this.heartbeatTimeoutMs = options.heartbeatTimeoutMs ?? 5000;
+    this.connectTimeoutMs = options.connectTimeoutMs ?? 10_000;
     this.onStatus = options.onStatus;
     this.clientId = clientId;
     this.clock = new HlcClock(clientId, Date.now, lastHlc);
@@ -134,15 +155,19 @@ export class SyncClient {
     this.detachListeners?.();
     this.detachListeners = undefined;
     clearTimeout(this.reconnectTimer);
-    const socket = this.socket;
-    this.socket = null;
-    socket?.close();
-    this.setStatus('offline');
+    this.dropConnection();
   }
 
-  /** Skip the backoff wait, e.g. when the browser comes back online. */
+  /**
+   * Skip the backoff wait, e.g. when the browser comes back online. If there
+   * is a connection already, check that it still works.
+   */
   reconnectNow(): void {
-    if (this.stopped || this.socket) return;
+    if (this.stopped) return;
+    if (this.socket) {
+      this.checkConnection();
+      return;
+    }
     clearTimeout(this.reconnectTimer);
     this.attempt = 0;
     this.connect();
@@ -158,9 +183,13 @@ export class SyncClient {
     const socket = new this.WS(`${this.baseUrl.replace(/^http/, 'ws')}/ws`);
     this.socket = socket;
     this.inFlight = new Set();
+    this.connectionAbort = new AbortController();
+    this.setDeadline(this.connectTimeoutMs);
 
     socket.onopen = () => {
       if (this.socket !== socket) return;
+      this.clearDeadline();
+      this.heartbeatTimer = setInterval(() => this.checkConnection(), this.heartbeatMs);
       this.attempt = 0;
       this.setStatus('online');
       void this.flush();
@@ -168,6 +197,8 @@ export class SyncClient {
     };
     socket.onmessage = (e: MessageEvent) => {
       if (this.socket !== socket) return;
+      // Any message proves the connection is alive.
+      this.clearDeadline();
       let message: ServerMessage;
       try {
         message = JSON.parse(String(e.data)) as ServerMessage;
@@ -177,13 +208,52 @@ export class SyncClient {
       void this.handle(message).catch((err: unknown) => console.error('Sync error', err));
     };
     socket.onclose = () => {
-      if (this.socket !== socket) return;
-      this.socket = null;
-      this.setStatus('offline');
-      this.scheduleReconnect();
+      if (this.socket === socket) this.dropConnection();
     };
     // An error is always followed by close.
     socket.onerror = () => {};
+  }
+
+  /**
+   * Give up on the current connection and retry later, unless stopped. Doesn't
+   * wait for `onclose`, which can take minutes when the network is gone.
+   */
+  private dropConnection(): void {
+    this.clearDeadline();
+    clearInterval(this.heartbeatTimer);
+    this.connectionAbort.abort();
+    const socket = this.socket;
+    this.socket = null;
+    socket?.close();
+    this.setStatus('offline');
+    if (socket) this.scheduleReconnect();
+  }
+
+  /** Ping the server; the connection is dropped unless something comes back in time. */
+  private checkConnection(): void {
+    const socket = this.socket;
+    // While connecting or already waiting for a reply, the running deadline decides.
+    if (!socket || socket.readyState === socket.CONNECTING || this.deadline) return;
+    if (socket.readyState !== socket.OPEN) {
+      this.dropConnection();
+      return;
+    }
+    this.setDeadline(this.heartbeatTimeoutMs);
+    this.send(socket, { type: 'ping' });
+  }
+
+  private setDeadline(ms: number): void {
+    this.clearDeadline();
+    this.deadline = setTimeout(() => this.dropConnection(), ms);
+  }
+
+  private clearDeadline(): void {
+    clearTimeout(this.deadline);
+    this.deadline = undefined;
+  }
+
+  private send(socket: WebSocket, message: ClientMessage): void {
+    socket.send(JSON.stringify(message));
   }
 
   private scheduleReconnect(): void {
@@ -205,7 +275,7 @@ export class SyncClient {
     for (let i = 0; i < pending.length; i += MAX_PUSH_BATCH) {
       const batch = pending.slice(i, i + MAX_PUSH_BATCH);
       for (const e of batch) this.inFlight.add(e.id);
-      socket.send(JSON.stringify({ type: 'push', events: batch }));
+      this.send(socket, { type: 'push', events: batch });
     }
   }
 
@@ -225,6 +295,8 @@ export class SyncClient {
           await this.db.events.bulkDelete(message.ids);
         });
         for (const id of message.ids) this.inFlight.delete(id);
+        return;
+      case 'pong':
         return;
       case 'error':
         console.warn('Sync server error', message.reason);
@@ -274,7 +346,9 @@ export class SyncClient {
           let hasMore = true;
           while (hasMore && !this.stopped) {
             const since = (await this.db.getMeta<number>('lastSeq')) ?? 0;
-            const res = await this.fetchFn(`${this.baseUrl}/api/events?since=${since}`);
+            const res = await this.fetchFn(`${this.baseUrl}/api/events?since=${since}`, {
+              signal: this.connectionAbort.signal,
+            });
             if (!res.ok) throw new Error(`Catch-up failed: HTTP ${res.status}`);
             const page = (await res.json()) as EventsPage;
             await this.receive(page.events, true, page.lastSeq);
@@ -283,7 +357,7 @@ export class SyncClient {
         } while (this.catchUpAgain && !this.stopped);
       } catch (err) {
         // Retried on the next (re)connect or gap.
-        console.warn(err);
+        if (!(err instanceof DOMException && err.name === 'AbortError')) console.warn(err);
       } finally {
         this.catchUpRunning = null;
       }
@@ -300,13 +374,17 @@ export class SyncClient {
   private attachListeners(): void {
     if (typeof window === 'undefined') return;
     const online = () => this.reconnectNow();
+    // Retries continue: a server on this machine or network may still be reachable.
+    const offline = () => this.dropConnection();
     const visible = () => {
       if (document.visibilityState === 'visible') this.reconnectNow();
     };
     window.addEventListener('online', online);
+    window.addEventListener('offline', offline);
     document.addEventListener('visibilitychange', visible);
     this.detachListeners = () => {
       window.removeEventListener('online', online);
+      window.removeEventListener('offline', offline);
       document.removeEventListener('visibilitychange', visible);
     };
   }
