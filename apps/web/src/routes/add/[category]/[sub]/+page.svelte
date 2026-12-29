@@ -4,6 +4,7 @@
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
   import { getGrocry } from '#lib/data/index.ts';
+  import BottomBar from '#lib/ui/BottomBar.svelte';
   import Breadcrumb from '#lib/ui/Breadcrumb.svelte';
   import Dialog from '#lib/ui/Dialog.svelte';
   import ItemTile from '#lib/ui/ItemTile.svelte';
@@ -99,12 +100,10 @@
   />
 {/if}
 
-<div class="fab-bar">
-  {#if category && sub}
-    <button class="btn" type="button" aria-pressed={editing} onclick={toggleEditing}>Edit</button>
-  {/if}
-  <a class="btn primary" href={resolve('/')}>Done</a>
-</div>
+<BottomBar
+  links={['home', 'completed', 'done']}
+  edit={category && sub ? { active: editing, toggle: toggleEditing } : undefined}
+/>
 
 <style>
   .mode {

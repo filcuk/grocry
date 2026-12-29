@@ -2,6 +2,7 @@
   import { categories } from '@grocry/shared';
   import { resolve } from '$app/paths';
   import { getGrocry } from '#lib/data/index.ts';
+  import BottomBar from '#lib/ui/BottomBar.svelte';
   import Breadcrumb from '#lib/ui/Breadcrumb.svelte';
   import ItemTile from '#lib/ui/ItemTile.svelte';
   import { tint } from '#lib/tint.ts';
@@ -91,7 +92,7 @@
       {/each}
     </ul>
     <p class="credit">
-      Item icons: <a href="https://openmoji.org" target="_blank" rel="noreferrer">OpenMoji</a>,
+      Icons: <a href="https://openmoji.org" target="_blank" rel="noreferrer">OpenMoji</a>,
       <a
         href="https://creativecommons.org/licenses/by-sa/4.0/"
         target="_blank"
@@ -103,7 +104,7 @@
   {/if}
 </main>
 
-<a class="btn primary fab" href={resolve('/')}>Done</a>
+<BottomBar links={['completed', 'done']} />
 
 <style>
   .search {

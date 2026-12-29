@@ -1,11 +1,12 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
-  import { DEFAULT_LIST_ID, completedItems, itemColors } from '@grocry/shared';
+  import { itemColors } from '@grocry/shared';
   import { resolve } from '$app/paths';
   import { getGrocry } from '#lib/data/index.ts';
   import { itemIcon } from '#lib/itemIcons.ts';
   import { RecentChecks } from '#lib/recentChecks.ts';
   import { tint } from '#lib/tint.ts';
+  import BottomBar from '#lib/ui/BottomBar.svelte';
   import ItemIcon from '#lib/ui/ItemIcon.svelte';
   import { groupedList } from '#lib/view.ts';
 
@@ -15,7 +16,6 @@
   onDestroy(() => recent.destroy());
 
   const groups = $derived(groupedList($appState, $held));
-  const completedCount = $derived(completedItems($appState, DEFAULT_LIST_ID).length);
 </script>
 
 <svelte:head><title>Shopping list · Grocry</title></svelte:head>
@@ -59,12 +59,7 @@
   {/if}
 </main>
 
-<div class="fab-bar">
-  <a class="btn" href={resolve('/completed')}>
-    Completed{#if completedCount > 0}<span class="count">&nbsp;({completedCount})</span>{/if}
-  </a>
-  <a class="btn primary" href={resolve('/add')}>Add</a>
-</div>
+<BottomBar links={['completed', 'add']} />
 
 <style>
   .empty {

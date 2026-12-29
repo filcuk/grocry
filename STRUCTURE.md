@@ -23,12 +23,12 @@ grocry/
 │   │   └── test/               # Integration tests
 │   └── web/                    # SvelteKit PWA
 │       ├── vite.config.ts      # SvelteKit, PWA and dev proxy config
-│       ├── static/             # Copied as-is (owner-supplied app icons in icons/, OpenMoji item icons in item-icons/)
+│       ├── static/             # Copied as-is (owner-supplied app icons in icons/, OpenMoji icons in item-icons/ and ui-icons/)
 │       └── src/
 │           ├── app.html, app.css, app.d.ts
 │           ├── lib/
 │           │   ├── data/       # Dexie DB, sync client, stores, actions, app singleton
-│           │   ├── ui/         # Shared components (Dialog, ItemForm, ColorPicker, IconPicker, ItemTile, …)
+│           │   ├── ui/         # Shared components (BottomBar, Dialog, ItemForm, ColorPicker, IconPicker, ItemTile, …)
 │           │   ├── duplicate.ts # Prefills a new item from an existing one
 │           │   ├── iconCatalogue.ts, iconSuggest.ts # Bundled icons and name matching
 │           │   ├── itemIcons.ts # Default icons for seed items

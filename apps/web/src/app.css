@@ -104,32 +104,6 @@ button {
   border-color: currentColor;
 }
 
-.fab,
-.fab-bar {
-  position: fixed;
-  right: max(16px, env(safe-area-inset-right));
-  bottom: max(16px, env(safe-area-inset-bottom));
-}
-
-.fab-bar {
-  display: flex;
-  gap: 10px;
-}
-
-.fab,
-.fab-bar .btn {
-  min-height: 64px;
-  padding: 0 28px;
-  font-size: 1.1rem;
-  box-shadow: 0 6px 18px rgb(0 0 0 / 0.25);
-}
-
-.fab-bar .btn[aria-pressed='true'] {
-  background: var(--text);
-  border-color: var(--text);
-  color: var(--bg);
-}
-
 /* Every tile in a grid has the same size, so positions can be learned. */
 .tiles {
   display: grid;

@@ -3,6 +3,7 @@
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
   import { getGrocry } from '#lib/data/index.ts';
+  import BottomBar from '#lib/ui/BottomBar.svelte';
   import Breadcrumb from '#lib/ui/Breadcrumb.svelte';
   import { tint } from '#lib/tint.ts';
   import { countOnList } from '#lib/view.ts';
@@ -42,4 +43,4 @@
   {/if}
 </main>
 
-<a class="btn primary fab" href={resolve('/')}>Done</a>
+<BottomBar links={['home', 'completed', 'done']} />

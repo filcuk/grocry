@@ -2,6 +2,7 @@
   import { DEFAULT_LIST_ID, completedItems, itemColors } from '@grocry/shared';
   import { resolve } from '$app/paths';
   import { getGrocry } from '#lib/data/index.ts';
+  import BottomBar from '#lib/ui/BottomBar.svelte';
   import Breadcrumb from '#lib/ui/Breadcrumb.svelte';
   import Dialog from '#lib/ui/Dialog.svelte';
   import ItemIcon from '#lib/ui/ItemIcon.svelte';
@@ -58,7 +59,7 @@
   />
 {/if}
 
-<a class="btn primary fab" href={resolve('/')}>Done</a>
+<BottomBar links={['add', 'done']} />
 
 <style>
   .empty {
