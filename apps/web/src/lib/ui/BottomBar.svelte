@@ -23,7 +23,7 @@
   // Icons are OpenMoji codes in `static/ui-icons/`.
   const targets = {
     home: { label: 'All categories', icon: '1F3E0', href: resolve('/add') },
-    completed: { label: 'Completed', icon: '1F4CB', href: resolve('/completed') },
+    completed: { label: 'Completed', icon: '1F6D2', href: resolve('/completed') },
     add: { label: 'Add', icon: '2795', href: resolve('/add') },
     done: { label: 'Done', icon: '2714', href: resolve('/') },
   };

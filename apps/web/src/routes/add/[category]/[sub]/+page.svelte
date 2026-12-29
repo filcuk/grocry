@@ -53,7 +53,9 @@
       ]}
     />
     {#if editing}
-      <p class="mode" role="status">Tap an item to edit it.</p>
+      <p class="mode" role="status">Tap an item to edit it, or add a new one.</p>
+    {:else if items.length === 0}
+      <p class="mode">No items here. Tap Edit to add one.</p>
     {/if}
     <ul class="tiles">
       {#each items as item (item.id)}
@@ -61,14 +63,16 @@
           <ItemTile {item} added={onList.has(item.id)} {editing} onclick={() => tap(item.id)} />
         </li>
       {/each}
-      <li>
-        <a
-          class="tile new"
-          href={resolve(`/items/new?path=${encodeURIComponent(`${category.id}/${sub.id}`)}`)}
-        >
-          <span class="title">New item…</span>
-        </a>
-      </li>
+      {#if editing}
+        <li>
+          <a
+            class="tile new"
+            href={resolve(`/items/new?path=${encodeURIComponent(`${category.id}/${sub.id}`)}`)}
+          >
+            <span class="title">New item…</span>
+          </a>
+        </li>
+      {/if}
     </ul>
     {#if deleted.length > 0}
       <section aria-labelledby="deleted-heading">

@@ -13,13 +13,13 @@ Grocry is a self-hosted web app (PWA) you install to your phone's home screen. I
 - **List**: tap an item to check it off. It stays ticked for about 5 seconds, with a shrinking bar showing the time left, so you can tap it again to undo. Then it slides off the list but stays in the catalogue for next time.
 - **Add**: tap **Add**, then a category, a subcategory and the items you want. Tap an item again to take it back off. **Done** (the tick) returns to the list, and the house returns to all categories.
 - **Search**: on the add screen, tap the search box and type. Tap results to add them, or **Create …** to make a new item with that name. The keyboard only opens when you tap the box.
-- **Your own items**: use **New item…** at the end of any subcategory. To rename, move, recolour or delete an item, tap **Edit** at the bottom of the screen, then tap the item. Built-in items can be edited too.
+- **Your own items**: open a subcategory and tap **Edit** (the pencil) at the bottom of the screen. Then use **New item…** at the end to create one, or tap an item to rename, move, recolour or delete it. Built-in items can be edited too.
 - **Deleted items**: in **Edit** mode, items deleted from a subcategory are listed below the others. Tap one to restore it or delete it forever. Both apply to everyone sharing the list.
 - **Duplicate an item**: on its edit screen, tap **Duplicate item**. This opens a new item with the same details; change what you need and create it. Save any edits first, as only saved details are copied.
 - **Colours**: the item form has a palette. Pick one colour, add a second for a gradient, or use the category's colour. Built-in items can be reset to their original colours.
 - **Icons**: when you create an item, a matching icon is picked from its name if there's a clear one (_Red apples_ gets the apple). Tap a suggestion, browse all icons, or choose **No icon**.
 - **Keep screen on**: the header button stops the screen turning off while you shop. It is highlighted when active.
-- **Completed**: tap **Completed** (the clipboard) on the list or add screens to see what you've checked off, most recent first. Tap an item to put it back on the list. **Clear history** at the bottom empties this view for everyone sharing the list; items stay in the catalogue.
+- **Completed**: tap **Completed** (the trolley) on the list or add screens to see what you've checked off, most recent first. Tap an item to put it back on the list. **Clear history** at the bottom empties this view for everyone sharing the list; items stay in the catalogue.
 - **Status**: the header shows _Synced_, _Connecting…_ or _Offline · N unsent_. If the connection dies silently, it can take up to 20 seconds to notice.
 
 ## Running it
