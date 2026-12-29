@@ -1,4 +1,5 @@
 import { installMethod, type InstallMethod } from '#lib/install.ts';
+import { shareId } from '#lib/share.ts';
 
 const STORAGE_KEY = 'grocry.installPrompt';
 
@@ -22,6 +23,8 @@ class InstallPrompt {
   );
 
   constructor() {
+    // A temporary share isn't worth installing.
+    if (shareId) return;
     // Without HTTPS there is no service worker, so an installed app wouldn't work offline.
     if (typeof window === 'undefined' || !window.isSecureContext) return;
     this.method = installMethod({

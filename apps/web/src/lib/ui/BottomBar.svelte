@@ -4,7 +4,8 @@
 
 <script lang="ts">
   import { DEFAULT_LIST_ID, completedItems } from '@grocry/shared';
-  import { resolve } from '$app/paths';
+  import { asset, resolve } from '$app/paths';
+  import type { AssetPath } from '$app/types';
   import { getGrocry } from '#lib/data/index.ts';
 
   let {
@@ -30,7 +31,11 @@
 </script>
 
 {#snippet face(icon: string, label: string | undefined)}
-  <span class="icon" style="--icon: url('/ui-icons/{icon}.svg')" aria-hidden="true"></span>
+  <span
+    class="icon"
+    style="--icon: url('{asset(`ui-icons/${icon}.svg` as AssetPath)}')"
+    aria-hidden="true"
+  ></span>
   {#if label}<span class="label" aria-hidden="true">{label}</span>{/if}
 {/snippet}
 

@@ -4,6 +4,7 @@ import {
   createShareBody,
   eventsQuery,
   type Share,
+  type ShareGone,
   type ShareInfo,
 } from '@grocry/shared';
 import type { FastifyInstance, FastifyReply } from 'fastify';
@@ -80,7 +81,10 @@ export function registerShares(
   // Unknown, expired and deleted shares look the same.
   const find = async (id: string, reply: FastifyReply): Promise<Share | undefined> => {
     const share = UUID.test(id) ? shares.get(id) : undefined;
-    if (!share) await reply.code(404).send({ error: 'This list no longer exists' });
+    if (!share) {
+      const body: ShareGone = { error: 'This list no longer exists', gone: true };
+      await reply.code(404).send(body);
+    }
     return share;
   };
 
@@ -155,6 +159,10 @@ export function registerShares(
   );
 
   return {
+    status: (id: string): 'open' | 'gone' | 'invalid' => {
+      if (!UUID.test(id)) return 'invalid';
+      return shares.get(id) ? 'open' : 'gone';
+    },
     ping: () => hubs.forEach((hub) => hub.ping()),
     terminate: () => hubs.forEach((hub) => hub.terminate()),
   };

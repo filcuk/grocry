@@ -6,6 +6,7 @@ import { eventsQuery, type EventsPage } from '@grocry/shared';
 import Fastify, { type FastifyServerOptions } from 'fastify';
 import type { EventStore } from './db.js';
 import { SyncHub, eventsPage } from './hub.js';
+import { registerSharePages } from './sharePages.js';
 import { registerShares, type ShareOptions } from './shares.js';
 
 export interface AppOptions {
@@ -60,9 +61,10 @@ export async function buildApp({
 
   if (staticDir && existsSync(resolve(staticDir, 'index.html'))) {
     await app.register(fastifyStatic, { root: resolve(staticDir), wildcard: false });
-    // SPA fallback: unknown GET routes outside the APIs get the app shell.
+    registerSharePages(app, resolve(staticDir), shared.status);
+    // SPA fallback: unknown GET routes outside the APIs and shares get the app shell.
     app.setNotFoundHandler(async (request, reply) => {
-      if (request.method === 'GET' && !/^(\/share\/[^/]+)?\/(api|ws)(\/|$)/.test(request.url)) {
+      if (request.method === 'GET' && !/^\/(api|ws|share)(\/|$)/.test(request.url)) {
         return reply.sendFile('index.html');
       }
       return reply.code(404).send({ error: 'Not found' });

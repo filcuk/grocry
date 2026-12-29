@@ -18,6 +18,7 @@ grocry/
 │   │   │   ├── app.ts          # Fastify app: /healthz, /api/events, /ws, static files
 │   │   │   ├── hub.ts          # WebSocket sync for the clients of one event log
 │   │   │   ├── shares.ts       # Temporary shares: /api/shares (private), /share/<id>/ (public)
+│   │   │   ├── sharePages.ts   # The web app for guests, below /share/<id>/
 │   │   │   ├── db.ts           # SQLite event and share stores
 │   │   │   ├── config.ts       # Environment config
 │   │   │   └── main.ts         # Entry point, graceful shutdown
@@ -36,6 +37,7 @@ grocry/
 │           │   ├── install.ts, installPrompt.svelte.ts # Offer to install the app on mobile
 │           │   ├── itemIcons.ts # Default icons for seed items
 │           │   ├── palette.ts  # Colours offered by the picker
+│           │   ├── share.ts    # Whether this is a share, from the base path
 │           │   ├── stage.ts    # Where screens are, for the slide between them
 │           │   ├── recentChecks.ts # Keeps checked-off rows visible for undo
 │           │   ├── view.ts     # Pure helpers deriving UI data from state

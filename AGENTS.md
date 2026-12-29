@@ -31,7 +31,7 @@ An offline-first, multi-user grocery list PWA. Clients keep an event log in Inde
 - **SvelteKit 3:**
   - Config lives in `apps/web/vite.config.ts` inside `withPwa(...)`; there is no `svelte.config.js`.
   - `tsconfig.json` extends `$app/tsconfig`.
-  - Navigation goes through `resolve()` from `$app/paths` (enforced by lint).
+  - Navigation goes through `resolve()` from `$app/paths` (enforced by lint), and static files through `asset()`. Shares run below `/share/<id>`, so a path starting with `/` breaks them.
 - **Svelte 5.63+:** use declaration tags `{const x = $derived(...)}`, not `{@const}`. Use class arrays or objects, not `class:`.
 - **State:** components read the Svelte stores from `getGrocry()` (`#lib/data/index.ts`) and write only through `actions`. Never write to Dexie directly from UI code.
 - **Validation:** all events pass `grocryEvent` (zod) on both client and server.

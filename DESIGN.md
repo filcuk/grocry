@@ -60,6 +60,8 @@ A share is an empty list with the base seed, for people without a login. Whoever
 
 - **Separate event logs:** each share has its own log in `share_events`, with seqs counting from 1. The main log goes to every client and accepts any write, so a share can't be a `listId` in it without exposing everything. Shares speak the same sync protocol under `/share/<id>/`, and the main log never contains their events.
 - **Paths decide access:** the proxy lets `/share/*` through without a login. Managing shares is under `/api/shares`, which stays protected.
+- **Same app:** guests get the normal web build. SvelteKit reads its base path from the page, so the server sends `index.html` with the base set to `/share/<id>` (`sharePages.ts`), and everything loads from below it. There is no service worker or install offer, so opening a share needs a connection, but an open one keeps working without.
+- **On the guest's device:** each share has its own IndexedDB database. It is deleted when the app learns that the share is gone, so a copy stays behind if the link is never opened again.
 - **The link is the secret:** a random UUID. Unknown, expired and deleted shares all answer 404.
 - **Permanent removal:** a share stops working the moment it expires, and is deleted within a minute (`secure_delete`, then the write-ahead log is truncated). Backups are up to the owner.
 - **Limits:** guests are untrusted, so shares have caps on their number, events, event size, connections and message rate (`SHARE_LIMITS`). Limiting requests per address is left to the proxy, which knows the real one.

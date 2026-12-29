@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
@@ -192,6 +192,48 @@ describe('limits for guests', () => {
     expect(await (await connect(path)).closed).toBe(1013);
     for (let i = 0; i < 6; i++) a.socket.send('{"type":"ping"}');
     expect(await a.closed).toBe(1008);
+  });
+});
+
+describe('the guest page', () => {
+  it('serves the app from below the share only', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'grocry-static-'));
+    mkdirSync(join(dir, '_app'));
+    writeFileSync(join(dir, '_app/start.js'), 'start');
+    writeFileSync(join(dir, 'sw.js'), 'worker');
+    writeFileSync(
+      join(dir, 'index.html'),
+      '<link rel="manifest" href="/manifest.webmanifest" /><link href="/_app/a.css" />' +
+        '<script>k = { base: "" }; import("/_app/start.js")</script>',
+    );
+    const pages = await buildApp({ store, staticDir: dir });
+    try {
+      const { id } = store.shares.create(Date.now() + DAY);
+      const base = `/share/${id}`;
+      for (const path of ['', '/', '/add/bakery', '/sw.js']) {
+        const res = await pages.inject(base + path);
+        expect(res.statusCode).toBe(200);
+        expect(res.headers['x-robots-tag']).toContain('noindex');
+        expect(res.body).toBe(
+          `<link href="${base}/_app/a.css" />` +
+            `<script>k = { base: "${base}" }; import("${base}/_app/start.js")</script>`,
+        );
+      }
+      expect((await pages.inject(`${base}/_app/start.js`)).body).toBe('start');
+
+      const gone = await pages.inject(`/share/${randomUUID()}`);
+      expect(gone.statusCode).toBe(404);
+      expect(gone.body).toContain('<script>');
+      const missing = ['/_app/old.js', '/api/shares', '/api/nope', '/ws'].map((p) => base + p);
+      for (const url of [...missing, '/share', '/share/', '/share/%22x', '/share/%22x/add']) {
+        const res = await pages.inject(url);
+        expect(res.statusCode).toBe(404);
+        expect(res.body).not.toContain('<script>');
+      }
+    } finally {
+      await pages.close();
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
 

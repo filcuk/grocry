@@ -45,7 +45,7 @@ All environment variables are listed with their defaults in `docker-compose.yml`
 > [!IMPORTANT]
 > Grocry has no login: anyone who can reach it can edit the list.
 
-### Behind Traefik
+### Behind reverse proxy
 
 [`docker-compose.traefik.yml`](docker-compose.traefik.yml) is an example that asks for a login everywhere except on `/share/*`, which is reserved for temporary lists shared by link. Adjust the host, network and middleware names, then start it with both files:
 

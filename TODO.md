@@ -19,7 +19,7 @@
 ## Temporary shares
 
 - [x] Server: separate event logs, expiry, limits and a Traefik example.
-- [ ] Guest page under `/share/<id>`, including its assets, so the proxy bypass covers everything.
+- [x] Guest page under `/share/<id>`, including its assets, so the proxy bypass covers everything.
 - [ ] Creating, sharing and deleting shares in the app.
 
 ## Postponed from phase 1

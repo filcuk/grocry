@@ -17,5 +17,11 @@ export interface Share {
   expiresAt: string;
 }
 
+/** Body of a 404 for a share. Proxies answer 404 too, so clients must check for `gone`. */
+export interface ShareGone {
+  error: string;
+  gone: true;
+}
+
 /** Response of `GET /share/<id>/api/info`. */
 export type ShareInfo = Pick<Share, 'expiresAt'>;
