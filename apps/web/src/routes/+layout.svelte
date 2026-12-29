@@ -10,6 +10,7 @@
   import connectingIcon from '#lib/ui/status-icons/1F504.svg?inline';
   import offlineIcon from '#lib/ui/status-icons/1F50C.svg?inline';
   import onlineIcon from '#lib/ui/status-icons/E254.svg?inline';
+  import InstallBanner from '#lib/ui/InstallBanner.svelte';
   import UpdateBanner from '#lib/ui/UpdateBanner.svelte';
   import { KeepScreenOn } from '#lib/wakeLock.svelte.ts';
 
@@ -69,7 +70,10 @@
 
 {@render children()}
 
-<UpdateBanner />
+<div class="banners">
+  <InstallBanner />
+  <UpdateBanner />
+</div>
 
 <style>
   header {
@@ -145,5 +149,17 @@
     background: var(--accent);
     border-color: var(--accent);
     color: var(--accent-text);
+  }
+
+  .banners {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(96px + env(safe-area-inset-bottom));
+    z-index: 20;
+    display: grid;
+    gap: 8px;
+    max-width: 616px;
+    margin: 0 auto;
   }
 </style>

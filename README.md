@@ -55,7 +55,7 @@ sudo chown -R 1000:1000 data
 
 ### Installing on your phone
 
-Open the site in your browser and choose **Add to home screen** (Firefox Android 126+ and Chrome are supported). It then launches full screen and works offline.
+Open the site on your phone over HTTPS. The first time, Grocry offers to install itself, or tells you how if your browser has no install button (Firefox and iOS). Once dismissed, the offer doesn't come back, but **Install app** stays available whenever the list is empty. The installed app launches full screen and works offline.
 
 ## Troubleshooting
 

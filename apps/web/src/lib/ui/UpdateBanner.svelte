@@ -15,28 +15,3 @@
     <button class="btn" type="button" onclick={() => needRefresh.set(false)}>Later</button>
   </div>
 {/if}
-
-<style>
-  .banner {
-    position: fixed;
-    left: 12px;
-    right: 12px;
-    bottom: calc(96px + env(safe-area-inset-bottom));
-    z-index: 20;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    max-width: 616px;
-    margin: 0 auto;
-    padding: 12px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
-    box-shadow: 0 6px 18px rgb(0 0 0 / 0.2);
-  }
-
-  span {
-    flex: 1 1 160px;
-  }
-</style>

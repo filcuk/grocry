@@ -6,6 +6,7 @@
   import { resolve } from '$app/paths';
   import { closeGap } from '#lib/closeGap.ts';
   import { getGrocry } from '#lib/data/index.ts';
+  import { installPrompt } from '#lib/installPrompt.svelte.ts';
   import { itemIcon } from '#lib/itemIcons.ts';
   import { RecentChecks, UNDO_MS } from '#lib/recentChecks.ts';
   import { tint } from '#lib/tint.ts';
@@ -23,6 +24,9 @@
   const slide = $derived({ x: '100%', duration });
 
   const groups = $derived(groupedList($appState, $held));
+
+  const install = () =>
+    installPrompt.install().catch((err: unknown) => console.warn('Failed to install', err));
 </script>
 
 <svelte:head><title>Shopping list · Grocry</title></svelte:head>
@@ -33,6 +37,9 @@
     <div class="empty" in:fade={{ delay: duration, duration }}>
       <p>Your list is empty.</p>
       <a class="btn primary" href={resolve('/add')}>Add items</a>
+      {#if installPrompt.available && !installPrompt.bannerOpen}
+        <button class="btn" type="button" onclick={install}>Install app</button>
+      {/if}
     </div>
   {/if}
   <!-- Not in an else block: the last item would then vanish without its transition. -->

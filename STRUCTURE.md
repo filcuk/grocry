@@ -31,6 +31,7 @@ grocry/
 │           │   ├── ui/         # Shared components (BottomBar, Dialog, ItemForm, ColorPicker, IconPicker, ItemTile, …) and status-icons/ (OpenMoji, inlined so they show offline)
 │           │   ├── duplicate.ts # Prefills a new item from an existing one
 │           │   ├── iconCatalogue.ts, iconSuggest.ts # Bundled icons and name matching
+│           │   ├── install.ts, installPrompt.svelte.ts # Offer to install the app on mobile
 │           │   ├── itemIcons.ts # Default icons for seed items
 │           │   ├── palette.ts  # Colours offered by the picker
 │           │   ├── stage.ts    # Where screens are, for the slide between them
