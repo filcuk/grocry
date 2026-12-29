@@ -9,10 +9,10 @@
 ## Phase 2 (deferred in spec)
 
 - [ ] GRCY-25 Multiple lists (`list.created`, `list.renamed`; events already carry `listId`).
-- [ ] GRCY-26 Suggestions based on add and check history in the event log.
+- [ ] GRCY-26 Suggestions based on add and check history in the event log. Every check-off is already kept with its time; see "Completion history" in [DESIGN.md](DESIGN.md).
 - [x] GRCY-27 Search and quick add: search box on the add screen, plus "Create …" from a search.
 - [ ] GRCY-28 Quantities and notes per list entry. The `list.*` payloads are empty and strict today, so this needs a schema change.
-- [ ] GRCY-29 Snapshots and compaction of the event log. This also fixes the full re-reduce on every change.
+- [ ] GRCY-29 Snapshots and compaction of the event log. This also fixes the full re-reduce on every change. It must keep the time of every check-off per item, which GRCY-26 needs.
 - [x] GRCY-30 Undo check-off: tap the ticked item within 5 seconds, or tap the item in **Completed** to put it back on the list.
 - [ ] GRCY-31 Manual reordering and shop-aisle ordering. Today the list is grouped by category in catalogue order.
 

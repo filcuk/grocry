@@ -8,6 +8,7 @@ import {
   listItems,
   reduce,
   seedItems,
+  type GrocryEvent,
   type State,
 } from '@grocry/shared';
 import { get } from 'svelte/store';
@@ -163,6 +164,26 @@ describe('SyncClient', () => {
     expect(completedItems(await localState(a.db), DEFAULT_LIST_ID)).toEqual([]);
     expect(await completedOnB()).toEqual([]);
     expect(store.since(0, 10).at(-1)?.event.type).toBe('list.history_cleared');
+  });
+
+  it('keeps every check-off with its time after the history is cleared', async () => {
+    const a = await newClient();
+    const checks = [];
+    for (let i = 0; i < 2; i++) {
+      await a.actions.addToList('bakery.pastry.danish');
+      checks.push(await a.actions.checkOff('bakery.pastry.danish'));
+    }
+    await a.actions.clearHistory();
+    await until(async () => (await a.sync.pendingCount()) === 0);
+
+    const kept = (events: GrocryEvent[]) =>
+      events
+        .filter((e) => e.type === 'list.item_checked')
+        .map((e) => e.ts)
+        .sort();
+    const times = checks.map((e) => e.ts);
+    expect(kept(await a.db.events.toArray())).toEqual(times);
+    expect(kept(store.since(0, 100).map((s) => s.event))).toEqual(times);
   });
 
   it('syncs restored and purged items to other devices', async () => {
