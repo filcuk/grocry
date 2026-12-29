@@ -3,6 +3,7 @@
   import { resolve } from '$app/paths';
   import { getGrocry } from '#lib/data/index.ts';
   import Breadcrumb from '#lib/ui/Breadcrumb.svelte';
+  import Dialog from '#lib/ui/Dialog.svelte';
   import ItemIcon from '#lib/ui/ItemIcon.svelte';
   import { itemIcon } from '#lib/itemIcons.ts';
   import { tint } from '#lib/tint.ts';
@@ -10,10 +11,7 @@
   const { state: appState, actions } = getGrocry();
   const entries = $derived(completedItems($appState, DEFAULT_LIST_ID));
 
-  async function clearHistory() {
-    if (!confirm('Clear the completed list? Items stay in the catalogue.')) return;
-    await actions.clearHistory();
-  }
+  let confirmingClear = $state(false);
 </script>
 
 <svelte:head><title>Completed · Grocry</title></svelte:head>
@@ -45,9 +43,20 @@
         </li>
       {/each}
     </ul>
-    <button class="btn danger clear" type="button" onclick={clearHistory}>Clear history</button>
+    <button class="btn danger clear" type="button" onclick={() => (confirmingClear = true)}>
+      Clear history
+    </button>
   {/if}
 </main>
+
+{#if confirmingClear}
+  <Dialog
+    title="Clear the completed list?"
+    message="It is cleared for everyone sharing the list. Items stay in the catalogue."
+    actions={[{ label: 'Clear history', danger: true, run: () => actions.clearHistory() }]}
+    onclose={() => (confirmingClear = false)}
+  />
+{/if}
 
 <a class="btn primary fab" href={resolve('/')}>Done</a>
 

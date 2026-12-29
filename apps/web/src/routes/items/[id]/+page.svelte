@@ -6,6 +6,7 @@
   import { getGrocry } from '#lib/data/index.ts';
   import { itemIcon } from '#lib/itemIcons.ts';
   import Breadcrumb from '#lib/ui/Breadcrumb.svelte';
+  import Dialog from '#lib/ui/Dialog.svelte';
   import ItemForm, { type ItemFormValue } from '#lib/ui/ItemForm.svelte';
 
   const { state: appState, loaded, actions } = getGrocry();
@@ -33,9 +34,10 @@
     await back(value.path);
   }
 
+  let confirmingDelete = $state(false);
+
   async function remove() {
     if (!item) return;
-    if (!confirm(`Delete “${item.title}” from the catalogue?`)) return;
     const path = item.path;
     await actions.deleteItem(item.id);
     await back(path);
@@ -77,8 +79,18 @@
       <a class="btn" href={resolve(`/items/new?from=${encodeURIComponent(item.id)}`)}>
         Duplicate item
       </a>
-      <button class="btn danger" type="button" onclick={remove}>Delete item</button>
+      <button class="btn danger" type="button" onclick={() => (confirmingDelete = true)}>
+        Delete item
+      </button>
     </div>
+    {#if confirmingDelete}
+      <Dialog
+        title="Delete “{item.title}”?"
+        message="It is removed from the catalogue for everyone sharing the list."
+        actions={[{ label: 'Delete', danger: true, run: remove }]}
+        onclose={() => (confirmingDelete = false)}
+      />
+    {/if}
   {:else}
     <p>Item not found. <a href={resolve('/add')}>Back to categories</a></p>
   {/if}
