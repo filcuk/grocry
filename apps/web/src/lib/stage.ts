@@ -3,8 +3,8 @@ import type { RouteId } from '$app/types';
 /**
  * Where each screen is, from left to right, as if they were all parts of one
  * stage. The shopping list is the front. Checked-off items leave it to the right,
- * where the completed screen is. The catalogue is on the left, each level further
- * out, so going back towards the list is always a move to the right.
+ * where the completed screen is. The catalogue is on the left, and the item form
+ * further out. The catalogue levels are in order, but only their contents move.
  */
 const positions: Readonly<Record<RouteId, number>> = {
   '/items/new': -4,
@@ -16,24 +16,29 @@ const positions: Readonly<Record<RouteId, number>> = {
   '/completed': 1,
 };
 
-/** 1 for a move to the right, -1 to the left. */
-export type Direction = 1 | -1;
+/** Which way things move on the screen. */
+export type Move = 'left' | 'right' | 'up' | 'down';
 
 /**
- * Which way to move from one screen to another; null if they are in the same place.
+ * How to move from one screen to another; null if they are in the same place.
+ * Within the catalogue, contents move up when going a level deeper and down when
+ * going back. Other screens move sideways, opposite to where the next one is.
  * The stage is round: between the catalogue and the completed screen the way leads
  * around the back, not across the shopping list.
  */
-export function stageDirection(
+export function stageMove(
   from: RouteId | null | undefined,
   to: RouteId | null | undefined,
-): Direction | null {
+): Move | null {
   if (!from || !to) return null;
   const start = positions[from];
   const end = positions[to];
   if (start === end) return null;
+
+  if (from.startsWith('/add') && to.startsWith('/add')) return end < start ? 'up' : 'down';
+
   const across = start * end < 0;
-  return end > start !== across ? 1 : -1;
+  return end > start !== across ? 'left' : 'right';
 }
 
 const SLIDE: KeyframeAnimationOptions = { duration: 250, easing: 'ease-out' };
@@ -46,7 +51,7 @@ const SLIDE: KeyframeAnimationOptions = { duration: 250, easing: 'ease-out' };
  * it moves, so taps are never held up. That is why this doesn't use the View
  * Transitions API: whatever takes part in one ignores taps until it ends.
  */
-export function slideScreens(direction: Direction): () => void {
+export function slideScreens(move: Move): () => void {
   document.querySelector('.leaving-screen')?.remove();
   const old = document.querySelector('main');
   if (!old) return () => {};
@@ -70,11 +75,43 @@ export function slideScreens(direction: Direction): () => void {
     if (!next) return;
     // Before the header and button bar, so it passes behind them.
     document.body.prepend(copy);
-    next.animate({ transform: [`translateX(${direction * 100}vw)`, 'none'] }, SLIDE);
-    const leaving = copy.animate(
-      { transform: ['none', `translateX(${direction * -100}vw)`] },
-      SLIDE,
-    );
-    leaving.onfinish = () => copy.remove();
+    if (move === 'up' || move === 'down') slideContents(copy, next, move === 'down' ? 1 : -1);
+    else slideSideways(copy, next, move === 'right' ? 1 : -1);
+    const leaving = copy.getAnimations({ subtree: true }).map((animation) => animation.finished);
+    void Promise.allSettled(leaving).then(() => copy.remove());
   };
+}
+
+function slideSideways(copy: HTMLElement, next: HTMLElement, sign: 1 | -1) {
+  next.animate({ transform: [`translateX(${sign * -100}vw)`, 'none'] }, SLIDE);
+  copy.animate({ transform: ['none', `translateX(${sign * 100}vw)`] }, SLIDE);
+}
+
+/** Moves everything below the breadcrumb, which stays put and just shows the new level. */
+function slideContents(copy: HTMLElement, next: HTMLElement, sign: 1 | -1) {
+  const crumbs = next.querySelector(':scope > nav');
+  const edge = crumbs?.getBoundingClientRect().bottom ?? next.getBoundingClientRect().top;
+  const distance = sign * window.innerHeight;
+
+  const slide = (screen: HTMLElement, from: number, to: number) => {
+    for (const el of screen.querySelectorAll(':scope > :not(nav)')) {
+      const { top } = el.getBoundingClientRect();
+      // Hides whatever is above the edge, so nothing passes over the breadcrumb.
+      const frame = (y: number) => ({
+        transform: `translateY(${y}px)`,
+        clipPath: `inset(${edge - top - y}px -12px -12px)`,
+      });
+      el.animate([frame(from), frame(to)], SLIDE);
+    }
+  };
+  // The old breadcrumb keeps its space, but only the new one shows.
+  const oldCrumbs = copy.querySelector<HTMLElement>(':scope > nav');
+  if (oldCrumbs) oldCrumbs.style.visibility = 'hidden';
+  slide(next, -distance, 0);
+  slide(copy, 0, distance);
+
+  // Contents coming from below must not make the page scrollable, but still need the
+  // whole height of the window to be seen in.
+  const minHeight = `${window.innerHeight - next.getBoundingClientRect().top - window.scrollY}px`;
+  next.animate({ overflow: ['clip', 'clip'], minHeight: [minHeight, minHeight] }, SLIDE);
 }

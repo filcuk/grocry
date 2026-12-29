@@ -1,32 +1,36 @@
 import { describe, expect, it } from 'vitest';
-import { stageDirection } from './stage.js';
+import { stageMove } from './stage.js';
 
-const RIGHT = 1;
-const LEFT = -1;
-
-describe('stageDirection', () => {
-  it('goes right from catalogue to list to completed, and around to the catalogue', () => {
-    expect(stageDirection('/add', '/')).toBe(RIGHT);
-    expect(stageDirection('/', '/completed')).toBe(RIGHT);
-    expect(stageDirection('/completed', '/add')).toBe(RIGHT);
+describe('stageMove', () => {
+  it('moves screens left from catalogue to list to completed, and around to the catalogue', () => {
+    expect(stageMove('/add', '/')).toBe('left');
+    expect(stageMove('/', '/completed')).toBe('left');
+    expect(stageMove('/completed', '/add')).toBe('left');
   });
 
-  it('goes left the other way round', () => {
-    expect(stageDirection('/', '/add')).toBe(LEFT);
-    expect(stageDirection('/completed', '/')).toBe(LEFT);
-    expect(stageDirection('/add', '/completed')).toBe(LEFT);
+  it('moves screens right the other way round', () => {
+    expect(stageMove('/', '/add')).toBe('right');
+    expect(stageMove('/completed', '/')).toBe('right');
+    expect(stageMove('/add', '/completed')).toBe('right');
   });
 
-  it('has each catalogue level further to the left', () => {
-    expect(stageDirection('/add', '/add/[category]')).toBe(LEFT);
-    expect(stageDirection('/add/[category]/[sub]', '/add')).toBe(RIGHT);
-    expect(stageDirection('/add/[category]/[sub]', '/')).toBe(RIGHT);
-    expect(stageDirection('/add/[category]/[sub]', '/completed')).toBe(LEFT);
+  it('moves catalogue contents up into a level and down out of it', () => {
+    expect(stageMove('/add', '/add/[category]')).toBe('up');
+    expect(stageMove('/add/[category]', '/add/[category]/[sub]')).toBe('up');
+    expect(stageMove('/add/[category]/[sub]', '/add/[category]')).toBe('down');
+    expect(stageMove('/add/[category]/[sub]', '/add')).toBe('down');
+  });
+
+  it('moves sideways between the catalogue and other screens', () => {
+    expect(stageMove('/add/[category]/[sub]', '/items/[id]')).toBe('right');
+    expect(stageMove('/items/new', '/add')).toBe('left');
+    expect(stageMove('/add/[category]/[sub]', '/')).toBe('left');
+    expect(stageMove('/add/[category]/[sub]', '/completed')).toBe('right');
   });
 
   it('does not move within a screen or without a known route', () => {
-    expect(stageDirection('/add/[category]/[sub]', '/add/[category]/[sub]')).toBeNull();
-    expect(stageDirection('/items/[id]', '/items/new')).toBeNull();
-    expect(stageDirection(null, '/')).toBeNull();
+    expect(stageMove('/add/[category]/[sub]', '/add/[category]/[sub]')).toBeNull();
+    expect(stageMove('/items/[id]', '/items/new')).toBeNull();
+    expect(stageMove(null, '/')).toBeNull();
   });
 });

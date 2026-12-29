@@ -6,7 +6,7 @@
   import { resolve } from '$app/paths';
   import type { RouteId } from '$app/types';
   import { getGrocry } from '#lib/data/index.ts';
-  import { slideScreens, stageDirection } from '#lib/stage.ts';
+  import { slideScreens, stageMove } from '#lib/stage.ts';
   import connectingIcon from '#lib/ui/status-icons/1F504.svg?inline';
   import offlineIcon from '#lib/ui/status-icons/1F50C.svg?inline';
   import onlineIcon from '#lib/ui/status-icons/E254.svg?inline';
@@ -27,12 +27,12 @@
     }
   });
 
-  // Slide to where the next screen is, unless the browser animates the back gesture itself.
+  // Slide to where the next screen or catalogue level is, unless the browser animates the back gesture itself.
   onNavigate((navigation) => {
-    const direction = stageDirection(navigation.from?.route.id, navigation.to?.route.id);
-    if (!direction || prefersReducedMotion.current) return;
+    const move = stageMove(navigation.from?.route.id, navigation.to?.route.id);
+    if (!move || prefersReducedMotion.current) return;
     if (navigation.type === 'popstate' && navigation.event.hasUAVisualTransition) return;
-    return slideScreens(direction);
+    return slideScreens(move);
   });
 
   // Inlined in the bundle: the offline icon can't be fetched once it is needed.
